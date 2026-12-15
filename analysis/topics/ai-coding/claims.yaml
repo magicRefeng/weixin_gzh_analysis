@@ -1,7 +1,274 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 1
-updated_at: null
-claims: []
-changelog: []
+next_claim_number: 10
+updated_at: '2026-12-15T19:55:44+08:00'
+claims:
+- id: C-001
+  kind: conclusion
+  statement: AI 编码提升代码产出速度的同时会加快无用代码累积；代码治理应做成持续运行的 Agent 流程，由人定规则、Agent 在规则内扫描拆单修改并评审，每次下线可追溯到规则与证据。
+  evidence: 腾讯广告投放平台架构团队实践：定时扫描、统一健康度评分、按人工沉淀规则识别可下线代码，拆成小需求交 Agent 修改，再由评审智能体按规则逐行核验合入；文中强调人定规则、Agent 在规则内执行。
+  confidence: medium
+  scope: 长期迭代的大型后端工程
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-14:43611195
+    article: accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    published_at: '2026-12-14T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    note: 单一团队实践，需跨项目验证。
+- id: C-002
+  kind: data
+  statement: 2026 年 5–10 月素材库后端工程治理中，排除 proto 与单测后的业务代码下线 43.42%，全部代码下线 29.75%，架构健康度从 53.5 升至 69.1 分。
+  evidence: 文中表 0-1 给出：业务代码下线比例 43.42%、排除 proto 后 37.12%、全部代码 29.75%；架构健康度 53.5→69.1；微服务 25→16；对外接口 483→291；模块间循环依赖 56→10；无引用函数 1094→161。并说明下线量为治理 MR 中 .go/.proto/.sh 净删除行数。
+  confidence: high
+  scope: 腾讯广告素材库后端工程，2026-05 至 2026-10
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-14:43611195
+    article: accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    published_at: '2026-12-14T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    note: 统计口径由作者定义，不可直接外推到其他项目。
+- id: C-003
+  kind: conclusion
+  statement: 当前下线主要来自静态死代码与近 180 天零流量接口；动态死代码和重复/相似代码合并尚未大规模治理，是后续收益更大的两类。
+  evidence: 文中明确说明静态死代码可只读源码判定，动态死代码需要线上覆盖率/开关/行为数据，目前仅完成试点；重复函数/结构体/相似结构体目前只完成扫描。
+  confidence: high
+  scope: 同一案例的治理阶段
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-14:43611195
+    article: accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    published_at: '2026-12-14T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+    note: ''
+- id: C-004
+  kind: conclusion
+  statement: 团队使用 Coding Agent 的主要瓶颈已从代码生成转为持续管理评审、合入与维护，需要外挂式工程工作台，而不是再造一个编程 CLI。
+  evidence: LoopForge 兼容 CodeBuddy、Codex、Claude Code、Cursor、OpenCode 等 10 种 CLI，负责沙箱、角色分工和标准流程；文中列举 PR 初审、冲突、薄弱模块补单测等无人承接的负担。
+  confidence: medium
+  scope: 团队级研发工作流
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-30:0dc14bdf
+    article: accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    published_at: '2026-11-30T18:14:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    note: 工具方实践总结，含作者自述。
+- id: C-005
+  kind: practice
+  statement: LoopForge 将 AI 研发组织为对话探路、固化 SOP 流水线、挂定时任务三级演进，每个节点接入脚本硬校验、独立评审和人工验收，合入按钮保留给人。
+  evidence: 文中以 LoopForge 自维护仓库为例：Main Bot 在对话中探索，SOP 定义定型/方案/编码/硬校验/独立评审/人工验收节点；示例单次需求改了 13 个文件并跑通 189 项前端测试，评审禁止只回 LGTM。
+  confidence: medium
+  scope: LoopForge 自举仓库的线上实践
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-30:0dc14bdf
+    article: accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    published_at: '2026-11-30T18:14:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    note: 自举案例可能高估一般项目适配度。
+- id: C-006
+  kind: data
+  statement: LoopForge 的每日补单测定时任务在“不改生产代码”约束下把目标包覆盖率从 83.3% 提升到 86.0%，并防止 Agent 反向修改业务代码迁就测试。
+  evidence: 文中给出 02:00 补单测实录：新增 3 个表驱动测试文件，覆盖率 83.3%→86.0%；并强调 AI 补测试最怕把正确业务代码改了，要求锁定生产代码。
+  confidence: medium
+  scope: LoopForge 定时任务单案例
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-30:0dc14bdf
+    article: accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    published_at: '2026-11-30T18:14:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:40+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+    note: 单项目单次演示，不是通用提效结论。
+- id: C-007
+  kind: conclusion
+  statement: 在分布式存储这类低容错系统里，AI Coding 的目标不能只是更快写代码；当 AI 产出代码量上升，即使千行缺陷率不变，累计缺陷绝对数量也会增加，因此提速同时必须提高质量与验证充分性要求。
+  evidence: 文中指出 AI 代码千行缺陷率若与人写持平，一个版本累计引入缺陷绝对数量仍会上升；分布式存储的一致性、并发、持久化、故障恢复、性能问题可能影响上层业务数据可用性与正确性。
+  confidence: high
+  scope: 分布式存储等低容错基础设施
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-29:c01387b9
+    article: accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    published_at: '2026-10-29T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    note: ''
+- id: C-008
+  kind: conclusion
+  statement: AI 评审能发现跨文件一致性并构造可执行证据，但不能替代人对设计背景的判断；AI Debug 可加速定位，但不能直接作为根因结论。
+  evidence: 文中以 ENABLE_UNITTEST 迁移后旧名字失效为例说明跨文件一致性，以声明 1 GiB 实际 5 字节畸形包打到真实解码入口抓崩溃为例说明可执行证据；第 2、3 章分别强调 AI 评审与 AI Debug 的边界。
+  confidence: medium
+  scope: 美团基础技术部分布式存储实践
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-29:c01387b9
+    article: accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    published_at: '2026-10-29T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    note: 具体工具与模型未在可见摘要中展开。
+- id: C-009
+  kind: practice
+  statement: AI 自动化适合可验证任务，但关键操作必须受控；应把 AI 产出当作证据线索，由测试、集成测试、运行时日志等可执行验证与人工判断共同闭环。
+  evidence: 目录第 2.3 为“构建测试、集成测试与运行时日志”，第 4.3 为“AI 自动化建议与关键操作受控”；引言强调代码和结论要经得起验证。
+  confidence: medium
+  scope: 低容错系统工程实践
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-29:c01387b9
+    article: accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    published_at: '2026-10-29T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+    note: ''
+changelog:
+- at: '2026-12-15T19:55:40+08:00'
+  article_uid: tencenttech:2026-12-14:43611195
+  account: tencenttech
+  title: 大家都在用AI写代码，我们却用AI删掉了30万行代码
+  article: accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  analysis_hash: sha256:8eda0a42b19d3882d89655a578418346732f89133522cd00f59c03cb44d34f93
+- at: '2026-12-15T19:55:40+08:00'
+  article_uid: tencenttech:2026-11-30:0dc14bdf
+  account: tencenttech
+  title: 让AI 24小时维护自己的代码仓库：腾讯LoopForge实战指南
+  article: accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+  analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-006
+    targets: []
+  analysis_hash: sha256:d5f593ef702e95ebe9b5fabcf93b267f23ebb1e006dff8639c27cb238fa698c0
+- at: '2026-12-15T19:55:44+08:00'
+  article_uid: meituantech:2026-10-29:c01387b9
+  account: meituantech
+  title: 如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界
+  article: accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+  analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-007
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-008
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-009
+    targets: []
+  analysis_hash: sha256:0363cbe26156816938a33be2f40d9614d0da19a386ac6b9a4e13dbdc62f7ea92

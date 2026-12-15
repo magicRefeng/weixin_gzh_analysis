@@ -1,7 +1,603 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 1
-updated_at: null
-claims: []
-changelog: []
+next_claim_number: 21
+updated_at: '2026-12-15T19:55:42+08:00'
+claims:
+- id: C-001
+  kind: conclusion
+  statement: Agent 场景下，文件存储需要同时提供标准 POSIX 语义、跨沙箱/会话状态持久化和多 Agent 共享访问，而不能只交付裸文件系统实例。
+  evidence: 文中把需求拆成终端用户、Agent 运行时和平台三类：终端用户要离线预置依赖与查看产物，运行时要在换沙箱、跨会话或重试时保留中间结果并共享访问，平台要随任务增长按需供给。
+  confidence: high
+  scope: Agent 构建与运行时平台
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-10:a461e492
+    article: accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    published_at: '2026-12-10T20:06:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:38+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:38+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    note: ''
+- id: C-002
+  kind: viewpoint
+  statement: EFS Workspace 将文件存储的供给单位从文件系统实例上移到业务目录空间 Filespace，以模板化交付支撑数十万至数十亿级工作空间。
+  evidence: 文中指出传统文件存储需逐实例配置地域、网络、挂载、目录权限与配额，而 Workspace 是 Region 级资源容器、Filespace 是业务直接挂载的目录空间，用户不感知底层文件系统。
+  confidence: medium
+  scope: 火山引擎 EFS 的场景设计与产品方案
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-10:a461e492
+    article: accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    published_at: '2026-12-10T20:06:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:38+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:38+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    note: 厂商方案描述，规模数字为场景需求而非第三方实测。
+- id: C-003
+  kind: practice
+  statement: 双链路访问（沙箱走 FSX 客户端、用户与应用走 S3 API）使数据不依赖沙箱在线即可读写，为缩短冷启动和跨环境交付提供基础。
+  evidence: 文中列出 FSX 客户端与 S3 API 两条路径，平台可预先经 S3 API 写入依赖、Skills 与配置；并称沙箱释放后代码/依赖/中间结果保留、单 Filespace 支持万级沙箱并发挂载。
+  confidence: medium
+  scope: EFS Agentic Workspace 产品能力
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-10:a461e492
+    article: accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    published_at: '2026-12-10T20:06:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:38+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:38+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+    note: 厂商披露能力，需在目标环境压测复核。
+- id: C-004
+  kind: fact
+  statement: 2026 年 12 月 7 日 OpenAI、微软、英伟达和 Notion 联合发布 Interoperable Context 公开信，主张用户与团队上下文应依托 MCP、AGENTS.md、Agent Skills、Agent Plugins 等开放标准跨 Agent 复用。
+  evidence: 文中引用公开信的时间、发起方与核心观点，并补充公开信也认为对话历史、记忆、个性化等内部状态可合理保留在 Agent/宿主内部。
+  confidence: high
+  scope: 行业公开信主张
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-08:8e2cd12c
+    article: accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    published_at: '2026-12-08T18:28:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    note: 公开信为倡议而非强制标准。
+- id: C-005
+  kind: conclusion
+  statement: 跨 Agent 上下文落地的首要工程约束是规模：项目文档与历史会话积累到数百份后，全量拼入窗口会推高 Token 消耗、稀释关键信息并降低推理准确率，必须转为分层按需读取。
+  evidence: 文中指出全量塞入的具体问题，并说明 OpenViking 采用“先看目录摘要、再按需读取原文”的分层访问机制。
+  confidence: high
+  scope: 多 Agent 协作中的项目知识、历史会话与经验记录
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-08:8e2cd12c
+    article: accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    published_at: '2026-12-08T18:28:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    note: ''
+- id: C-006
+  kind: conclusion
+  statement: 只靠开放协议不足以支撑企业协作：Agent Plugins 1.0 目前未包含 hooks，自动记忆流转存在规范空白；团队场景还需要多租户隔离、个人记忆隔离和目录级权限管理。
+  evidence: 文中列出三项现实挑战：规模增长后的分层访问、协议与自动记忆流转的空白、团队协作的隔离与权限治理，并指出公开信同时承认并非所有数据都需互操作。
+  confidence: medium
+  scope: OpenViking 工程实践与当前 Agent 插件生态
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-08:8e2cd12c
+    article: accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    published_at: '2026-12-08T18:28:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+    note: 包含作者所在开源项目的立场。
+- id: C-007
+  kind: conclusion
+  statement: Skill 的质量检查与安全扫描只能验证元数据规范和静态风险，无法判断业务规则是否符合预期，必须再通过在线测试和批量评测验证。
+  evidence: 文中说明质量检查校验名称、描述、参数类型、返回格式等规范，安全扫描做静态分析和风险定级；业务规则是否正确需靠评测能力验证。
+  confidence: high
+  scope: AgentKit 技能中心
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-01:dc661125
+    article: accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    published_at: '2026-12-01T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    note: ''
+- id: C-008
+  kind: practice
+  statement: AgentKit 将 Skill 交付流程做成创建、质量检查、安全扫描、在线测试、批量评测、版本修订与发布闭环；退款审核示例中评测给出 P0 调优建议，定位到 SKILL.md 第 17 行删除冲突的“退款期限统一使用 15 天”规则后重新发布。
+  evidence: 文中以电商退款审核 Skill 为例，在线测试核对加载版本、商家政策和输出，批量评测报告给出综合得分/分维度评分及可一键定位的调优建议，修订后再发布新版本。
+  confidence: medium
+  scope: AgentKit 产品演示案例
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-01:dc661125
+    article: accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    published_at: '2026-12-01T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    note: 属产品文档演示，未提供多案例统计效果。
+- id: C-009
+  kind: viewpoint
+  statement: 企业级 Skill 进入生产前应与代码一样做版本化验证与发布，而不是创建后直接交给业务 Agent 使用。
+  evidence: 文章将 Skill 定位为可复用工作方法，强调经过验证后借助版本管理与技能空间交付给业务 Agent 使用。
+  confidence: high
+  scope: 企业级 Skill 资产管理
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-01:dc661125
+    article: accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    published_at: '2026-12-01T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+    note: 与仓库中 AI Coding 的验收门禁思路一致。
+- id: C-010
+  kind: conclusion
+  statement: Coding Agent 熟悉项目需要同时解决“如何表达项目语义”和“如何用执行反馈改进后续任务”两个问题：本体负责共同语义模型，RSI 负责以执行反馈改进研发流程，Memory 负责知识保存与复用。
+  evidence: 文章开篇明确区分两个问题，并说明本体、RSI、Memory 分别从知识表达、反馈改进、知识保存复用提供思路，最终目标是让 Agent 少重新理解项目、少犯团队已弄明白的错误。
+  confidence: high
+  scope: AI Coding / 项目级 Agent
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-13:702fc31b
+    article: accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    published_at: '2026-11-13T17:36:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    note: ''
+- id: C-011
+  kind: conclusion
+  statement: 业务概念不能靠文本相似度替代：同一句“订单完成”在不同系统可能对应支付、出库或签收，必须用对象、关系、条件和适用范围显式建模；同时本体表达规则不等于确认实际数据满足规则，后者仍需查询数据与检查。
+  evidence: 文中用订单与发货单的拆单/签收条件说明语义差异，指出 OWL 2 提供类/属性/公理表达，SHACL 可做约束验证，数据库 Schema/知识图谱/RAG/本体各有侧重；并强调“表达规则”与“确认数据满足规则”是两件事。
+  confidence: high
+  scope: 企业业务知识建模与项目知识治理
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-13:702fc31b
+    article: accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    published_at: '2026-11-13T17:36:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    note: ''
+- id: C-012
+  kind: viewpoint
+  statement: 作者团队在内部研发 Loop 中尝试按三层组织项目知识，并结合本体、Memory 与 RSI，使后续任务能复用已确认知识并减少重复错误，但具体量化收益尚待验证。
+  evidence: 文章第 4 节标题为“我们的实践：在研发 Loop 中组织三层项目知识”，并在开篇把落点定为能否少花重新理解项目的时间、少犯团队已经弄明白的错误；全文未给出完整对照实验。
+  confidence: medium
+  scope: 作者所属团队的内部研发实践
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-11-13:702fc31b
+    article: accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    published_at: '2026-11-13T17:36:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+    note: 实践框架与初步总结，缺少量化数据。
+- id: C-013
+  kind: conclusion
+  statement: 企业绝大多数团队不训练基础模型，模型权重固定时 RSI 只能落在模型外围的工程系统：本轮沉淀的形式化规则、验证脚本、评测工具与实验台账改变下一轮的问题发现、实验和裁定方式。
+  evidence: 作者基于过去三个月工程实践提出：权重固定时，真正能自我改进的载体是模型外围工程系统；RSI 的关键在于递归，让本轮沉淀的新能力与新工具反作用于系统自身。
+  confidence: medium
+  scope: 使用固定基础模型的算法/工程团队
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-10:58a3a402
+    article: accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    published_at: '2026-12-10T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    note: 经验性框架，缺少对照实验量化。
+- id: C-014
+  kind: conclusion
+  statement: 可规模化 Critic/Verifier 是 RSI 的核心瓶颈：当方案生成与实验执行可大规模并行时，系统识别问题与验证改进的能力必须同步扩展，否则新增算力难以转化为有效改进。
+  evidence: 文中在宽裕算力预算的三个问题中，明确指出“可扩展的 Critic 是新增算力持续转化为有效改进的核心”；标题强调通过形式化验证与 Critic Model 驾驭 Agent Swarm。
+  confidence: medium
+  scope: Agent Swarm 自迭代研发系统
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-10:58a3a402
+    article: accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    published_at: '2026-12-10T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    note: 作者立场；说明文为飞机上整理的长文，未给出完整基准。
+- id: C-015
+  kind: data
+  statement: 随着自我改进规则持续补充，作者实践中的外围规则与校验代码增长到近万行，构成显著的工程资产与维护复杂度。
+  evidence: 文中提到规则增加后外围规则与校验代码增长到近万行，并强调这些形式化规则、验证脚本、评测工具与实验台账必须直接约束下一轮迭代。
+  confidence: medium
+  scope: 作者过去三个月的工程实践
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-10:58a3a402
+    article: accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    published_at: '2026-12-10T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:41+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+    note: 具体项目未具名，无法复核。
+- id: C-016
+  kind: conclusion
+  statement: 证明 RCA Agent 改动有效，必须在真实故障构成的评测集上比较研判结果；工具接入成功、单测通过或 Coding Agent 宣布完成都不能直接证明业务判断变好。
+  evidence: 文中指出接口调用成功、单测通过只能证明部分实现符合要求；Agent 是否查到正确对象、区分症状与原因、建议是否有用，需要放到具体故障中检验，并把真实故障沉淀为可重复案例。
+  confidence: high
+  scope: RCA / 故障研判 Agent
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-03:0b57ae29
+    article: accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    published_at: '2026-12-03T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    note: ''
+- id: C-017
+  kind: practice
+  statement: RCA 评测集可借鉴 Coding 的“固定环境—可重复验证—失败再修改”闭环，使不同模型、提示词、工具和 Agent 版本在相同条件下可比；它也可成为 Agent 从给建议走向执行操作的放权依据。
+  evidence: 文中引用 coding 反馈闭环，以及 Google SRE IRM-Analyzer 将故障人工处置整理为评测数据并区分 Bronze/Gold：Agent 只有在专家核验的 Gold 数据上持续可靠，才被授予写操作权限。
+  confidence: medium
+  scope: 企业运维 RCA Agent 评测
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-03:0b57ae29
+    article: accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    published_at: '2026-12-03T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+    note: 引用外部实践，文中未给出本团队量化结果。
+- id: C-018
+  kind: conclusion
+  statement: “Agent in Sandbox”把 Harness、会话状态和沙箱放在同一容器，会把任务生命周期绑死在执行环境上；等待模型、工具或人工审批时容器不能回收，故障时任务也难恢复，规模增长后难以为继。
+  evidence: '文中分析任务等待期间沙箱闲置，若会话状态只在进程内存，平台必须保留容器；并引用 Anthropic《Scaling Managed Agents: Decoupling the brain from the hands》指出类似演进。'
+  confidence: high
+  scope: 长任务、云端托管 Agent 平台
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-01:642ba78e
+    article: accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    published_at: '2026-12-01T18:21:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    note: ''
+- id: C-019
+  kind: data
+  statement: Qoder Cloud Agents 日任务量三个月内从十万级增至 2000 多万；重构后会话启动耗时 P99 低于 500 毫秒、单用户支持 1 万并发、沙箱综合成本约为常驻模式的 1%，相同底座模型下端到端有效任务评分比同类平台高 15.7 分。
+  evidence: 摘要及正文给出上述指标，并称经过 3 个多月生产验证；文中还引用 Anthropic 报告其 p50 首字延迟下降约 60%、p95 下降超 90%，作为解耦思路的旁证。
+  confidence: medium
+  scope: 阿里 Qoder Cloud Agents，2026 年生产数据
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-01:642ba78e
+    article: accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    published_at: '2026-12-01T18:21:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    note: 平台自报指标，未经独立审计；15.7 分口径未在摘录中详述。
+- id: C-020
+  kind: conclusion
+  statement: Serverless Harness 需要让任务独立于客户端连接存在并支持进程/机器故障后的状态恢复与环境重建；同时敏感凭据应留在沙箱之外，通过受控代理完成鉴权与调用，以降低提示词注入泄露风险。
+  evidence: 文中指出任务可由代码提交、定时规则或业务事件触发，并可在用户关页面后继续；若凭据与不可信代码在同一环境，提示词注入可诱导读取泄露；更稳妥是凭据留沙箱外由受控代理鉴权。
+  confidence: high
+  scope: 多租户云端 Agent 运行时
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-01:642ba78e
+    article: accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    published_at: '2026-12-01T18:21:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+    note: ''
+changelog:
+- at: '2026-12-15T19:55:38+08:00'
+  article_uid: bytedancetech:2026-12-10:a461e492
+  account: bytedancetech
+  title: EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区
+  article: accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  analysis_hash: sha256:0b295a3056838f0ba3fbeb5bbf67cf425d7bc00a9580859c5796c3e1c24d0d2e
+- at: '2026-12-15T19:55:39+08:00'
+  article_uid: bytedancetech:2026-12-08:8e2cd12c
+  account: bytedancetech
+  title: 从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？
+  article: accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-006
+    targets: []
+  analysis_hash: sha256:7edc9e81a46f6040b35e66c19ff6755b1aefeaa3913cdab63af02d54d9600dc1
+- at: '2026-12-15T19:55:39+08:00'
+  article_uid: bytedancetech:2026-12-01:dc661125
+  account: bytedancetech
+  title: AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验
+  article: accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-007
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-008
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-009
+    targets: []
+  analysis_hash: sha256:e88df3ba7bd2e09a473b463b7b8c72bc083506a751e059530b636ce0737feb8a
+- at: '2026-12-15T19:55:41+08:00'
+  article_uid: tencenttech:2026-11-13:702fc31b
+  account: tencenttech
+  title: 不只是Memory：Ontology如何让Coding Agent越用越懂项目？
+  article: accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-010
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-011
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-012
+    targets: []
+  analysis_hash: sha256:6423dfe756ed3f7192ec1f2c5a163438377f489db5a629aa4c9a801e25130d51
+- at: '2026-12-15T19:55:41+08:00'
+  article_uid: alitech:2026-12-10:58a3a402
+  account: alitech
+  title: 可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）
+  article: accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-013
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-014
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-015
+    targets: []
+  analysis_hash: sha256:f99b07fc8516ba959f69bc22e8c3c7b69612dd473258479afdb24d6ec7f22dd9
+- at: '2026-12-15T19:55:42+08:00'
+  article_uid: alitech:2026-12-03:0b57ae29
+  account: alitech
+  title: 如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍
+  article: accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-016
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-017
+    targets: []
+  analysis_hash: sha256:b979762dca47b525f54e81fbfd2d5e261b655f967d98bc9fc492137d35a3fc20
+- at: '2026-12-15T19:55:42+08:00'
+  article_uid: alitech:2026-12-01:642ba78e
+  account: alitech
+  title: Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁
+  article: accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-018
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-019
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-020
+    targets: []
+  analysis_hash: sha256:f79fced34aaa00067690743b6b791eefa77c215a05fb5927ae8a7b2fe9eb3ba4

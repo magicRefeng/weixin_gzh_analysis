@@ -5,9 +5,13 @@
 - **微信号**：待核实
 - **跟踪状态**：`active` ｜ **建议频率**：weekly
 - **跟踪重点**：后台架构、AI 工程化、研发效能与工程文化
-- **归档统计**：共 0 篇 ｜ 已分析 0 篇 ｜ 待分析 0 篇
+- **归档统计**：共 3 篇 ｜ 已分析 3 篇 ｜ 待分析 0 篇
 - **备注**：首批建议清单，按需调整
 
 ## 文章列表
 
-暂无归档文章。将原文放入 `inbox/<account-slug>/` 并运行 ingest 后自动生成。
+| 发布日期 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
+| --- | --- | --- | --- | --- |
+| 2026-12-14 | [大家都在用AI写代码，我们却用AI删掉了30万行代码](articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | 已分析 | 2026-12-15 19:52 |
+| 2026-11-30 | [让AI 24小时维护自己的代码仓库：腾讯LoopForge实战指南](articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | 已分析 | 2026-12-15 19:52 |
+| 2026-11-13 | [不只是Memory：Ontology如何让Coding Agent越用越懂项目？](articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | 已分析 | 2026-12-15 19:52 |

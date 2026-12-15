@@ -1,7 +1,185 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: llm-applications
-next_claim_number: 1
-updated_at: null
-claims: []
-changelog: []
+next_claim_number: 7
+updated_at: '2026-12-15T19:55:44+08:00'
+claims:
+- id: C-001
+  kind: conclusion
+  statement: 搜索运营 Agent 前期的核心瓶颈是领域知识供给不足：数据资产分散、指标口径不一致、分析依赖个人经验，导致取数以周计且不可复现；把实体、关系、指标口径建成 Ontology 后，单次分析在文中案例中可压缩到分钟级。
+  evidence: 文中描述服务零售搜索运营场景：日百万级长尾词只能盯百级 Top 词，异动分析手写 SQL、响应以周计；日增 TB 级日志、单表上百字段；并从数据分散、口径不统一、依赖经验三方面说明问题，称知识结构化后链路跑通、单次分析从周级压缩到分钟级。
+  confidence: medium
+  scope: 美团服务零售搜索运营场景
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-10:21743452
+    article: accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    published_at: '2026-12-10T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:43+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    note: 单业务案例；分钟级为作者报告值，未给样本量。
+- id: C-002
+  kind: conclusion
+  statement: 领域知识供给解决“Agent 知不知道怎么做”，幻觉治理解决“结果可不可信”，两者是不同问题；算错指标、混淆口径、查询失败仍输出完整结论等错误必须由确定性校验与独立复核兜底，无法靠提示词消除。
+  evidence: 文中明确表示“知识供给解决 AI 知不知道怎么做，幻觉治理解决结果可不可信，后者无法靠提示词消除，必须由确定性校验与独立复核兜底”，并举例错误不报错、不留痕、数字悄悄偏。
+  confidence: high
+  scope: 企业数据分析 Agent
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-10:21743452
+    article: accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    published_at: '2026-12-10T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:43+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    note: ''
+- id: C-003
+  kind: practice
+  statement: 针对长流程任务需要搭建分层评测体系与语义层消融实验，用评测驱动本体与 Agent 持续优化，而非只看单次演示。
+  evidence: 文章第 3.3 节为“语义层的消融实验”，第 4 节为运营本体评测建设（含长流程 Agent 评测难点、评测集与标准、评测流程）；摘要称搭建面向长程任务的分层评测体系，以评测驱动本体持续优化。
+  confidence: medium
+  scope: 该搜索运营 Agent 项目
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-10:21743452
+    article: accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    published_at: '2026-12-10T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:43+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+    note: 未在可见内容中给出完整对照数值。
+- id: C-004
+  kind: fact
+  statement: 传统数据生产一次研发通常涉及 6+ 个系统和 20+ 次操作；美团 AIDE 将其重构为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。
+  evidence: 文中第 1.2 节给出 6+ 系统、20+ 次操作；摘要与技术路线“工具先行，知识跟上”说明 AIDE 的流程定位。
+  confidence: high
+  scope: 美团数据研发场景
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-03:a9c5a229
+    article: accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    published_at: '2026-12-03T10:31:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    note: ''
+- id: C-005
+  kind: conclusion
+  statement: 面向生产的数据研发 Agent 必须把业务判断和关键变更保留给人工确认，权限、安全与运行状态由平台校验，而不是把最终决定权交给 Agent。
+  evidence: 摘要明确“任务执行中，业务判断和关键变更保留人工确认，权限、安全与运行状态由平台校验”；第 3 章围绕“让 Agent 在可控约束下完成生产”。
+  confidence: high
+  scope: 企业级数据研发 Agent
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-03:a9c5a229
+    article: accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    published_at: '2026-12-03T10:31:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    note: ''
+- id: C-006
+  kind: practice
+  statement: AIDE 的知识飞轮以业务域组织语义层（术语、指标口径、实体关系、资产映射），将开发人员经验确认后沉淀，并用日常反馈与评测更新知识和召回策略，同时通过治理避免知识越积越不可靠。
+  evidence: 摘要和目录第 4 章给出语义层建设、开发即沉淀、反馈与治理；第 5 章为数据总线驱动的持续改进与三层评测体系。
+  confidence: medium
+  scope: 美团 AIDE 内部落地实践
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-03:a9c5a229
+    article: accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    published_at: '2026-12-03T10:31:00+08:00'
+    role: origin
+    added_at: '2026-12-15T19:55:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T19:55:44+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+    note: 文章为大会分享整理，未详列全部量化结果。
+changelog:
+- at: '2026-12-15T19:55:43+08:00'
+  article_uid: meituantech:2026-12-10:21743452
+  account: meituantech
+  title: 让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践
+  article: accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+  analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  analysis_hash: sha256:ad5367b6788225d39eed5e3d3f4cd6320532db6ce26d35f0285dbb7c4a563553
+- at: '2026-12-15T19:55:44+08:00'
+  article_uid: meituantech:2026-12-03:a9c5a229
+  account: meituantech
+  title: 从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践
+  article: accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+  analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-006
+    targets: []
+  analysis_hash: sha256:2701b34fd5b2457d9833a4cf76e298735a39faa53beb5a85a357bf20e80da660
