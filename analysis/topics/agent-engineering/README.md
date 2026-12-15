@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-15 20:32 ｜ 分析文章：12 篇 ｜ 来源公众号：6 个 ｜ 有效条目：35 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-16 00:07 ｜ 分析文章：13 篇 ｜ 来源公众号：7 个 ｜ 有效条目：39 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -43,6 +43,9 @@
 | C-033 | 结论 | Personal Agent 的核心不是更大的 Prompt 或知识库+工具，而是两个共享状态的循环（在线协同、离线主动）和三个平面/八个模块；架构要守住三组边界：运行实例与共享状态分离、问题发现与行动授权分离、模型输出与事实写回分离。 | 高 | Personal Agent 参考架构 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
 | C-034 | 结论 | 多端 Personal Agent 应保持一个逻辑身份、多个执行实例；Session 可以属于实例，但工作状态必须属于系统，新实例通过读取可接续工作状态继续；记忆至少区分 Session、live、Goal、Memory、Evidence 五种读写协议，不能只画一个 Memory 方框。 | 中 | 多端/个人 Agent 系统设计 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
 | C-035 | 实践 | Personal Agent 架构把“发现问题”和“允许行动”分开：Goal Engine 先产出 Gap 再让 Planner 生成任务，Policy Engine 依据问题来源、行动档位和风险授权；模型只生成意图，有副作用的动作必须经过 Execution Controller 的准备、预检、提交、验证四阶段并写入 Evidence Ledger。 | 中 | 个人 Agent 运行时与治理 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
+| C-037 | 结论 | 上下文中的规则不是免费的，会产生“决策债务”：系统提示词、CLAUDE.md、Skills、Memory 与用户输入可能互相冲突，模型需要判断优先级、适用范围和真实意图，消耗的不只是 Token 还有决策注意力；模型越强，用于补偿模型能力的旧规则折旧越快，可能从护栏变成噪声。 | 高 | Coding Agent 长期上下文与规则治理 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
+| C-038 | 结论 | AI Agent 治理正从自然语言文字约束迁移到系统结构：按“模型可自行判断 / 按需加载 / 必须由系统强制”分工，身份与通用边界放 System Prompt，仓库用途与不可推断约束放 CLAUDE.md/AGENTS.md，流程知识放 Skills 按需触发，当前任务材料放 References，权限/审批/测试放 Harness；能用接口状态机表达的边界不应写成长篇说明。 | 高 | Agent 上下文工程与治理设计 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
+| C-039 | 结论 | 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。 | 高 | 企业级 Agent 治理 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
 
 ## 2. 重要事实与数据
 
@@ -52,6 +55,7 @@
 | C-015 | 数据 | 随着自我改进规则持续补充，作者实践中的外围规则与校验代码增长到近万行，构成显著的工程资产与维护复杂度。 | 中 | 作者过去三个月的工程实践 | [阿里技术 2026-12-10](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) |
 | C-019 | 数据 | Qoder Cloud Agents 日任务量三个月内从十万级增至 2000 多万；重构后会话启动耗时 P99 低于 500 毫秒、单用户支持 1 万并发、沙箱综合成本约为常驻模式的 1%，相同底座模型下端到端有效任务评分比同类平台高 15.7 分。 | 中 | 阿里 Qoder Cloud Agents，2026 年生产数据 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) |
 | C-024 | 数据 | Keeta 客服模型经过五轮迭代后，31B 模型 Bad Case 率下降到线上强模型的一半以下，线上满意度小幅超过线上强模型。 | 中 | Keeta 外卖售后客服 Agent | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) |
+| C-036 | 事实 | 2026 年 7 月 25 日，Claude Code 团队的 Thariq 分享：面向 Claude Opus 5、Claude Fable 5 等新模型，团队删除了超过 80% 的 Claude Code 系统提示词，编码评测没有出现可测量的损失。该结果为原文披露，作者提醒不能推导为所有 Agent 都应删掉 80% 提示词。 | 中 | Claude Code 特定模型与内部编码评测 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -77,6 +81,7 @@
 | 2026-10-28 | 玄姐聊 AGI | 镜像 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md) | 新增 C-033；新增 C-034；新增 C-035 |
 | 2026-10-06 | 架构师 | 镜像 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | 新增 C-027；新增 C-028；新增 C-029 |
 | 2026-08-17 | 玄姐聊 AGI | 镜像 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) | [分析 · workbuddy-manual-init](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md) | 新增 C-030；新增 C-031；新增 C-032 |
+| 2026-07-26 | dolphin07 | 微信 | [Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) | [分析 · workbuddy-manual-init](analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) | 新增 C-036；新增 C-037；新增 C-038；新增 C-039 |
 
 ## 6. 维护记录（最近 12 次）
 
@@ -84,6 +89,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-16 00:07 | [Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)（[分析](analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)） | 新增 C-036；新增 C-037；新增 C-038；新增 C-039 |
 | 2026-12-15 20:32 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md)（[分析](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md)） | 新增 C-033；新增 C-034；新增 C-035 |
 | 2026-12-15 20:32 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md)（[分析](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md)） | 新增 C-030；新增 C-031；新增 C-032 |
 | 2026-12-15 20:32 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)（[分析](analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)） | 新增 C-027；新增 C-028；新增 C-029 |
@@ -95,4 +101,3 @@
 | 2026-12-15 19:55 | [不只是Memory：Ontology如何让Coding Agent越用越懂项目？](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md)（[分析](analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md)） | 新增 C-010；新增 C-011；新增 C-012 |
 | 2026-12-15 19:55 | [AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md)（[分析](analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md)） | 新增 C-007；新增 C-008；新增 C-009 |
 | 2026-12-15 19:55 | [从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md)（[分析](analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md)） | 新增 C-004；新增 C-005；新增 C-006 |
-| 2026-12-15 19:55 | [EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区](../../../accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md)（[分析](analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md)） | 新增 C-001；新增 C-002；新增 C-003 |

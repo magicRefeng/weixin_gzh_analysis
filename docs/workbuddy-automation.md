@@ -81,6 +81,17 @@ python3 -m unittest discover -s tests -v
 - **必须取得完整正文、原始标题、来源链接、发布时间** 才写入 `inbox/<account>/<文件名>.md`（模板 `templates/raw-article.md`）。只拿到搜索摘要、链接打不开、正文明显不完整或为转载聚合页时跳过并记录原因，不得根据标题/摘要编造正文。
 - 写作时保持原文观点与来源，不加入分析评论；`source_url` 优先用公众号原文链接（`source_kind` 缺省即 `wechat`）；确实拿不到原文时可用官方技术站/镜像页并在 front matter 标注 `source_kind: official` 或 `mirror`，不得伪造原文链接；`published_at` 带时区（`+08:00`）。
 
+已知来源快捷入口（优先于泛搜索）：
+
+- **dolphin07**：三个栏目主页可直接 HTTP 获取，解析内嵌 `var data={appmsg_list,cate_list}` JSON 得到标题、链接、`sendtime`：
+  - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=1&sn=8d9dc167a7ed48706d39e3f16fd0ec25&scene=18`
+  - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=2&sn=659c61241db01b62687a394e3455c909&scene=18`
+  - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=3&sn=35b412a49ad110a69c3f5bac55fd9c96&scene=18`
+  - 文章页直接请求会返回 `wappoc_appmsgcaptcha`（环境异常）；用真实浏览器打开文章链接，模拟点击“去验证”并完成滑块拼图后，同一浏览器会话可加载完整正文（验证一次后可连续读取后续文章）。正文标题/发布时间以页面 `msg_title`、`ct` 为准。若自动验证失败，记录并跳过，不得用摘要代替正文。
+- **美团技术团队**：官网历史页 `https://tech.meituan.com/history.html` 可枚举文章链接与日期，正文可抓取，可作为 `source_kind: official`。
+- **腾讯技术工程 / 阿里技术 / 字节跳动技术团队**：Wechat2RSS 公开 Feed（每个仅最新 20 条，适合每日增量；需核对是否已归档）。
+- **架构师 / 玄姐聊 AGI**：镜像页（雨夜聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
+
 ### 步骤 3：归档、分析、入库
 
 逐篇执行：

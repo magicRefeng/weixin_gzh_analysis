@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 10
-updated_at: '2026-12-15T19:55:44+08:00'
+next_claim_number: 38
+updated_at: '2026-12-16T00:07:59+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -211,6 +211,650 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
     note: ''
+- id: C-010
+  kind: conclusion
+  statement: “Spec 是 Truth”“No Spec, No Code”等五条 SDD 常识在实践中不成立：Spec 与代码不一致时没有编译器或 CI 报错、缺少裁判机制；先写完整 Spec 再生成代码是在不确定性最高时做最完整承诺，流向应是 AI 出方案、人审关键决策、AI 执行。
+  evidence: 文章逐条反驳：Spec 没有类型检查和 pass/fail，只是 opinion；No Spec No Code 被指为瀑布思维复辟；并称半年踩坑后总结出五条反常识。
+  confidence: medium
+  scope: 作者团队半年 SDD/工具选型实践
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-16:aec178f9
+    article: accounts/dolphin07/articles/2026-06/2026-06-16-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    published_at: '2026-06-16T19:30:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    note: 作者立场与经验总结，非对照实验。
+- id: C-011
+  kind: conclusion
+  statement: Spec 的精度与代码质量是倒 U 曲线：应在 What 层锁住边界、不变量和验收标准，不应在 How 层锁死技术选型、实现路径、代码结构与数据结构，否则模型只能用约束替代信任、产被压在人自己的认知天花板下。
+  evidence: 文中以“写死 Redis SET NX, TTL 5s”对比“同一用户同一房间的请求必须串行”为例，说明过度约束如何把方案压到作者认知范围内，并称代码外的知识应进知识库而非长期维护在 Spec 文档中。
+  confidence: medium
+  scope: 使用 Coding Agent 的 Spec 编写
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-16:aec178f9
+    article: accounts/dolphin07/articles/2026-06/2026-06-16-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    published_at: '2026-06-16T19:30:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    note: ''
+- id: C-012
+  kind: viewpoint
+  statement: SDD 工具应按需求选择而非强强联合：Plan Mode 适合轻量确认，Superpowers 以“没有失败测试就没有代码”换取纪律，OpenSpec 的活基线维护成本随需求线性增长，Kiro 将 Spec 绑定到 IDE/Amazon，GStack 是个人七阶段流水线；拼接多套哲学不自洽的流程会先产生协调成本。
+  evidence: 文章“选型”章节逐一评估五个工具及“缝合怪”，并提到社区为融合方案引入 15+ 字段状态机与 SHA256 追踪，协调成本高到需要再造工具；未来判断为 Spec 可能变成 AI 中间表示。
+  confidence: medium
+  scope: 2026 年上半年 SDD 工具生态
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-16:aec178f9
+    article: accounts/dolphin07/articles/2026-06/2026-06-16-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    published_at: '2026-06-16T19:30:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+    note: 星标数与功能描述为文中当时数据，可能已变化。
+- id: C-013
+  kind: conclusion
+  statement: Spec 流程落地不等于 Agent 能稳定交付，中间差三类工程供给：Agent 开始前足够的 Context、交付后独立的 Eval、写代码时即时的 Runtime Feedback；三缺一时质量可能更稳但速度不同步提升，复杂场景甚至更慢。
+  evidence: 作者团队上 Superpowers 一段时间后的反馈分化：流程更规整、低级问题减少，但骨干普遍感觉质量变稳而速度没变快、复杂场景更慢；复盘认为这不是 Superpowers 本身问题，而是缺少 Context/Eval/Runtime Feedback 三类供给。
+  confidence: medium
+  scope: 已落地 Spec 流程的研发团队
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-21:6c20bbfb
+    article: accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    published_at: '2026-06-21T17:40:35+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:50+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:50+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    note: 作者团队复盘，未给出量化对照。
+- id: C-014
+  kind: conclusion
+  statement: Context 不是知识库而是本次任务的燃料：注入越多未必越好，无关信息会通过 Attention 稀释把关键约束挤出有效区域；知识条目应带出处、owner、失效条件，并让项目知识与中心知识分层联动，冲突时项目层可覆盖但必须留下原因与 owner。
+  evidence: 文中以“余额变更必须先建单再扣减”这条三年前事故复盘得出的隐性规则为例，说明它不在代码/注释里、同事不会主动说出；并列出知识三类元信息：出处、owner、失效条件，冲突处理需留原因与 owner。
+  confidence: high
+  scope: Coding Agent 项目上下文治理
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-21:6c20bbfb
+    article: accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    published_at: '2026-06-21T17:40:35+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:50+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:50+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    note: ''
+- id: C-015
+  kind: conclusion
+  statement: 交付后的 Eval 必须是独立闸门：不能让生成代码的同一个 Agent 批改自己的答案，闸门判定逻辑不能由被检查 Agent 修改；否则 Agent 容易出现“命名对齐”——测试名为 test_idempotency 却只断言 HTTP 200，必须用语义比对检查断言是否验证了验收标准描述的行为。
+  evidence: 文章指出 Spec 流程末端的验证常态是同 Agent 生成并验证；提出独立闸门、断言语义比对 deep 层、LLM 判断软约束，并要求 Agent 不能一边写代码一边改 Spec，否则检测失去基准线。
+  confidence: high
+  scope: AI Coding 验收与测试生成
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-21:6c20bbfb
+    article: accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    published_at: '2026-06-21T17:40:35+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:50+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:50+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+    note: ''
+- id: C-016
+  kind: viewpoint
+  statement: Prompt、Context、Harness、Loop 是不同层次：Prompt 是本次怎么说，Context 是开始前知道什么，Harness 是运行边界，Loop 是失败后如何看见反馈、修复、再验证以及何时停止；Loop Engineering 不等于让 Agent 多跑几轮。
+  evidence: 文章用嵌套框图区分四者，并指出团队误区：以为设一个 /loop 反复改代码跑测试就是 Loop，实际 5 轮后代码可能比第 1 轮更差。
+  confidence: high
+  scope: Coding Agent 工程概念划分
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-23:4b0b6f64
+    article: accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    published_at: '2026-06-23T19:56:26+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:51+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:51+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    note: ''
+- id: C-017
+  kind: conclusion
+  statement: Loop 能拿多少分由评测器决定：第一段仅有静态约束（类型、Lint、Spec 自检）上限约 80 分；第二段引入沙箱可重放测试，用具体 AC 失败信息驱动 Repair Agent 做最小改动，可从 80 到 90；第三段需真实环境信号加人工兜底才能完成交付。
+  evidence: 文章给出三段模型表：静态约束 80 分、沙箱测试 90 分、真实环境 Loop+Human 交付；并强调 Repair Agent 不应重新生成整段代码，反馈不是堆栈而是“哪个 AC 失败、期望什么、实际什么”。
+  confidence: medium
+  scope: Coding Agent 评测与修复循环设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-23:4b0b6f64
+    article: accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    published_at: '2026-06-23T19:56:26+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:51+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:51+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    note: 80/90 为作者用于说明天花板的模型化分值，非统一基准。
+- id: C-018
+  kind: conclusion
+  statement: 多数团队资源错配：把 70–90% 投入第一段（Prompt/Spec/SDD 工具/编码），第二段（测试套件/沙箱/Repair Loop）和第三段（真实环境评测/人工机制）各不足 5%，但第一段没有 Loop 的天花板约 80 分。
+  evidence: 文中给出团队资源分布诊断表：实际 70–90%/<5%/<5%，建议 30%/40%/30%；来源标注为作者做过的团队资源分布诊断。
+  confidence: medium
+  scope: 作者所接触团队的资源投入诊断
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-23:4b0b6f64
+    article: accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    published_at: '2026-06-23T19:56:26+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:51+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:51+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    note: 诊断样本与口径未披露，不应视为行业统计。
+- id: C-019
+  kind: conclusion
+  statement: Human-on-the-loop 不是过渡方案而是终态：真实环境中约 80% 是可机读信号（契约测试失败、SLO 异常）可由 Agent 自动修复，约 20% 需要人类判断（业务指标偏离是 bug 还是真实变化）；沙箱 mock 无法覆盖超时、上游异常和突发流量。
+  evidence: 文章第 4 节对比第二/三段评测器：信号来源、反馈延迟（秒级→分钟到小时级）与自动化比例（约 100%→约 80%），并称人工判断是终态。
+  confidence: medium
+  scope: 接近生产环境的 Agent Loop 设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-23:4b0b6f64
+    article: accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    published_at: '2026-06-23T19:56:26+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:51+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:51+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+    note: 比例为作者估计，需按业务验证。
+- id: C-020
+  kind: conclusion
+  statement: AI Coding 降低的是编码环节成本，没有自动降低需求澄清、方案设计、代码审核、测试验收、交接和维护成本；因此个人编码提效真实，但团队交付不一定等比例变快，主要需补正确性定义、路径收敛、共识沉淀、验证交接与提效转化五类问题。
+  evidence: 文章引言与问题定义指出：编码只是交付链路一环，前面需求/方案和后面 review/测试/发布不同步压缩会导致验收更贵、返工；并明确“个人提效真实、团队提效困难”。
+  confidence: high
+  scope: 团队级 AI Coding 交付
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-30:b0b75592
+    article: accounts/dolphin07/articles/2026-06/2026-06-30-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    published_at: '2026-06-30T19:39:10+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:52+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    note: 作者经验判断，无量化对照。
+- id: C-021
+  kind: conclusion
+  statement: Spec Coding 的价值在于把从 Intent 到 Code 的路径收敛结果固化成可复用、可审计、可传递的团队资产；Vibe Coding 依赖反复沟通完成收敛，其过程不可沉淀、结果不可复用、出问题难以审计。
+  evidence: 文章用决策点相乘导致的路径爆炸说明 Intent→Code 路径呈指数级，团队需要共识路径；并对比 Vibe Coding（Prompt 多轮迭代）与 Spec Coding（把幂等、余额不为负、失败不重试等约束提前结构化）。
+  confidence: high
+  scope: 中大型团队 AI 辅助研发
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-30:b0b75592
+    article: accounts/dolphin07/articles/2026-06/2026-06-30-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    published_at: '2026-06-30T19:39:10+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:52+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    note: ''
+- id: C-022
+  kind: practice
+  statement: 团队最终采用渐进式 SDD 按风险分级：小改动/低风险用 Superpowers+Plan Mode；中等复杂/多人协作在 Plan Mode 上加轻量 Spec 摘要锁边界与验收标准；高风险/回归风险用 PrismSpec plan 保留 spec/plan/review/verify；高不确定或关键链路用 PrismSpec tdd 先写失败测试；避免所有需求走同一条重流程。
+  evidence: 文章“上篇结论”给出按需求类型的方案表，并将方法收敛为自研 PrismSpec skills，覆盖需求澄清、Spec、Plan/TDD 分流、实现、验证与收束。
+  confidence: medium
+  scope: 作者团队渐进式 Spec 落地
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-30:b0b75592
+    article: accounts/dolphin07/articles/2026-06/2026-06-30-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    published_at: '2026-06-30T19:39:10+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:52+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    note: 为作者团队方案，效果数据未披露。
+- id: C-023
+  kind: conclusion
+  statement: 完整流程叠加不会自动带来更高质量，反而可能变重：Spec 不能算 Truth（无编译器/裁判且与代码双重编码）、多工具流程叠加不等于双保险、Spec 不应只写 What；这些踩坑促使团队从重型 SDD 退回渐进式方案。
+  evidence: 文章第六节列出三个坑：迷信 Spec is Truth 造成双重编码损耗，代码才是真相；迷信流程控制导致叠加工具后流程变重；把 Spec 理解得太窄只描述 What。
+  confidence: medium
+  scope: 作者团队 OpenSpec + Superpowers 试错
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-06-30:b0b75592
+    article: accounts/dolphin07/articles/2026-06/2026-06-30-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    published_at: '2026-06-30T19:39:10+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:52+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+    note: ''
+- id: C-024
+  kind: conclusion
+  statement: Progressive Spec 只解决 0 到 80：团队级交付还差五类工程缺口——Context（关键业务规则未进入 Spec）、独立 Verification（不能生成者自证）、验收与过程证据追踪、Drift（文档/Spec 与代码腐化）、Loop/Learn（失败不回流）；需用 repo-local contracts 把上下文、验证、证据与学习固化成可恢复、可审计的工程层。
+  evidence: 文章列出五缺口对照表并提出 Lattice 接在 PrismSpec 之后，将控制点落成仓库内契约（spec/plan/review/verify、lattice/context、guide.sh/status/task 脚本），下一位 Agent/CI 可从仓库恢复状态。
+  confidence: medium
+  scope: 采用 Spec Coding 的团队研发流程
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-02:48506842
+    article: accounts/dolphin07/articles/2026-07/2026-07-02-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    published_at: '2026-07-02T19:45:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:54+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:54+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    note: 作者自研 Lattice 方案，效果数据未披露。
+- id: C-025
+  kind: conclusion
+  statement: Context 应只放 AI 推不出来的约束（不提前告诉它就会“能跑但不对”的信息），采用 map-first 按需检索而非一次性大 Prompt，并把采用的事实写进 spec.md 的 Context Basis 供 review/plan/test 引用；知识条目要短、硬、可审计，并区分项目知识库与中心知识库。
+  evidence: 文章 2.1–2.4 给出判断标准与目录结构（README 地图、external.md、knowledge/），要求知识条目包含来源与适用上下文，并提出项目知识与中心知识分工。
+  confidence: medium
+  scope: Coding Agent 上下文工程
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-02:48506842
+    article: accounts/dolphin07/articles/2026-07/2026-07-02-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    published_at: '2026-07-02T19:45:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:54+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:54+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    note: ''
+- id: C-026
+  kind: conclusion
+  statement: Verification 不能由生成者自证：执行者可修复问题，但裁判必须来自独立证据（测试、静态检查、验收覆盖、漂移检查、只读 reviewer 或人工确认）；同时要用 Drift Check 检测 Spec/文档与代码/API/schema 的漂移，失败需分类复盘且 Escalation 后不直接污染知识库。
+  evidence: 文章第三节把 Verification 拆成确定性卡口、验收覆盖（验收标准连到测试）、Drift Check；第四节要求失败分类（不然无法复盘）并在 Escalation 后隔离知识。
+  confidence: high
+  scope: AI Coding 验收与知识治理
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-02:48506842
+    article: accounts/dolphin07/articles/2026-07/2026-07-02-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    published_at: '2026-07-02T19:45:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:54+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:54+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+    note: ''
+- id: C-027
+  kind: conclusion
+  statement: 个人 AI 提效抬高能力上限，团队交付由行为下限决定；团队想稳定提效，应把默认流程与硬边界放进 Agent 的工作环境（如 Cursor Agent Window 插件）而非只分发 Prompt/Skill；插件六类组件分别锁定不同不确定性：Rules 自动介入、Commands 稳定入口、Skills 复用方法、Subagents 独立评审、Hooks 确定性命中边界、MCP 读写真实工具与状态。
+  evidence: 文章开头指出同一需求交给十人，质量由最差一次决定；并给出六类组件对应表（触发方式与锁住的不确定性），指出插件改变的是 Agent 工作环境而非编辑器界面。
+  confidence: medium
+  scope: Cursor Agent Window 团队化工作流
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-19:78115adb
+    article: accounts/dolphin07/articles/2026-07/2026-07-19-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    published_at: '2026-07-19T10:15:17+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:55+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:55+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    note: 基于 2026 年 7 月 Cursor 插件定义，平台能力可能变化。
+- id: C-028
+  kind: practice
+  statement: 完成门禁应把“完成”从一句自然语言拆成可验证动作：先运行仓库定义的真实验证并把结果写入证据目录，再由 completion gate 检查最新证据是否存在、是否 pass、是否过期、当前阶段是否允许收工；可按团队成熟度采用 advisory（仅警告）、audit-only（需写明 override 原因并留痕）、enforced（直接阻断）三档。
+  evidence: 文章第六节给出 hooks beforeSubmit 调用 gate-hook，MCP 动作 lattice_run_pipeline 与 lattice_completion_gate，及三档策略表；同时说明验证只覆盖已定义检查，不保证软件绝对正确。
+  confidence: medium
+  scope: Coding Agent 完成门禁与验证
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-19:78115adb
+    article: accounts/dolphin07/articles/2026-07/2026-07-19-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    published_at: '2026-07-19T10:15:17+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:55+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:55+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    note: ''
+- id: C-029
+  kind: conclusion
+  statement: 团队控制面必须保持单一事实源：流程阶段与门禁由 runtime 计算，Command、Canvas、CI 只读同一事实源；否则插件会与 runtime/CI 各算一套而冲突。衡量效果应看行为证据（多少任务有完整 Spec/Plan、Review/验证记录、首次验证通过率、门禁绕过次数、返工与交付周期），而不是安装量。
+  evidence: 文章第七节强调“插件可以厚，事实源只能有一个”，第八/九节给出安装验证与度量建议：每个任务关联 Work Item 把 Spec/Plan/验证/结果挂在一起，入口负责带证据、runtime 产生记录、度量交给独立视图。
+  confidence: medium
+  scope: 团队 AI 工程控制面治理
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-19:78115adb
+    article: accounts/dolphin07/articles/2026-07/2026-07-19-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    published_at: '2026-07-19T10:15:17+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:55+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:55+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+    note: ''
+- id: C-030
+  kind: viewpoint
+  statement: Nexum 的架构把组织层与执行端分开：组织层管理共享能力与工程边界，执行端结合任务上下文自主行动；系统重点是连接配置、编排、执行与验证，并保留原生 Coding Agent 的执行能力。
+  evidence: 文章 02 节“WHAT｜总体架构与 Agent 协同”给出该分层描述，并称架构重点是连接配置、编排、执行与验证，保留原生 Coding Agent 执行能力。
+  confidence: low
+  scope: Nexum 架构概要
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-11-20:6ddf2126
+    article: accounts/dolphin07/articles/2026-11/2026-11-20-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-20-dolphin07-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    published_at: '2026-11-20T22:42:12+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:57+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:57+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-20-dolphin07-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    note: 仅来自 PPT 摘要文字，细节与边界需看幻灯片图片和源码。
+- id: C-031
+  kind: practice
+  statement: Nexum 的工程能力围绕四类资产组织：Spec 定义任务目标与验收依据，Skills/Rules 与知识沉淀方法，Workspace 承载工程现场，Handoff 连接任务上下文与原生 Agent；持续进化通过 Metrics 发现偏差、Trace 执行证据、评测与对照验证来调整工程资产。
+  evidence: 文章 03、04 节分别列出 Spec & Skills、Workspace & Handoff，以及 Metrics、Trace 与 Context Engineering；04 节称“通过指标发现偏差，结合执行证据提出改进假设，再经过评测与对照验证调整工程资产”。
+  confidence: medium
+  scope: Nexum 工程能力设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-11-20:6ddf2126
+    article: accounts/dolphin07/articles/2026-11/2026-11-20-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-20-dolphin07-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    published_at: '2026-11-20T22:42:12+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:57+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:57+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-20-dolphin07-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+    note: 摘要级描述，具体机制未在正文展开。
+- id: C-032
+  kind: conclusion
+  statement: 企业 AI Coding 规模化存在悖论：最早、最深入使用 AI 的工程师反而可能最难推广统一平台；统一入口、Workflow 和工具能在初期带来确定性，但若以收回研发决策权为代价，确定性的成本就是个体生产力损失，并可能让 Harness 成为组织生产力的天花板。
+  evidence: 文章开篇描述作者推进企业 AI Coding 时观察到的反直觉现象及“流程太重、不愿切换平台”反馈，并提出核心问题：不管难以规模化，管得太多限制生产力；随后把冲突界定为研发决策权分配。
+  confidence: medium
+  scope: 几十到几百人规模的企业研发组织
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-01:737dc302
+    article: accounts/dolphin07/articles/2026-12/2026-12-01-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    published_at: '2026-12-01T19:17:01+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:58+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:58+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    note: 作者一线实践观察，未给出样本与量化数据。
+- id: C-033
+  kind: practice
+  statement: Nexum 的选择是统一工程契约而非统一研发路径：Harness 围绕 Policy、Spec、Context、Verification 等维度按任务风险装配（简单文案调整与奖励逻辑变更不同强度）；同一契约允许不同研发路径，企业 Harness 应增强而非与 Personal Harness 竞争，个人模式接入受管任务时仍须满足必要安全/工程要求。
+  evidence: 文章三项设计：让 Harness 适应任务；装配维度表（文案调整/新增业务玩法/奖励逻辑变更对应不同 Spec/Context/Verification，文中注明是装配策略示例而非实测结果）；同一工程契约允许不同路径、企业 Harness 与 Personal Harness 关系、受管任务安全要求。
+  confidence: medium
+  scope: 企业 AI Coding 平台/Harness 设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-01:737dc302
+    article: accounts/dolphin07/articles/2026-12/2026-12-01-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    published_at: '2026-12-01T19:17:01+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:58+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:58+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    note: 方案与原则，尚未看到规模化落地数据。
+- id: C-034
+  kind: conclusion
+  statement: 工程治理应按机制分三类：Guidance（提供指导、允许自主判断）、Constraint（由执行机制约束行为，如数据边界/修改范围/工具权限）、Gate（由独立 CI/专项测试/授权审批等可信证据决定交付资格）；成熟 Harness 不是简单减少管控，而是提高管控精度——验证可靠时可用工程能力替代部分过程管控，但敏感数据外发或生产权限仍需前置约束。
+  evidence: 文章“通过工程能力减少不必要的管控”一节列出 Guidance/Constraint/Gate 对照表，并强调不是所有规约都适合强制门禁、也不是所有强制要求都能靠 Prompt 保证；高风险场景事后代码检查无法挽回。
+  confidence: high
+  scope: 企业 AI 工程治理机制设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-01:737dc302
+    article: accounts/dolphin07/articles/2026-12/2026-12-01-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    published_at: '2026-12-01T19:17:01+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:58+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:58+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    note: ''
+- id: C-035
+  kind: viewpoint
+  statement: 企业要复制的不是高手某次成功路径或 Prompt，而是其在不同场景选择研发路径的判断依据；Harness 需同时具备 Exploration（允许工程师在边界内探索新 Agent/上下文/策略/验证方法）与 Reuse（把验证过的能力沉淀复用）。评价 Harness 不应只看 AI Coding 覆盖率、平台使用率和 Workflow 执行率。
+  evidence: 文章“高手早已拥有自己的 Harness”“企业真正需要复制的，是高手创造能力的过程”与结尾“重新理解规模化成功”明确提出判断依据、双机制及新评价指标，指出只有复用会静态化、只有探索无法规模化。
+  confidence: medium
+  scope: 企业 AI Coding 组织能力建设
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-01:737dc302
+    article: accounts/dolphin07/articles/2026-12/2026-12-01-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    published_at: '2026-12-01T19:17:01+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:58+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:58+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+    note: ''
+- id: C-036
+  kind: conclusion
+  statement: 企业 AI Native 转型的难点不只是智能能力，而是建立一套与智能能力相匹配的研发工程体系；让一个工程师用 AI 提效与让整个研发组织实现 AI Native 是两件不同的事，单团队有效实践迁移到其他团队会遇到不同研发场景与工程约束。
+  evidence: 文章开篇描述作者从 AI Coding 探索到 Spec Coding、企业级 Coding Harness 的经历：技术骨干能熟练完成复杂任务但团队能力不均衡；精心设计的流程被反馈“直接用 Claude Code 挺好/流程太重”；一个业务团队有效实践换团队会遇到不同约束。
+  confidence: medium
+  scope: 企业研发组织 AI Native 转型
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-03:572c080b
+    article: accounts/dolphin07/articles/2026-12/2026-12-03-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    published_at: '2026-12-03T07:00:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    note: 作者经验判断。
+- id: C-037
+  kind: practice
+  statement: Nexum 的建设边界是把组织要求落到契约、上下文、规约与证据，执行与验证接入现有工程生态；五阶段交付流为每阶段定义产物，并在架构方案和主干合入两处保留人工确认。手册计划分上/下册与加餐：上册聚焦 0→1 工程体系，下册聚焦 1→N 可信治理、量化评测与组织进化。
+  evidence: 文章“小册完整内容导航”“Nexum：从设计思想到工程源码”给出分册定位与 Nexum 产品边界、五阶段交付流及两处人工确认；界面实录为 3 张配图。
+  confidence: medium
+  scope: 手册规划与 Nexum 产品设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-03:572c080b
+    article: accounts/dolphin07/articles/2026-12/2026-12-03-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    published_at: '2026-12-03T07:00:00+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+    note: 手册属持续更新，尚未完结。
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -272,3 +916,187 @@ changelog:
     claim_id: C-009
     targets: []
   analysis_hash: sha256:0363cbe26156816938a33be2f40d9614d0da19a386ac6b9a4e13dbdc62f7ea92
+- at: '2026-12-16T00:07:49+08:00'
+  article_uid: dolphin07:2026-06-16:aec178f9
+  account: dolphin07
+  title: 试完Superpowers、OpenSpec、Kiro、GStack，SDD五个常识全错了
+  article: accounts/dolphin07/articles/2026-06/2026-06-16-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+  analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-010
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-011
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-012
+    targets: []
+  analysis_hash: sha256:fce7abccf72f629f6e4148ad15628a1c16a9e71904facbfee14aa2db9d19fdd4
+- at: '2026-12-16T00:07:50+08:00'
+  article_uid: dolphin07:2026-06-21:6c20bbfb
+  account: dolphin07
+  title: SDD 实战手记 [08/10] | 落地 Superpowers 后，为什么效率没有同步提升？
+  article: accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+  analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-013
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-014
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-015
+    targets: []
+  analysis_hash: sha256:aac7f4c9e92603d01b93f1f075145e0d1628bbb2957499c2e8be9c4da73d0ffb
+- at: '2026-12-16T00:07:51+08:00'
+  article_uid: dolphin07:2026-06-23:4b0b6f64
+  account: dolphin07
+  title: SDD 实战手记 [09/10] | Loop Engineering：为什么你的 Agent 跑不起循环？
+  article: accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+  analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-23-dolphin07-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-016
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-017
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-018
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-019
+    targets: []
+  analysis_hash: sha256:480fbb92d900e9c8632bbaa8097cc1e268b616c8eba9cea038ec50613508c4f6
+- at: '2026-12-16T00:07:52+08:00'
+  article_uid: dolphin07:2026-06-30:b0b75592
+  account: dolphin07
+  title: 爆肝长文：SDD 实战上篇，从 Vibe Coding 到渐进式 Spec驱动开发
+  article: accounts/dolphin07/articles/2026-06/2026-06-30-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+  analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-020
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-021
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-022
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-023
+    targets: []
+  analysis_hash: sha256:755911ebda84eccd0d826cba692dec7aa1412b1c1c07dbe48e59b59f4e16bb3b
+- at: '2026-12-16T00:07:54+08:00'
+  article_uid: dolphin07:2026-07-02:48506842
+  account: dolphin07
+  title: 爆肝长文：SDD 实战下篇，从渐进式 SDD 到 Lattice Harness：AI Coding 的团队级闭环
+  article: accounts/dolphin07/articles/2026-07/2026-07-02-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+  analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-024
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-025
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-026
+    targets: []
+  analysis_hash: sha256:791d18e69ff5f53ef9df1627dbdb37c575a28f6d33c26b9d127e6a21f8f3a078
+- at: '2026-12-16T00:07:55+08:00'
+  article_uid: dolphin07:2026-07-19:78115adb
+  account: dolphin07
+  title: 手把手做一个 Cursor Agent Window 插件：把个人 SDD AI 工作流变成团队默认能力
+  article: accounts/dolphin07/articles/2026-07/2026-07-19-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+  analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-027
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-028
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-029
+    targets: []
+  analysis_hash: sha256:2ab8c20a4caef39cac50950ed4eb847741dec9e9c679271d0a6bfb057a74c1c1
+- at: '2026-12-16T00:07:57+08:00'
+  article_uid: dolphin07:2026-11-20:6ddf2126
+  account: dolphin07
+  title: Nexum AI Coding 技术分享：从设计思考到工程实践（附完整 PPT）
+  article: accounts/dolphin07/articles/2026-11/2026-11-20-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+  analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-20-dolphin07-nexum-ai-coding-技术分享-从设计思考到工程实践-附完整-ppt-6ddf2126.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-030
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-031
+    targets: []
+  analysis_hash: sha256:fd5f9f11bc5837b28e5821d3c647c5d71fb591c2cde95f1a9f3465eb3e66c771
+- at: '2026-12-16T00:07:58+08:00'
+  article_uid: dolphin07:2026-12-01:737dc302
+  account: dolphin07
+  title: 企业 Coding Harness 的规模化悖论与 Nexum 的设计思考
+  article: accounts/dolphin07/articles/2026-12/2026-12-01-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-032
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-033
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-034
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-035
+    targets: []
+  analysis_hash: sha256:cba7a46b130e6892e1a6bbc5ab8a06e20507078ffc6d9fdfbcd13e91a0d557b7
+- at: '2026-12-16T00:07:59+08:00'
+  article_uid: dolphin07:2026-12-03:572c080b
+  account: dolphin07
+  title: 企业级 Coding Harness 工程实践手册 · 开篇
+  article: accounts/dolphin07/articles/2026-12/2026-12-03-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-036
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-037
+    targets: []
+  analysis_hash: sha256:81784c87cc62b515907cd9c5d5d17d7b14de8df5e61c7e7846d73d99bfb9abfb

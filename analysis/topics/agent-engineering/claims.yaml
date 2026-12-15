@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 36
-updated_at: '2026-12-15T20:32:47+08:00'
+next_claim_number: 40
+updated_at: '2026-12-16T00:07:56+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -824,6 +824,98 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
     note: ''
+- id: C-036
+  kind: fact
+  statement: 2026 年 7 月 25 日，Claude Code 团队的 Thariq 分享：面向 Claude Opus 5、Claude Fable 5 等新模型，团队删除了超过 80% 的 Claude Code 系统提示词，编码评测没有出现可测量的损失。该结果为原文披露，作者提醒不能推导为所有 Agent 都应删掉 80% 提示词。
+  evidence: 文章开头引用 Thariq 在 X 的分享及数字，文末“资料说明”标注基于其长文《The new rules of context engineering for Claude 5 models》，并明确指出 80% 来自 Claude Code 团队对新模型和自家编码评测的结果。
+  confidence: medium
+  scope: Claude Code 特定模型与内部编码评测
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-26:139884e0
+    article: accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    published_at: '2026-07-26T10:50:28+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    note: 二手转述 + 厂商自报评测，无独立复现。
+- id: C-037
+  kind: conclusion
+  statement: 上下文中的规则不是免费的，会产生“决策债务”：系统提示词、CLAUDE.md、Skills、Memory 与用户输入可能互相冲突，模型需要判断优先级、适用范围和真实意图，消耗的不只是 Token 还有决策注意力；模型越强，用于补偿模型能力的旧规则折旧越快，可能从护栏变成噪声。
+  evidence: 文章以系统提示词“适当位置留下文档”、Skill“不要添加注释”、用户“照旧版本行为实现”同时出现为例，并定义“决策债务”；还举 Claude Code 从“默认不写注释/不多行文档字符串”收敛为“写出与周围代码一致的代码”为例。
+  confidence: high
+  scope: Coding Agent 长期上下文与规则治理
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-26:139884e0
+    article: accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    published_at: '2026-07-26T10:50:28+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    note: ''
+- id: C-038
+  kind: conclusion
+  statement: AI Agent 治理正从自然语言文字约束迁移到系统结构：按“模型可自行判断 / 按需加载 / 必须由系统强制”分工，身份与通用边界放 System Prompt，仓库用途与不可推断约束放 CLAUDE.md/AGENTS.md，流程知识放 Skills 按需触发，当前任务材料放 References，权限/审批/测试放 Harness；能用接口状态机表达的边界不应写成长篇说明。
+  evidence: 文章给出上下文分层表与任务列表工具例子：不用 9000 多字符描述使用场景，而是清晰定义 pending/in_progress/completed 三态并声明同一时间只能一个进行中，让模型从接口理解边界；以及“能否从代码推断”等五个减法检查问题。
+  confidence: high
+  scope: Agent 上下文工程与治理设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-26:139884e0
+    article: accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    published_at: '2026-07-26T10:50:28+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    note: ''
+- id: C-039
+  kind: conclusion
+  statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
+  evidence: 文章末节“少写规则，不等于放弃规则”明确列出高代价场景需要确定性控制，并提醒 80% 结论不能普适化。
+  confidence: high
+  scope: 企业级 Agent 治理
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-07-26:139884e0
+    article: accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    published_at: '2026-07-26T10:50:28+08:00'
+    role: origin
+    added_at: '2026-12-16T00:07:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T00:07:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -1066,3 +1158,27 @@ changelog:
     targets: []
   source_kind: mirror
   analysis_hash: sha256:a014eb6ed8c83c103f4a447539ff6a0ffb8c26ddf3fbaf91afdf035864584e68
+- at: '2026-12-16T00:07:56+08:00'
+  article_uid: dolphin07:2026-07-26:139884e0
+  account: dolphin07
+  title: Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统
+  article: accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-036
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-037
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-038
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-039
+    targets: []
+  analysis_hash: sha256:81748849f0a07c22c8be3f11999c757c7f56c1039a177e8a06683d8e5d022825
