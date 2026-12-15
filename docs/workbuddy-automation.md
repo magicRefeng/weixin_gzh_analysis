@@ -83,14 +83,16 @@ python3 -m unittest discover -s tests -v
 
 已知来源快捷入口（优先于泛搜索）：
 
-- **dolphin07**：三个栏目主页可直接 HTTP 获取，解析内嵌 `var data={appmsg_list,cate_list}` JSON 得到标题、链接、`sendtime`：
+- **dolphin07**：三个栏目主页可直接 HTTP 获取（`hid=1/2/3`）：
   - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=1&sn=8d9dc167a7ed48706d39e3f16fd0ec25&scene=18`
   - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=2&sn=659c61241db01b62687a394e3455c909&scene=18`
   - `http://mp.weixin.qq.com/mp/homepage?__biz=Mzg3NjgyODE2MQ==&hid=3&sn=35b412a49ad110a69c3f5bac55fd9c96&scene=18`
+  - 每个主页含多个页签（`cid=0,1,2...`）；首屏内嵌 `var data={appmsg_list,cate_list}` 只是部分/当前页签数据，必须对每个 `cid` 调用 `...&cid=<页签>&begin=<偏移>&count=20&action=appmsg_list&f=json`（POST）并依据 `has_more` 分页取全，再按 `link` 去重；本期已枚举三页所有页签（共 19 篇，2026-05-24 至 12-05）。
   - 文章页直接请求会返回 `wappoc_appmsgcaptcha`（环境异常）；用真实浏览器打开文章链接，模拟点击“去验证”并完成滑块拼图后，同一浏览器会话可加载完整正文（验证一次后可连续读取后续文章）。正文标题/发布时间以页面 `msg_title`、`ct` 为准。若自动验证失败，记录并跳过，不得用摘要代替正文。
+  - **自动任务只做增量**：以 `accounts/dolphin07/articles/` 已归档最新发布日期为界，只取之后新发布且 `source_url` 未归档的文章；不重复回补历史。
 - **美团技术团队**：官网历史页 `https://tech.meituan.com/history.html` 可枚举文章链接与日期，正文可抓取，可作为 `source_kind: official`。
 - **腾讯技术工程 / 阿里技术 / 字节跳动技术团队**：Wechat2RSS 公开 Feed（每个仅最新 20 条，适合每日增量；需核对是否已归档）。
-- **架构师 / 玄姐聊 AGI**：镜像页（雨夜聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
+- **架构师 / 玄姐聊 AGI**：镜像页（夜雨聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
 
 ### 步骤 3：归档、分析、入库
 

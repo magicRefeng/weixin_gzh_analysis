@@ -60,7 +60,7 @@
 └── requirements.txt
 ```
 
-当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **5 个专题**（`ai-coding`、`agent-engineering`、`llm-applications`、`search-recsys-algorithm`、`foundation-models`）。截至 2026-12-16 的初始化共归档并分析 **33 篇**：美团技术团队 11 篇（覆盖其近三月官网归档全部文章）、腾讯/阿里/字节各 3 篇（微信原文）、dolphin07 10 篇（通过三个栏目主页补齐近半年栏目文章，微信原文）、架构师 1 篇与玄姐聊 AGI 2 篇（官方/镜像来源）；来源类型支持 `wechat`/`official`/`mirror`，详见 [`docs/initialization-coverage.md`](docs/initialization-coverage.md)。架构师/玄姐更早历史与腾讯/阿里/字节窗口前半段仍需补数。后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息，`微信号` 标为“待核实”的请按实际情况调整。
+当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **5 个专题**（`ai-coding`、`agent-engineering`、`llm-applications`、`search-recsys-algorithm`、`foundation-models`）。截至 2026-12-16 的初始化共归档并分析 **42 篇**：美团技术团队 11 篇（覆盖其近三月官网归档全部文章）、腾讯/阿里/字节各 3 篇（微信原文）、dolphin07 19 篇（三个栏目主页全部页签可见文章，2026-05-24 至 12-05，微信原文）、架构师 1 篇与玄姐聊 AGI 2 篇（官方/镜像来源）；来源类型支持 `wechat`/`official`/`mirror`，详见 [`docs/initialization-coverage.md`](docs/initialization-coverage.md)。架构师/玄姐更早历史与腾讯/阿里/字节窗口前半段仍需补数。后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息，`微信号` 标为“待核实”的请按实际情况调整。
 
 ## 快速开始
 
