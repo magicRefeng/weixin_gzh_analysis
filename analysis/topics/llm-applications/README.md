@@ -34,10 +34,10 @@
 
 ## 5. 专题文章分析清单
 
-| 发布日期 | 公众号 | 文章 | 分析文件 | 本次账本变化 |
-| --- | --- | --- | --- | --- |
-| 2026-12-10 | 美团技术团队 | [让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践](../../../accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | 新增 C-001；新增 C-002；新增 C-003 |
-| 2026-12-03 | 美团技术团队 | [从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践](../../../accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | 新增 C-004；新增 C-005；新增 C-006 |
+| 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-10 | 美团技术团队 | 微信 | [让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践](../../../accounts/meituantech/articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | 新增 C-001；新增 C-002；新增 C-003 |
+| 2026-12-03 | 美团技术团队 | 微信 | [从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践](../../../accounts/meituantech/articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | 新增 C-004；新增 C-005；新增 C-006 |
 
 ## 6. 维护记录（最近 12 次）
 

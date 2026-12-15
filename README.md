@@ -51,15 +51,16 @@
 │   ├── naming.md                        # 命名规则
 │   ├── workflow.md                      # 入库、更新、冲突处理与修订流程
 │   ├── workbuddy-automation.md          # WorkBuddy 每日自动任务：同步门禁、采集规则、密钥、提交推送
+│   ├── initialization-coverage.md       # 历史初始化：各来源覆盖率、已入库范围与补齐路线
 │   └── example-topic-summary.md         # 合成示例：专题汇总版式与关系演进
 ├── scripts/
 │   ├── repo.py                          # CLI：ingest / rebuild / validate / add-account / topics
 │   └── cloud_sync.sh                    # 自动任务启动门禁：干净工作区快进到 origin/main
-├── tests/                               # 21 个端到端测试（合成数据，不污染真实归档）
+├── tests/                               # 23 个端到端测试（合成数据，不污染真实归档）
 └── requirements.txt
 ```
 
-当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **3 个初始专题**（`ai-coding`、`agent-engineering`、`llm-applications`）。已完成首批初始化入库：字节跳动技术团队、腾讯技术工程、阿里技术、美团技术团队各 3 篇（共 12 篇，发布于 2026-10-29 至 2026-12-14），均已生成分析并进入对应专题汇总；后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息：架构师、dolphin07、玄姐聊 AGI 的跟踪重点与建议频率已依据截至 2026-12-15 的近期文章补全，其余 4 个账号仍为早期建议清单，`微信号` 标为“待核实”，请按实际情况调整。
+当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **5 个专题**（`ai-coding`、`agent-engineering`、`llm-applications`、`search-recsys-algorithm`、`foundation-models`）。截至 2026-12-15 的初始化共归档并分析 **23 篇**：美团技术团队 11 篇（覆盖其近三月官网归档全部文章）、腾讯/阿里/字节各 3 篇（微信原文）、架构师 1 篇与玄姐聊 AGI 2 篇（官方/镜像来源）；来源类型支持 `wechat`/`official`/`mirror`，详见 [`docs/initialization-coverage.md`](docs/initialization-coverage.md)。dolphin07 与更早历史尚无稳定批量来源，需按该报告的补齐路线继续。后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息，`微信号` 标为“待核实”的请按实际情况调整。
 
 ## 快速开始
 
@@ -200,3 +201,4 @@ python3 scripts/repo.py validate            # 预检（另跑单元测试）
 - 原文归档用于内部学习与研究，保留完整来源链接；公开托管前请评估版权风险，不建议将仓库做成公开的全文转载站。
 - 图片默认保留远程链接，不把大图二进制提交进 Git；微信图片可能有防盗链，溯源以 `source_url` 与归档正文为准。
 - 初始 `accounts.md` 与 `taxonomy/topics.yaml` 是起点配置，不是官方认证信息；请按团队关注范围调整。
+- 来源链接默认使用 `mp.weixin.qq.com` 原文；无法取得原文时可使用官方技术站或镜像页，并在 front matter 设置 `source_kind: official` 或 `mirror`，汇总与索引会明确标注来源类型。

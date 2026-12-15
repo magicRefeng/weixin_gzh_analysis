@@ -277,6 +277,65 @@ class ArchiveFlowTests(RepoTestCase):
         self.assert_valid()
 
 
+class SourceKindFlowTests(RepoTestCase):
+    def test_official_and_mirror_sources_are_supported_and_labeled(self) -> None:
+        official = self.write_raw(
+            "official.md",
+            title="官网来源测试文章",
+            url="https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+            extra={"source_kind": "official"},
+        )
+        res = ingest(self.root, official)
+        archived = self.root / res.raw_rel
+        front, _ = split_front_matter(read_text(archived))
+        self.assertEqual(front["source_kind"], "official")
+        index = read_text(self.root / "accounts/jiqizhixin/INDEX.md")
+        self.assertIn("官网", index)
+
+        analysis = self.write_analysis(
+            official,
+            topic="ai-coding",
+            claims=make_claims(claim("c1")),
+        )
+        ingest(self.root, official, analysis)
+        ledger = self.read_ledger("ai-coding")
+        source = ledger["claims"][0]["sources"][0]
+        self.assertEqual(source["source_kind"], "official")
+        readme = self.topic_readme("ai-coding")
+        self.assertIn("官网", readme)
+
+        mirror = self.write_raw(
+            "mirror.md",
+            title="镜像来源测试文章",
+            url="https://www.51cto.com/article/863831.html",
+            extra={"source_kind": "mirror"},
+        )
+        mirror_res = ingest(self.root, mirror)
+        mirror_front, _ = split_front_matter(read_text(self.root / mirror_res.raw_rel))
+        self.assertEqual(mirror_front["source_kind"], "mirror")
+        self.assertIn("镜像", read_text(self.root / "accounts/jiqizhixin/INDEX.md"))
+        self.assert_valid()
+
+    def test_unknown_source_kind_and_local_url_rejected(self) -> None:
+        bad_kind = self.write_raw(
+            "bad-kind.md",
+            title="非法来源类型测试",
+            url="https://example.com/articles/1.html",
+            extra={"source_kind": "mirror2"},
+        )
+        with self.assertRaises(RepoError):
+            ingest(self.root, bad_kind)
+        local_url = self.write_raw(
+            "local-url.md",
+            title="本地地址测试",
+            url="https://127.0.0.1/articles/1.html",
+            extra={"source_kind": "mirror"},
+        )
+        with self.assertRaises(RepoError):
+            ingest(self.root, local_url)
+        self.assert_valid()
+
+
 class TopicFlowTests(RepoTestCase):
     def test_full_ingest_with_new_topic_and_summary(self) -> None:
         raw = self.write_raw(

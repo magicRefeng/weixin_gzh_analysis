@@ -325,6 +325,11 @@ def _scan_analyses_for_validation(
                     errors.append(f"{rel}: article_title 与原文标题不一致")
                 if meta.get("source_url") != record.source_url:
                     errors.append(f"{rel}: source_url 与原文不一致")
+                if record.source_kind != "wechat":
+                    if meta.get("source_kind") != record.source_kind:
+                        errors.append(f"{rel}: source_kind 应为 {record.source_kind}")
+                elif meta.get("source_kind") not in (None, "", "wechat"):
+                    errors.append(f"{rel}: 微信来源不应设置 source_kind={meta.get('source_kind')!r}")
                 if meta.get("published_at") != record.published_at:
                     errors.append(f"{rel}: published_at 与原文不一致")
                 if meta.get("article_path") != record.rel_path:
@@ -441,6 +446,11 @@ def _validate_ledger(
                         errors.append(f"{cwhere}: source.account 与原文不一致")
                     if source.get("published_at") != record.published_at:
                         errors.append(f"{cwhere}: source.published_at 与原文不一致")
+                    if record.source_kind != "wechat":
+                        if source.get("source_kind") != record.source_kind:
+                            errors.append(f"{cwhere}: source.source_kind 应为 {record.source_kind}")
+                    elif source.get("source_kind") not in (None, "", "wechat"):
+                        errors.append(f"{cwhere}: 微信来源不应设置 source.source_kind={source.get('source_kind')!r}")
                 src_analysis_rel = source.get("analysis")
                 src_analysis = topic_analyses.get(src_analysis_rel)
                 if src_analysis is None:

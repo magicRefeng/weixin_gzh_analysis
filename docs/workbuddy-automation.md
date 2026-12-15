@@ -79,7 +79,7 @@ python3 -m unittest discover -s tests -v
 - 只采集**发布时间在最近 7 天内**、`source_url` 规范化后未出现在 `accounts/<slug>/articles/` 与 `inbox/` 中的文章；已处理的不可重复采集。
 - 每个账号每次最多采集 **2 篇**（优先最新），单次任务合计最多 **6 篇**；超出的留待下一次并写入报告。
 - **必须取得完整正文、原始标题、来源链接、发布时间** 才写入 `inbox/<account>/<文件名>.md`（模板 `templates/raw-article.md`）。只拿到搜索摘要、链接打不开、正文明显不完整或为转载聚合页时跳过并记录原因，不得根据标题/摘要编造正文。
-- 写作时保持原文观点与来源，不加入分析评论；`source_url` 用公众号原文链接，`published_at` 带时区（`+08:00`）。
+- 写作时保持原文观点与来源，不加入分析评论；`source_url` 优先用公众号原文链接（`source_kind` 缺省即 `wechat`）；确实拿不到原文时可用官方技术站/镜像页并在 front matter 标注 `source_kind: official` 或 `mirror`，不得伪造原文链接；`published_at` 带时区（`+08:00`）。
 
 ### 步骤 3：归档、分析、入库
 

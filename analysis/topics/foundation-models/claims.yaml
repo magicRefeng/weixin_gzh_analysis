@@ -1,0 +1,314 @@
+# 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+topic: foundation-models
+next_claim_number: 11
+updated_at: '2026-12-15T20:31:02+08:00'
+claims:
+- id: C-001
+  kind: data
+  statement: 美团正式发布 LongCat-2.5：总参数量 1.6 万亿、每 token 激活约 480 亿，面向长程智能体任务，强化原生视觉理解与智能体编程能力。
+  evidence: 官方发布正文首段给出上述参数与定位，并称长序列训练加入更多长程轨迹数据、大规模长程强化学习提升复杂代码库开发和完整项目构建等端到端工程能力。
+  confidence: medium
+  scope: 美团 LongCat-2.5 发布说明
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-02:8ed6b05d
+    article: accounts/meituantech/articles/2026-11/2026-11-02-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    published_at: '2026-11-02T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:00+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:00+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    note: 厂商自报参数与能力描述。
+- id: C-002
+  kind: practice
+  statement: LongCat-2.5 把视觉信号表示为多层级离散 token，使主干模型以统一 token 形式处理视觉和文本输入，从而支持 Visual Coding、创意设计和 3D 任务。
+  evidence: 正文说明原生视觉理解能力来自多层级离散 token 设计与原生分辨率视觉离散化、离线预处理、与主干联合学习的视觉 embedding。
+  confidence: medium
+  scope: 多模态基础模型设计
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-02:8ed6b05d
+    article: accounts/meituantech/articles/2026-11/2026-11-02-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    published_at: '2026-11-02T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:00+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:00+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    note: ''
+- id: C-003
+  kind: practice
+  statement: 为支撑长程强化学习，美团在国产算力上优化长上下文训练、W4A4 推理、训推数值一致性与长上下文 rollout；模型数据链路还包括数据合成、环境构建和跨 Harness 混合训练，并把真实 Agent 失败轨迹转成可复现训练任务。
+  evidence: 正文在发布介绍中列出这些基础设施与训练链路，并在目录中设“大规模智能体强化学习”“国产算力上的长上下文训练”“W4A4 高效推理”等章节。
+  confidence: medium
+  scope: 美团大模型训练基础设施
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-02:8ed6b05d
+    article: accounts/meituantech/articles/2026-11/2026-11-02-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    published_at: '2026-11-02T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:00+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:00+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+    note: 细节能力与 throughput 数字未在摘要展开。
+- id: C-004
+  kind: fact
+  statement: 美团正式开源 LongCat-2.5，采用 MIT 协议，支持商用推理部署与二次训练且无需额外授权；模型总参数 1.6 万亿、每 token 激活约 480 亿、支持一百万上下文。
+  evidence: 官方开源公告首段及摘要给出许可、参数和上下文长度。
+  confidence: high
+  scope: 美团 LongCat-2.5 开源许可与模型规格
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-10:e4bd8ff8
+    article: accounts/meituantech/articles/2026-11/2026-11-10-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    published_at: '2026-11-10T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:01+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:01+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    note: 参数口径以美团公告为准。
+- id: C-005
+  kind: practice
+  statement: LongCat-2.5 的长程 Agent 能力提升来自整条训练链路扩展：长程轨迹数据、真实 Agent 失败轨迹转训练任务、partial rollout 异步 RL、动态过采样过滤全对/全错样本组、跨 checkpoint 梯度和旧轨迹偏差校正，并用环境断网/清除 git 历史/LLM judge 等约束减少钻空子。
+  evidence: 正文第 01 节“代码与长程智能体”逐项列出上述训练设计与环境约束。
+  confidence: medium
+  scope: 长程 Agent 强化学习数据与环境设计
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-10:e4bd8ff8
+    article: accounts/meituantech/articles/2026-11/2026-11-10-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    published_at: '2026-11-10T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:01+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:01+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    note: ''
+- id: C-006
+  kind: conclusion
+  statement: 针对显存与带宽受限的国产算力芯片，LongCat-2.5 同时在模型架构、芯片适配与部署策略上做协同优化，以支撑大模型推理落地。
+  evidence: 开源公告引言明确“针对显存与带宽受限的国产算力芯片，在模型架构、芯片适配与部署策略上深度协同优化”，并在高效推理/国产算力章节展开。
+  confidence: medium
+  scope: 国产算力上的大模型部署
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-10:e4bd8ff8
+    article: accounts/meituantech/articles/2026-11/2026-11-10-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    published_at: '2026-11-10T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:01+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:01+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+    note: 未在摘要给出具体硬件型号与吞吐数值。
+- id: C-007
+  kind: data
+  statement: 美团技术团队 2026 年有 20 余篇论文被 EMNLP 2026 收录，从中精选 12 篇主会论文（Long Paper）公开分享。
+  evidence: 正文开篇给出收录数量与精选数量，并列出 12 篇论文标题。
+  confidence: high
+  scope: 美团 2026 年 EMNLP 录用情况
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-18:3008f1dd
+    article: accounts/meituantech/articles/2026-11/2026-11-18-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    published_at: '2026-11-18T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    note: ''
+- id: C-008
+  kind: practice
+  statement: 精选论文覆盖推理框架、策略优化、评估框架、强化学习、记忆框架、自适应训练框架、语义标签、数据合成框架、统计框架、奖励模型等方向，反映团队研究面横跨模型训练与 Agent 系统能力。
+  evidence: 引言列出论文覆盖的十个技术方向；目录列出 12 篇论文题目。
+  confidence: high
+  scope: 论文合集范围
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-18:3008f1dd
+    article: accounts/meituantech/articles/2026-11/2026-11-18-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    published_at: '2026-11-18T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    note: ''
+- id: C-009
+  kind: fact
+  statement: 其中 LTS-Agent 将流式语音 Agent 的“何时思考”和“如何增量推理”解耦，用语义触发与增量推理替代机械分段/投机生成；论文报告在 VERA、Spoken-MQA、BigBenchAudio 及自建基准上比串行级联和既有流式策略实现更优的准确率-延迟-效率权衡。
+  evidence: 论文简介与“实验表明”句子给出方法与基准名称；属于作者报告的单篇结果。
+  confidence: medium
+  scope: 单篇论文自报实验
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-18:3008f1dd
+    article: accounts/meituantech/articles/2026-11/2026-11-18-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    published_at: '2026-11-18T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    note: 未读原文，具体数值未列；不能外推到所有语音 Agent。
+- id: C-010
+  kind: conclusion
+  statement: 这篇公众号文章是 12 篇不同方向论文的摘要合集，不是统一模型、数据与指标下的横向评测；适合作为研究地图，具体方法有效性和可复现性必须回到各论文实验条件核对。
+  evidence: 12 篇题目与摘要覆盖不同任务、模型和评测基准，文中仅逐篇简介，无统一对比实验。
+  confidence: high
+  scope: 技术内容判读
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-18:3008f1dd
+    article: accounts/meituantech/articles/2026-11/2026-11-18-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    published_at: '2026-11-18T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+    note: ''
+changelog:
+- at: '2026-12-15T20:31:00+08:00'
+  article_uid: meituantech:2026-11-02:8ed6b05d
+  account: meituantech
+  title: 美团正式发布 LongCat-2.5：面向智能体任务的原生多模态模型
+  article: accounts/meituantech/articles/2026-11/2026-11-02-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+  analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-02-meituantech-美团正式发布-longcat-2-5-面向智能体任务的原生多模态模型-8ed6b05d.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:c9a04d81a7ac4a1d1a1b2dcc12e00122a7a3245e5c21ce1f72833dbaa7abfa5e
+- at: '2026-12-15T20:31:01+08:00'
+  article_uid: meituantech:2026-11-10:e4bd8ff8
+  account: meituantech
+  title: 美团 LongCat-2.5 正式开源：从看见，到抵达
+  article: accounts/meituantech/articles/2026-11/2026-11-10-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+  analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-10-meituantech-美团-longcat-2-5-正式开源-从看见-到抵达-e4bd8ff8.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-006
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:2b5ac6c04f8d3468160d269612c582f1620bcb2cf89f1b005ee60d4bbe046573
+- at: '2026-12-15T20:31:02+08:00'
+  article_uid: meituantech:2026-11-18:3008f1dd
+  account: meituantech
+  title: EMNLP 2026 | 美团技术团队学术论文精选
+  article: accounts/meituantech/articles/2026-11/2026-11-18-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+  analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-007
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-008
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-009
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-010
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:8b6acbf7c9b3b380dc215f8cbc04e8ccd0acbc9f2f3027cf9af78d0c35f31f91

@@ -1,81 +1,127 @@
-schema_version: 1
 # 专题注册表：slug 是目录名与账本主键，title 是展示名。
 # 新专题可由 ingest 自动登记；自动任务会在提交摘要/任务报告中标注，供人工复核 slug 与边界。
 # aliases 用于识别同义说法，避免为同一主题重复建专题；keywords 仅作检索辅助，不作为唯一判据。
+# 本文件由脚本与人工共同维护；脚本重写时会保留以上三行注释。
+schema_version: 1
 topics:
-  - slug: ai-coding
-    title: AI Coding 工程化与度量
-    description: AI 辅助编程、Coding Agent、研发效能度量、组织落地与交付模式变革。
-    aliases:
-      - AI Coding
-      - AI 编程
-      - AI编程
-      - AI 编码
-      - AI 辅助编程
-      - Coding Agent
-      - 代码智能体
-      - Vibe Coding
-    keywords:
-      - Claude Code
-      - Codex
-      - Cursor
-      - Copilot
-      - CodeBuddy
-      - OpenCode
-      - SDD
-      - Harness
-      - CLAUDE.md
-      - 研发效能
-      - 提效度量
-      - 人天
-      - 交付
-    status: active
-    created_at: '2026-12-15'
-    created_by: seed
-  - slug: agent-engineering
-    title: Agent 工程化与上下文工程
-    description: Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
-    aliases:
-      - Agent 工程
-      - Agent 工程化
-      - AI Agent
-      - 智能体
-      - 智能体工程
-      - Context Engineering
-      - 上下文工程
-    keywords:
-      - Agent
-      - 智能体
-      - Harness
-      - Context Engineering
-      - 上下文工程
-      - MCP
-      - 工具调用
-      - 多智能体
-      - Agent 评测
-      - 长期记忆
-    status: active
-    created_at: '2026-12-15'
-    created_by: seed
-  - slug: llm-applications
-    title: 大模型应用与企业落地
-    description: 大模型在企业业务中的应用模式、RAG、知识库、交付方式与投入产出。
-    aliases:
-      - 大模型应用
-      - LLM 应用
-      - 企业级 AI
-      - AI 落地
-      - 大模型落地
-    keywords:
-      - RAG
-      - 知识库
-      - 大模型应用
-      - LLM
-      - 企业 AI
-      - 落地
-      - ROI
-      - 交付
-      - 二次开发
-    status: active
-    created_at: '2026-12-15'
-    created_by: seed
+- slug: ai-coding
+  title: AI Coding 工程化与度量
+  description: AI 辅助编程、Coding Agent、研发效能度量、组织落地与交付模式变革。
+  aliases:
+  - AI Coding
+  - AI 编程
+  - AI编程
+  - AI 编码
+  - AI 辅助编程
+  - Coding Agent
+  - 代码智能体
+  - Vibe Coding
+  keywords:
+  - Claude Code
+  - Codex
+  - Cursor
+  - Copilot
+  - CodeBuddy
+  - OpenCode
+  - SDD
+  - Harness
+  - CLAUDE.md
+  - 研发效能
+  - 提效度量
+  - 人天
+  - 交付
+  status: active
+  created_at: '2026-12-15'
+  created_by: seed
+- slug: agent-engineering
+  title: Agent 工程化与上下文工程
+  description: Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
+  aliases:
+  - Agent 工程
+  - Agent 工程化
+  - AI Agent
+  - 智能体
+  - 智能体工程
+  - Context Engineering
+  - 上下文工程
+  keywords:
+  - Agent
+  - 智能体
+  - Harness
+  - Context Engineering
+  - 上下文工程
+  - MCP
+  - 工具调用
+  - 多智能体
+  - Agent 评测
+  - 长期记忆
+  status: active
+  created_at: '2026-12-15'
+  created_by: seed
+- slug: llm-applications
+  title: 大模型应用与企业落地
+  description: 大模型在企业业务中的应用模式、RAG、知识库、交付方式与投入产出。
+  aliases:
+  - 大模型应用
+  - LLM 应用
+  - 企业级 AI
+  - AI 落地
+  - 大模型落地
+  keywords:
+  - RAG
+  - 知识库
+  - 大模型应用
+  - LLM
+  - 企业 AI
+  - 落地
+  - ROI
+  - 交付
+  - 二次开发
+  status: active
+  created_at: '2026-12-15'
+  created_by: seed
+- slug: search-recsys-algorithm
+  title: 搜索推荐算法与大模型
+  description: 生成式/大模型在搜索、推荐与算法研发场景的基座建模、在线推理优化和 AutoResearch 自进化系统；不包含通用 Coding Agent 工具链与业务对话 Agent。
+  aliases:
+  - 搜推大模型
+  - 推荐基座大模型
+  - 生成式推荐
+  - 搜索推荐大模型
+  keywords:
+  - 推荐大模型
+  - MTFM
+  - 生成式推荐
+  - SLM
+  - Prefill-Only
+  - Beam Search
+  - AutoResearch
+  - 自进化
+  - AIGC 优化
+  - 算法研发
+  status: active
+  created_at: '2026-12-15'
+  created_by: auto-ingest
+- slug: foundation-models
+  title: 基础大模型与前沿研究
+  description: 基础语言/多模态模型的预训练、后训练、强化学习、长上下文、推理系统与顶会研究精选；不包含具体企业业务交付、AI Coding 工具链和 Agent 工作流。
+  aliases:
+  - 基础大模型
+  - 基座大模型
+  - 大模型训练
+  - 大模型推理
+  - LLM 训练与推理
+  keywords:
+  - LongCat
+  - 强化学习
+  - 预训练
+  - 后训练
+  - W4A4
+  - 长上下文
+  - 多模态
+  - EMNLP
+  - GRPO
+  - partial rollout
+  status: active
+  created_at: '2026-12-15'
+  created_by: auto-ingest

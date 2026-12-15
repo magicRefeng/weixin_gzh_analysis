@@ -37,11 +37,11 @@
 
 ## 5. 专题文章分析清单
 
-| 发布日期 | 公众号 | 文章 | 分析文件 | 本次账本变化 |
-| --- | --- | --- | --- | --- |
-| 2026-12-14 | 腾讯技术工程 | [大家都在用AI写代码，我们却用AI删掉了30万行代码](../../../accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | 新增 C-001；新增 C-002；新增 C-003 |
-| 2026-11-30 | 腾讯技术工程 | [让AI 24小时维护自己的代码仓库：腾讯LoopForge实战指南](../../../accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | 新增 C-004；新增 C-005；新增 C-006 |
-| 2026-10-29 | 美团技术团队 | [如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界](../../../accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md) | 新增 C-007；新增 C-008；新增 C-009 |
+| 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | 腾讯技术工程 | 微信 | [大家都在用AI写代码，我们却用AI删掉了30万行代码](../../../accounts/tencenttech/articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | 新增 C-001；新增 C-002；新增 C-003 |
+| 2026-11-30 | 腾讯技术工程 | 微信 | [让AI 24小时维护自己的代码仓库：腾讯LoopForge实战指南](../../../accounts/tencenttech/articles/2026-11/2026-11-30-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md) | 新增 C-004；新增 C-005；新增 C-006 |
+| 2026-10-29 | 美团技术团队 | 微信 | [如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界](../../../accounts/meituantech/articles/2026-10/2026-10-29-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md) | 新增 C-007；新增 C-008；新增 C-009 |
 
 ## 6. 维护记录（最近 12 次）
 

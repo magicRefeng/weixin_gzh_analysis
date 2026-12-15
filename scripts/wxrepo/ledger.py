@@ -270,6 +270,7 @@ def _source_entry(record: ArticleRecord, analysis_rel: str, role: str, at: str) 
         "published_at": record.published_at,
         "role": role,
         "added_at": at,
+        **({"source_kind": record.source_kind} if record.source_kind != "wechat" else {}),
     }
 
 
@@ -478,6 +479,7 @@ def apply_claims(
             "article": record.rel_path,
             "analysis": analysis_rel,
             "effects": effects,
+            **({"source_kind": record.source_kind} if record.source_kind != "wechat" else {}),
         }
     )
     return new_ledger, effects

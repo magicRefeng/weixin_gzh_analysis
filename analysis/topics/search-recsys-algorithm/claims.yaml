@@ -1,0 +1,286 @@
+# 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+topic: search-recsys-algorithm
+next_claim_number: 10
+updated_at: '2026-12-15T20:30:59+08:00'
+claims:
+- id: C-001
+  kind: data
+  statement: 美团 MTFM 在多个外卖业务统一精排后，业务报告订单量提升 2.06%~6.68%，推理成本降低 24%，相关工作被 KDD 2026 收录。
+  evidence: 摘要给出关键词“美团外卖多个业务订单量提升 2.06%~6.68% 不等，推理成本降低 24%”“已被 KDD 2026 收录”。
+  confidence: medium
+  scope: 美团外卖多业务场景推荐系统
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-09-22:9be80dfe
+    article: accounts/meituantech/articles/2026-09/2026-09-22-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    published_at: '2026-09-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:58+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:58+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    note: 厂商公开摘要，缺少独立复现与各业务分项口径。
+- id: C-002
+  kind: practice
+  statement: MTFM 以异构 Tokenizer 与动态掩码实现多场景特征免对齐，并以混合注意力、Target Scale-Up、User-Level 统一训练与定制算子支撑跨场景推荐基座。
+  evidence: 引言及摘要列出三大挑战与对应设计：异构 Tokenizer、动态掩码、混合注意力、Target Scale-Up、User-Level 样本、统一行为序列和定制算子。
+  confidence: medium
+  scope: 工业推荐系统基座模型
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-09-22:9be80dfe
+    article: accounts/meituantech/articles/2026-09/2026-09-22-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    published_at: '2026-09-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:58+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:58+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    note: ''
+- id: C-003
+  kind: conclusion
+  statement: 推荐领域 Scaling Law 的下一阶段不是继续单场景堆模型，而是建设跨场景统一基座，让多业务数据、算力与架构复用；同时必须同时约束规模可扩展、场景可延展和架构高效性。
+  evidence: 引言明确提出“局限于单场景内部会限制 Scaling Law 上限”，并将挑战总结为 Scalability、Extensibility、Efficiency；MTFM 的提出正是围绕这三项。
+  confidence: medium
+  scope: 多业务推荐平台
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-09-22:9be80dfe
+    article: accounts/meituantech/articles/2026-09/2026-09-22-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    published_at: '2026-09-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:58+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:58+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+    note: 作者立场与架构判断，业务收益仍需独立复核。
+- id: C-004
+  kind: conclusion
+  statement: 搜推在线 SLM 的工作负载属于“有界生成”：输入规模、decode 次数和 beam 宽度可预先界定；因此可围绕整个业务请求做静态 DAG 编译与执行边界约束，而不必照搬开放式文本生成的通用推理引擎。
+  evidence: 摘要定义 Prefill-Only（decode 次数 0）与固定 beam width/decode 次数两类请求，并说明其控制流、状态容量和执行资源可在部署前界定。
+  confidence: high
+  scope: 搜索推荐在线小模型推理场景
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-15:13db02a3
+    article: accounts/meituantech/articles/2026-10/2026-10-15-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    published_at: '2026-10-15T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    note: ''
+- id: C-005
+  kind: data
+  statement: 美团 SLM 推理引擎在平均端到端时延低于 20ms 约束下，Prefill-only 有效 MFU 达到 67%，吞吐较 SGLang 约提升 10 倍；三类负载平均端到端<20ms、P99约70ms。
+  evidence: 摘要与正文给出三类负载平均端到端延迟均低于 20ms、P99 约 70ms、Prefill-Only 混合精度 MFU 67%、约为 SGLang 10 倍；短 prompt Beam Search MFU 41%、约 6 倍。
+  confidence: medium
+  scope: 美团搜索推荐 SLM 推理引擎基准
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-15:13db02a3
+    article: accounts/meituantech/articles/2026-10/2026-10-15-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    published_at: '2026-10-15T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    note: 平台自报基准，硬件、batch、SGLang 版本等细节需核对原文；不直接等于业务收益。
+- id: C-006
+  kind: practice
+  statement: 其性能来自按负载特征重做执行路径：静态 DAG 编排完整业务请求、AOTInductor 离线编译、Packed Prefill、请求内共享前缀 K/V 布局、固定 Beam Search 编译与选择性 FP8 矩阵计算。
+  evidence: 引言和目录列出上述优化项，并说明输入变长打包、请求内 K/V 布局和编译路径等均针对有界生成工作负载设计。
+  confidence: medium
+  scope: 低延迟在线搜推推理系统工程
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-15:13db02a3
+    article: accounts/meituantech/articles/2026-10/2026-10-15-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    published_at: '2026-10-15T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+    note: ''
+- id: C-007
+  kind: data
+  statement: 在结构、目标和场景不同的两个业务建模项目中，美团 AutoResearch 系统单任务完成耗时较人工基线分别减少约 85% 和 83%；一个方案已自主推导并推全上线取得线上收益，另一个多目标项目在全部 12 个预估目标上超过人工基线。
+  evidence: 引言直接给出两个项目数据，并称唯一共同点是同一套系统架构。
+  confidence: medium
+  scope: 美团两个算法建模项目
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-22:accd18e6
+    article: accounts/meituantech/articles/2026-10/2026-10-22-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    published_at: '2026-10-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    note: 作者据双案例推断增益来自架构；样本量小，非随机对照。
+- id: C-008
+  kind: conclusion
+  statement: AutoResearch 在企业云端要从单线程 LOOP 走向 CyclicGraph Engine 与显式状态机：核心是把研究任务的异步迭代、状态持久化和多分支探索显式化，而非把 Karpathy 原型脚本简单搬进云。
+  evidence: 摘要归纳三次架构重构：单线程 LOOP 探索→CyclicGraph Engine 图探索，用状态机保证长周期稳定；第 3 节列出 V1/V2/V3 演进。
+  confidence: medium
+  scope: 企业云端算法研究自动化
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-22:accd18e6
+    article: accounts/meituantech/articles/2026-10/2026-10-22-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    published_at: '2026-10-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    note: ''
+- id: C-009
+  kind: practice
+  statement: 无人值守自进化系统的可信度要靠机制而非模型自觉：原始指标与 diff 作为证据、上下文隔离与交叉验证、二级人机校验 Skill 草稿、归因分析与 Harness 约束；同时用业务知识库、真实大闭环和经验沉淀提供研究上下文。
+  evidence: 摘要及第 4-5 节目录：业务知识库、渐进式调研、真实大闭环；可信度设计包括原始证据优先、上下文隔离交叉验证、二级人机校验、归因、Harness 决定系统上限。
+  confidence: medium
+  scope: AutoResearch 类自进化系统
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-10-22:accd18e6
+    article: accounts/meituantech/articles/2026-10/2026-10-22-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    published_at: '2026-10-22T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:30:59+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:30:59+08:00'
+    event: created
+    analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+    note: ''
+changelog:
+- at: '2026-12-15T20:30:58+08:00'
+  article_uid: meituantech:2026-09-22:9be80dfe
+  account: meituantech
+  title: MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践
+  article: accounts/meituantech/articles/2026-09/2026-09-22-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+  analysis: analysis/topics/search-recsys-algorithm/analyses/2026-09/2026-09-22-meituantech-mtfm-美团统一推荐基座大模型在外卖多业务场景的落地实践-9be80dfe.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:1cea22696e09a9c79aa49cca61964114aac673cdfabc6ee7ed8eced311633b51
+- at: '2026-12-15T20:30:59+08:00'
+  article_uid: meituantech:2026-10-15:13db02a3
+  account: meituantech
+  title: SLM 生成式高并发推理引擎：延迟约束下的有效吞吐优化
+  article: accounts/meituantech/articles/2026-10/2026-10-15-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+  analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-15-meituantech-slm-生成式高并发推理引擎-延迟约束下的有效吞吐优化-13db02a3.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-006
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:ac66961351849cb5d40672070d78a752b9b35df336988da6ae771823fb17623f
+- at: '2026-12-15T20:30:59+08:00'
+  article_uid: meituantech:2026-10-22:accd18e6
+  account: meituantech
+  title: 从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路
+  article: accounts/meituantech/articles/2026-10/2026-10-22-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+  analysis: analysis/topics/search-recsys-algorithm/analyses/2026-10/2026-10-22-meituantech-从-loop-到图探索-算法模型的-autoresearch-自进化系统架构演进之路-accd18e6.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-007
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-008
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-009
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:e8c0fe0b6f1ac54336986792966bd734b222084100695051680162b512ace485

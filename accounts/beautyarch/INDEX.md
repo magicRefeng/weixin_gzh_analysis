@@ -5,9 +5,12 @@
 - **微信号**：beautyArch
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发
-- **归档统计**：共 0 篇 ｜ 已分析 0 篇 ｜ 待分析 0 篇
+- **归档统计**：共 2 篇 ｜ 已分析 2 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检
 
 ## 文章列表
 
-暂无归档文章。将原文放入 `inbox/<account-slug>/` 并运行 ingest 后自动生成。
+| 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-10-28 | 镜像 | [Personal Agent 架构设计剖析](articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md) | 已分析 | 2026-12-15 20:32 |
+| 2026-08-17 | 镜像 | [Agent 运行时协议技术架构解构](articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md) | 已分析 | 2026-12-15 20:32 |

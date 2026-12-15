@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-15 19:55 ｜ 分析文章：7 篇 ｜ 来源公众号：3 个 ｜ 有效条目：20 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-15 20:32 ｜ 分析文章：12 篇 ｜ 来源公众号：6 个 ｜ 有效条目：35 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -29,6 +29,20 @@
 | C-017 | 实践 | RCA 评测集可借鉴 Coding 的“固定环境—可重复验证—失败再修改”闭环，使不同模型、提示词、工具和 Agent 版本在相同条件下可比；它也可成为 Agent 从给建议走向执行操作的放权依据。 | 中 | 企业运维 RCA Agent 评测 | [阿里技术 2026-12-03](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) |
 | C-018 | 结论 | “Agent in Sandbox”把 Harness、会话状态和沙箱放在同一容器，会把任务生命周期绑死在执行环境上；等待模型、工具或人工审批时容器不能回收，故障时任务也难恢复，规模增长后难以为继。 | 高 | 长任务、云端托管 Agent 平台 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) |
 | C-020 | 结论 | Serverless Harness 需要让任务独立于客户端连接存在并支持进程/机器故障后的状态恢复与环境重建；同时敏感凭据应留在沙箱之外，通过受控代理完成鉴权与调用，以降低提示词注入泄露风险。 | 高 | 多租户云端 Agent 运行时 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) |
+| C-021 | 结论 | 评价商家广告助手能否用于生产，不能只看最终回答是否“像对的”，必须验证任务全过程是否正确完成，包括意图与时间范围理解、数据和工具调用、关键规则遵守、最终账户状态或交付物是否符合预期。 | 高 | 生产环境业务 Agent 评测 | [美团技术团队 2026-11-17（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md) |
+| C-022 | 实践 | 公开 Agent Benchmark 的任务、业务规则和数据与广告投放不同，不能直接作为上线依据；应复用其任务设计/环境构造/判定方法，围绕自身业务建立 Task 集、执行环境、判定机制和验证框架。 | 高 | 企业业务 Agent 评测体系 | [美团技术团队 2026-11-17（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md) |
+| C-023 | 实践 | 评测必须工程化为可测、可信、可优化的闭环：通过评测器校准、错误根因分析、可信评测流程和从单次评测到持续回归，同时推动 Agent 能力迭代与模型选型。 | 中 | 商家广告助手评测项目 | [美团技术团队 2026-11-17（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md) |
+| C-025 | 结论 | RSI 的关键在于“判”：先通过巡检证据确认失败，再做归因定责，把工具调用或 SOP 问题剔除，只让模型学习自己的错；修复构造按事发时 SOP 并混合多个 SOP 版本训练，OPSD 特权信息来自巡检归因。 | 中 | 生产客服 Agent 自进化 | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) |
+| C-026 | 结论 | 仅看模拟测试通过率会误判模型质量：冷启动后模型模拟通过率从 79.0% 升至 93.0%，但巡检 Bad Case 率 6.42% 反而高于未训练基座 5.59% 和线上强模型 4.60%，线上满意度低 4.57 个百分点；因此上线需离线巡检综合分与真实缺陷分布共同把关。 | 中 | 客服 Agent 上线评估 | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) |
+| C-027 | 结论 | Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。 | 高 | Codex Harness 平台架构 | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) |
+| C-028 | 实践 | Codex 用 Thread、Turn、Step、Item 表达不同时间尺度，并以 StepContext 在一次模型采样时冻结上下文、工具计划、环境与权限视图，使模型看到的工具说明和运行时实际分派来自同一份计划；run_turn 还需汇合输入队列、打断、自动压缩、工具结果与取消。 | 中 | Codex Harness 源码样本（2026-10 基线） | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) |
+| C-029 | 结论 | 业务状态与运行状态必须分开：Thread/Turn/Item 保存运行过程，订单、退款、发布等事实仍归业务后端；turn/completed 只表示本轮 Agent 工作结束，不代表业务事务提交，工具 schema 也不能替代后端权限、幂等、审计与回滚。 | 高 | Agent 接入业务系统 | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) |
+| C-030 | 结论 | 生产级 Agent Protocol 的最小稳定表达集包括 Thread/Session、Run/Task、Step、Event、Artifact、Checkpoint 六类对象，配合 stream/interrupt/resume/cancel/retry 等生命周期操作；它们比任何具体框架 API 更稳定，分别回答长期任务、执行、步骤、进展、产物和恢复问题。 | 高 | Agent Runtime 协议抽象 | [玄姐聊 AGI 2026-08-17（镜像）](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) |
+| C-031 | 结论 | Agent Runtime 的核心不是模型调用，而是任务生命周期管理；区分玩具与生产 Agent 的关键在状态持久化、中断恢复、可观测和可评测能力，而不是框架宣称的功能数量。 | 高 | 企业 Agent 平台选型与设计 | [玄姐聊 AGI 2026-08-17（镜像）](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) |
+| C-032 | 实践 | 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。 | 中 | Agent 框架选型与架构审查 | [玄姐聊 AGI 2026-08-17（镜像）](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) |
+| C-033 | 结论 | Personal Agent 的核心不是更大的 Prompt 或知识库+工具，而是两个共享状态的循环（在线协同、离线主动）和三个平面/八个模块；架构要守住三组边界：运行实例与共享状态分离、问题发现与行动授权分离、模型输出与事实写回分离。 | 高 | Personal Agent 参考架构 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
+| C-034 | 结论 | 多端 Personal Agent 应保持一个逻辑身份、多个执行实例；Session 可以属于实例，但工作状态必须属于系统，新实例通过读取可接续工作状态继续；记忆至少区分 Session、live、Goal、Memory、Evidence 五种读写协议，不能只画一个 Memory 方框。 | 中 | 多端/个人 Agent 系统设计 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
+| C-035 | 实践 | Personal Agent 架构把“发现问题”和“允许行动”分开：Goal Engine 先产出 Gap 再让 Planner 生成任务，Policy Engine 依据问题来源、行动档位和风险授权；模型只生成意图，有副作用的动作必须经过 Execution Controller 的准备、预检、提交、验证四阶段并写入 Evidence Ledger。 | 中 | 个人 Agent 运行时与治理 | [玄姐聊 AGI 2026-10-28（镜像）](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) |
 
 ## 2. 重要事实与数据
 
@@ -37,6 +51,7 @@
 | C-004 | 事实 | 2026 年 12 月 7 日 OpenAI、微软、英伟达和 Notion 联合发布 Interoperable Context 公开信，主张用户与团队上下文应依托 MCP、AGENTS.md、Agent Skills、Agent Plugins 等开放标准跨 Agent 复用。 | 高 | 行业公开信主张 | [字节跳动技术团队 2026-12-08](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) |
 | C-015 | 数据 | 随着自我改进规则持续补充，作者实践中的外围规则与校验代码增长到近万行，构成显著的工程资产与维护复杂度。 | 中 | 作者过去三个月的工程实践 | [阿里技术 2026-12-10](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) |
 | C-019 | 数据 | Qoder Cloud Agents 日任务量三个月内从十万级增至 2000 多万；重构后会话启动耗时 P99 低于 500 毫秒、单用户支持 1 万并发、沙箱综合成本约为常驻模式的 1%，相同底座模型下端到端有效任务评分比同类平台高 15.7 分。 | 中 | 阿里 Qoder Cloud Agents，2026 年生产数据 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) |
+| C-024 | 数据 | Keeta 客服模型经过五轮迭代后，31B 模型 Bad Case 率下降到线上强模型的一半以下，线上满意度小幅超过线上强模型。 | 中 | Keeta 外卖售后客服 Agent | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -48,15 +63,20 @@
 
 ## 5. 专题文章分析清单
 
-| 发布日期 | 公众号 | 文章 | 分析文件 | 本次账本变化 |
-| --- | --- | --- | --- | --- |
-| 2026-12-10 | 字节跳动技术团队 | [EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区](../../../accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | 新增 C-001；新增 C-002；新增 C-003 |
-| 2026-12-10 | 阿里技术 | [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | 新增 C-013；新增 C-014；新增 C-015 |
-| 2026-12-08 | 字节跳动技术团队 | [从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | 新增 C-004；新增 C-005；新增 C-006 |
-| 2026-12-03 | 阿里技术 | [如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) | 新增 C-016；新增 C-017 |
-| 2026-12-01 | 阿里技术 | [Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) | 新增 C-018；新增 C-019；新增 C-020 |
-| 2026-12-01 | 字节跳动技术团队 | [AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) | 新增 C-007；新增 C-008；新增 C-009 |
-| 2026-11-13 | 腾讯技术工程 | [不只是Memory：Ontology如何让Coding Agent越用越懂项目？](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | 新增 C-010；新增 C-011；新增 C-012 |
+| 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-10 | 字节跳动技术团队 | 微信 | [EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区](../../../accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | 新增 C-001；新增 C-002；新增 C-003 |
+| 2026-12-10 | 阿里技术 | 微信 | [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | 新增 C-013；新增 C-014；新增 C-015 |
+| 2026-12-08 | 字节跳动技术团队 | 微信 | [从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | 新增 C-004；新增 C-005；新增 C-006 |
+| 2026-12-03 | 阿里技术 | 微信 | [如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) | 新增 C-016；新增 C-017 |
+| 2026-12-01 | 阿里技术 | 微信 | [Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) | 新增 C-018；新增 C-019；新增 C-020 |
+| 2026-12-01 | 字节跳动技术团队 | 微信 | [AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) | 新增 C-007；新增 C-008；新增 C-009 |
+| 2026-11-26 | 美团技术团队 | 官网 | [从模仿到自我纠错：Keeta客服模型的RSI实践](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) | 新增 C-024；新增 C-025；新增 C-026 |
+| 2026-11-17 | 美团技术团队 | 官网 | [《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md) | 新增 C-021；新增 C-022；新增 C-023 |
+| 2026-11-13 | 腾讯技术工程 | 微信 | [不只是Memory：Ontology如何让Coding Agent越用越懂项目？](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | [分析 · workbuddy-manual-init](analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) | 新增 C-010；新增 C-011；新增 C-012 |
+| 2026-10-28 | 玄姐聊 AGI | 镜像 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md) | 新增 C-033；新增 C-034；新增 C-035 |
+| 2026-10-06 | 架构师 | 镜像 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | [分析 · workbuddy-manual-init](analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | 新增 C-027；新增 C-028；新增 C-029 |
+| 2026-08-17 | 玄姐聊 AGI | 镜像 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) | [分析 · workbuddy-manual-init](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md) | 新增 C-030；新增 C-031；新增 C-032 |
 
 ## 6. 维护记录（最近 12 次）
 
@@ -64,6 +84,11 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-15 20:32 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md)（[分析](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md)） | 新增 C-033；新增 C-034；新增 C-035 |
+| 2026-12-15 20:32 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md)（[分析](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md)） | 新增 C-030；新增 C-031；新增 C-032 |
+| 2026-12-15 20:32 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)（[分析](analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)） | 新增 C-027；新增 C-028；新增 C-029 |
+| 2026-12-15 20:31 | [从模仿到自我纠错：Keeta客服模型的RSI实践](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md)（[分析](analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md)） | 新增 C-024；新增 C-025；新增 C-026 |
+| 2026-12-15 20:31 | [《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md)（[分析](analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md)） | 新增 C-021；新增 C-022；新增 C-023 |
 | 2026-12-15 19:55 | [Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md)（[分析](analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md)） | 新增 C-018；新增 C-019；新增 C-020 |
 | 2026-12-15 19:55 | [如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md)（[分析](analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md)） | 新增 C-016；新增 C-017 |
 | 2026-12-15 19:55 | [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md)（[分析](analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md)） | 新增 C-013；新增 C-014；新增 C-015 |

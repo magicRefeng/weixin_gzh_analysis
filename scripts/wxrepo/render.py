@@ -65,6 +65,18 @@ def _account_name(accounts_by_slug: dict[str, Account], slug: str) -> str:
     return account.name if account else slug
 
 
+SOURCE_KIND_LABELS = {"wechat": "微信", "official": "官网", "mirror": "镜像"}
+SOURCE_KIND_SUFFIXES = {"wechat": "", "official": "（官网）", "mirror": "（镜像）"}
+
+
+def _source_kind_label(kind: Any) -> str:
+    return SOURCE_KIND_LABELS.get(str(kind or "wechat"), str(kind))
+
+
+def _source_kind_suffix(kind: Any) -> str:
+    return SOURCE_KIND_SUFFIXES.get(str(kind or "wechat"), "")
+
+
 def _claim_sources(claim: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(
         claim.get("sources", []),
@@ -92,8 +104,9 @@ def fmt_sources(
         name = _account_name(accounts_by_slug, source["account"])
         date = (source.get("published_at") or "")[:10]
         tag = "·佐证" if role == "support" else ("·重复" if role == "duplicate" else "")
+        suffix = _source_kind_suffix(source.get("source_kind"))
         link = rel_link(from_file, source["article"])
-        parts.append(f"[{name} {date}{tag}]({link})")
+        parts.append(f"[{name} {date}{tag}{suffix}]({link})")
     return "<br>".join(parts) if parts else "—"
 
 
@@ -296,19 +309,21 @@ def render_topic_readme(
         lines.append("暂无分析文章。")
         lines.append("")
     else:
-        lines.append("| 发布日期 | 公众号 | 文章 | 分析文件 | 本次账本变化 |")
-        lines.append("| --- | --- | --- | --- | --- |")
+        lines.append("| 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |")
+        lines.append("| --- | --- | --- | --- | --- | --- |")
         for analysis in analyses_sorted:
             meta = analysis.meta
             raw_rel = meta.get("article_path") or ""
             raw_link = rel_link(from_file, raw_rel) if raw_rel else ""
             title = meta.get("article_title") or raw_rel
             acct = _account_name(accounts_by_slug, meta.get("account", ""))
+            src_label = _source_kind_label(meta.get("source_kind"))
             effects = format_effects(meta.get("claim_effects") or [])
             lines.append(
-                "| {date} | {account} | [{title}]({raw_link}) | [{analysis_label}]({analysis_link}) | {effects} |".format(
+                "| {date} | {account} | {src} | [{title}]({raw_link}) | [{analysis_label}]({analysis_link}) | {effects} |".format(
                     date=(meta.get("published_at") or "")[:10],
                     account=md_cell(acct),
+                    src=md_cell(src_label),
                     title=md_cell(title),
                     raw_link=raw_link,
                     analysis_label=md_cell(f"分析 · {meta.get('analyzer') or '未署名'}"),
@@ -432,8 +447,8 @@ def render_account_index(
         return "\n".join(lines).rstrip() + "\n"
 
     lines += [
-        "| 发布日期 | 文章标题 | 专题与分析 | 状态 | 入库时间 |",
-        "| --- | --- | --- | --- | --- |",
+        "| 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for record in articles_sorted:
         raw_link = rel_link(from_file, record.rel_path)
@@ -449,7 +464,7 @@ def render_account_index(
             topic_cell = "—"
             status = "待分析"
         lines.append(
-            f"| {record.published_date} | [{md_cell(record.title)}]({raw_link}) | {topic_cell} | {status} | {human_dt(record.archived_at)} |"
+            f"| {record.published_date} | {_source_kind_label(record.source_kind)} | [{md_cell(record.title)}]({raw_link}) | {topic_cell} | {status} | {human_dt(record.archived_at)} |"
         )
     lines.append("")
     return "\n".join(lines).rstrip() + "\n"

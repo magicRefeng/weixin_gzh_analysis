@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import os
 import posixpath
 import re
@@ -172,15 +173,64 @@ def normalize_url(url: str) -> str:
     return urlunsplit(("https", netloc, path, urlencode(query_pairs), ""))
 
 
+SOURCE_KINDS = ("wechat", "official", "mirror")
+
+
+def normalize_source_kind(raw: Any, source: str = "source_kind") -> str:
+    """规范化来源类型；缺省视为 wechat，兼容旧归档。"""
+    if raw is None:
+        return "wechat"
+    if not isinstance(raw, str):
+        raise RepoError(f"{source} 必须是字符串")
+    kind = raw.strip().lower()
+    if not kind:
+        return "wechat"
+    if kind not in SOURCE_KINDS:
+        raise RepoError(
+            f"{source} 只能是 {' / '.join(SOURCE_KINDS)}；当前为 {raw!r}"
+        )
+    return kind
+
+
 def validate_wechat_url(normalized_url: str) -> None:
     parts = urlsplit(normalized_url)
     if parts.hostname != "mp.weixin.qq.com":
         raise RepoError(
             "source_url 必须是微信公众号文章链接（域名 mp.weixin.qq.com）；"
-            f"当前为 {parts.hostname or '空'}"
+            f"当前为 {parts.hostname or '空'}；非微信来源请设置 source_kind: official 或 mirror"
         )
     if parts.path != "/s" and not parts.path.startswith("/s/"):
         raise RepoError(f"source_url 不是公众号文章路径（应以 /s 开头）：{normalized_url}")
+
+
+def validate_source_url(normalized_url: str, source_kind: str = "wechat") -> None:
+    """按来源类型校验规范化后的文章链接。"""
+    if source_kind == "wechat":
+        validate_wechat_url(normalized_url)
+        return
+    if source_kind not in ("official", "mirror"):
+        raise RepoError(f"source_kind 非法：{source_kind!r}")
+    parts = urlsplit(normalized_url)
+    if parts.scheme != "https":
+        raise RepoError(f"非微信来源的 source_url 必须使用 https：{normalized_url}")
+    host = (parts.hostname or "").lower()
+    if host == "mp.weixin.qq.com":
+        raise RepoError(
+            "source_kind=official/mirror 时 source_url 不应指向 mp.weixin.qq.com；"
+            "微信原文请将 source_kind 设为 wechat"
+        )
+    if not host or host == "localhost" or host.endswith((".local", ".internal")):
+        raise RepoError(f"source_url 域名不合法或指向本地地址：{normalized_url}")
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+    if ip is not None and (
+        ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast
+    ):
+        raise RepoError(f"source_url 不应指向内网/保留地址：{normalized_url}")
+    if not parts.path or parts.path == "/":
+        raise RepoError(f"source_url 缺文章路径：{normalized_url}")
 
 
 def short_hash(normalized_url: str, length: int = 8) -> str:

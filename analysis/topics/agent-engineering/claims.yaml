@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 21
-updated_at: '2026-12-15T19:55:42+08:00'
+next_claim_number: 36
+updated_at: '2026-12-15T20:32:47+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -464,6 +464,366 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
     note: ''
+- id: C-021
+  kind: conclusion
+  statement: 评价商家广告助手能否用于生产，不能只看最终回答是否“像对的”，必须验证任务全过程是否正确完成，包括意图与时间范围理解、数据和工具调用、关键规则遵守、最终账户状态或交付物是否符合预期。
+  evidence: 正文 1.1 明确列出上述生产判断维度，并说明 Agent 会读取持续变化的真实账户数据、调用多个工具并根据结果调整投放计划。
+  confidence: high
+  scope: 生产环境业务 Agent 评测
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-17:25f15d1f
+    article: accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    published_at: '2026-11-17T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    note: ''
+- id: C-022
+  kind: practice
+  statement: 公开 Agent Benchmark 的任务、业务规则和数据与广告投放不同，不能直接作为上线依据；应复用其任务设计/环境构造/判定方法，围绕自身业务建立 Task 集、执行环境、判定机制和验证框架。
+  evidence: 1.2 节对比业界 Benchmark 的共同思路后明确写出该结论，并提出以商家 AI 助手巡检任务建设业务 Benchmark。
+  confidence: high
+  scope: 企业业务 Agent 评测体系
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-17:25f15d1f
+    article: accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    published_at: '2026-11-17T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    note: ''
+- id: C-023
+  kind: practice
+  statement: 评测必须工程化为可测、可信、可优化的闭环：通过评测器校准、错误根因分析、可信评测流程和从单次评测到持续回归，同时推动 Agent 能力迭代与模型选型。
+  evidence: 摘要、1.3 节目标及目录（评测器校准、根因分析、可信评测流程、持续回归）给出闭环构成；文章以图灵评测支撑持续回归与模型选型。
+  confidence: medium
+  scope: 商家广告助手评测项目
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-17:25f15d1f
+    article: accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    published_at: '2026-11-17T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:02+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:02+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+    note: 具体提升数值需查正文完整数据。
+- id: C-024
+  kind: data
+  statement: Keeta 客服模型经过五轮迭代后，31B 模型 Bad Case 率下降到线上强模型的一半以下，线上满意度小幅超过线上强模型。
+  evidence: 摘要与“效果”章节给出迭代轮次和对比结论；正文说明目标是后训练中等规模自研模型替代闭源强模型。
+  confidence: medium
+  scope: Keeta 外卖售后客服 Agent
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-26:1b4473ac
+    article: accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    published_at: '2026-11-26T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:03+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:03+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    note: 厂商/团队自报，缺少独立审计。
+- id: C-025
+  kind: conclusion
+  statement: RSI 的关键在于“判”：先通过巡检证据确认失败，再做归因定责，把工具调用或 SOP 问题剔除，只让模型学习自己的错；修复构造按事发时 SOP 并混合多个 SOP 版本训练，OPSD 特权信息来自巡检归因。
+  evidence: 文章摘要明确“难点不在学，而在判”，正文第 2-3 节列出两阶段闭环、巡检、归因、修复构造、OPSD 与修复数据选择。
+  confidence: medium
+  scope: 生产客服 Agent 自进化
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-26:1b4473ac
+    article: accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    published_at: '2026-11-26T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:03+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:03+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    note: ''
+- id: C-026
+  kind: conclusion
+  statement: 仅看模拟测试通过率会误判模型质量：冷启动后模型模拟通过率从 79.0% 升至 93.0%，但巡检 Bad Case 率 6.42% 反而高于未训练基座 5.59% 和线上强模型 4.60%，线上满意度低 4.57 个百分点；因此上线需离线巡检综合分与真实缺陷分布共同把关。
+  evidence: 正文效果段落给出上述数字；第 4 节描述模拟测试与离线巡检综合分两道关。
+  confidence: medium
+  scope: 客服 Agent 上线评估
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-11-26:1b4473ac
+    article: accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    published_at: '2026-11-26T10:00:00+08:00'
+    role: origin
+    added_at: '2026-12-15T20:31:03+08:00'
+    source_kind: official
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:31:03+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+    note: 数字为团队报告，评测集口径未在摘要展开。
+- id: C-027
+  kind: conclusion
+  statement: Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。
+  evidence: 正文“三层关系”明确给出 Model 提议、Harness 让动作在边界内发生、Host 把过程放进产品的分工，并用物流运营改路线场景说明业务事实仍属业务后端。
+  confidence: high
+  scope: Codex Harness 平台架构
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-10-06:256e73e9
+    article: accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    published_at: '2026-10-06T23:29:32+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:45+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    note: 文章基于特定版本源码分析，作者提示版本变动快。
+- id: C-028
+  kind: practice
+  statement: Codex 用 Thread、Turn、Step、Item 表达不同时间尺度，并以 StepContext 在一次模型采样时冻结上下文、工具计划、环境与权限视图，使模型看到的工具说明和运行时实际分派来自同一份计划；run_turn 还需汇合输入队列、打断、自动压缩、工具结果与取消。
+  evidence: 正文指出 StepContext 为 request-scoped，捕获一次采样请求的上下文/工具/MCP/权限预算，ToolRouter 定义最终工具计划；run_turn 小节列出输入队列、preempt、auto-compact、取消等汇合逻辑。
+  confidence: medium
+  scope: Codex Harness 源码样本（2026-10 基线）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-10-06:256e73e9
+    article: accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    published_at: '2026-10-06T23:29:32+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:45+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    note: 文中注明源码变动快，按行号引用会过期。
+- id: C-029
+  kind: conclusion
+  statement: 业务状态与运行状态必须分开：Thread/Turn/Item 保存运行过程，订单、退款、发布等事实仍归业务后端；turn/completed 只表示本轮 Agent 工作结束，不代表业务事务提交，工具 schema 也不能替代后端权限、幂等、审计与回滚。
+  evidence: 正文“业务状态和运行状态分开看”明确以订单、退款、发布为例，强调 Harness 保存过程证据、业务系统保存权威事实，两者关联但不能混成一层。
+  confidence: high
+  scope: Agent 接入业务系统
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-10-06:256e73e9
+    article: accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    published_at: '2026-10-06T23:29:32+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:45+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+    note: ''
+- id: C-030
+  kind: conclusion
+  statement: 生产级 Agent Protocol 的最小稳定表达集包括 Thread/Session、Run/Task、Step、Event、Artifact、Checkpoint 六类对象，配合 stream/interrupt/resume/cancel/retry 等生命周期操作；它们比任何具体框架 API 更稳定，分别回答长期任务、执行、步骤、进展、产物和恢复问题。
+  evidence: 正文 02 节列出六类对象及各自回答的问题，并说明加生命周期操作构成生产级 Agent Protocol 的最小表达集；引言列出五个核心判断。
+  confidence: high
+  scope: Agent Runtime 协议抽象
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-08-17:6c9b202b
+    article: accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    published_at: '2026-08-17T08:35:58+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:46+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:46+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    note: ''
+- id: C-031
+  kind: conclusion
+  statement: Agent Runtime 的核心不是模型调用，而是任务生命周期管理；区分玩具与生产 Agent 的关键在状态持久化、中断恢复、可观测和可评测能力，而不是框架宣称的功能数量。
+  evidence: 引言五个判断之二与之四明确写出；03 节把讨论拆为“具体协议标准/通用协议对象/Runtime 实现能力”三层，并强调 Protocol 是外部边界、Runtime 是内部实现。
+  confidence: high
+  scope: 企业 Agent 平台选型与设计
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-08-17:6c9b202b
+    article: accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    published_at: '2026-08-17T08:35:58+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:46+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:46+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    note: ''
+- id: C-032
+  kind: practice
+  statement: 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。
+  evidence: 目录 04-14 节分别展开生命周期、框架速览、执行模型、状态管理、Workspace/Sandbox、工具协议、多 Agent 协作、流式输出、可观测性与 Harness 封装。
+  confidence: medium
+  scope: Agent 框架选型与架构审查
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-08-17:6c9b202b
+    article: accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    published_at: '2026-08-17T08:35:58+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:46+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:46+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+    note: ''
+- id: C-033
+  kind: conclusion
+  statement: Personal Agent 的核心不是更大的 Prompt 或知识库+工具，而是两个共享状态的循环（在线协同、离线主动）和三个平面/八个模块；架构要守住三组边界：运行实例与共享状态分离、问题发现与行动授权分离、模型输出与事实写回分离。
+  evidence: 正文 01 节给出两循环、三平面（接入运行/状态决策/行动治理）与八模块清单，并直接总结“核心不是分层数量，而是三个边界”。
+  confidence: high
+  scope: Personal Agent 参考架构
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-10-28:3ced0bd3
+    article: accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    published_at: '2026-10-28T08:50:51+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:47+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    note: ''
+- id: C-034
+  kind: conclusion
+  statement: 多端 Personal Agent 应保持一个逻辑身份、多个执行实例；Session 可以属于实例，但工作状态必须属于系统，新实例通过读取可接续工作状态继续；记忆至少区分 Session、live、Goal、Memory、Evidence 五种读写协议，不能只画一个 Memory 方框。
+  evidence: 02 节提出一个逻辑身份与 Runtime Registry 按能力调度，并写明“Session 可以属于实例，工作状态必须属于系统”；04 节定义五种状态的不同生命周期与推荐读取顺序。
+  confidence: medium
+  scope: 多端/个人 Agent 系统设计
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-10-28:3ced0bd3
+    article: accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    published_at: '2026-10-28T08:50:51+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:47+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    note: ''
+- id: C-035
+  kind: practice
+  statement: Personal Agent 架构把“发现问题”和“允许行动”分开：Goal Engine 先产出 Gap 再让 Planner 生成任务，Policy Engine 依据问题来源、行动档位和风险授权；模型只生成意图，有副作用的动作必须经过 Execution Controller 的准备、预检、提交、验证四阶段并写入 Evidence Ledger。
+  evidence: 目录 05-08 节分别对应 Gap/Planner、Policy Engine、四阶段执行控制与证据链；01 节明确“模型输出与事实写回分离”。
+  confidence: medium
+  scope: 个人 Agent 运行时与治理
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-10-28:3ced0bd3
+    article: accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    published_at: '2026-10-28T08:50:51+08:00'
+    role: origin
+    added_at: '2026-12-15T20:32:47+08:00'
+    source_kind: mirror
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-15T20:32:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -601,3 +961,108 @@ changelog:
     claim_id: C-020
     targets: []
   analysis_hash: sha256:f79fced34aaa00067690743b6b791eefa77c215a05fb5927ae8a7b2fe9eb3ba4
+- at: '2026-12-15T20:31:02+08:00'
+  article_uid: meituantech:2026-11-17:25f15d1f
+  account: meituantech
+  title: 《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践
+  article: accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-021
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-022
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-023
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:5a67f766fb7def307e6cd483e27ff6dba62031110040cf3cb7263a0858ac5877
+- at: '2026-12-15T20:31:03+08:00'
+  article_uid: meituantech:2026-11-26:1b4473ac
+  account: meituantech
+  title: 从模仿到自我纠错：Keeta客服模型的RSI实践
+  article: accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-024
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-025
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-026
+    targets: []
+  source_kind: official
+  analysis_hash: sha256:22f8d1ac0040a653b11c3afbc0dd1f0b1276aa797f09c276212ae23161a305fa
+- at: '2026-12-15T20:32:45+08:00'
+  article_uid: jiagoux:2026-10-06:256e73e9
+  account: jiagoux
+  title: Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统
+  article: accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-027
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-028
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-029
+    targets: []
+  source_kind: mirror
+  analysis_hash: sha256:0f952ae51126ff8d763275e416aa5a14ff7b2a5b2934cb998574c75a5dcdd1ea
+- at: '2026-12-15T20:32:46+08:00'
+  article_uid: beautyarch:2026-08-17:6c9b202b
+  account: beautyarch
+  title: Agent 运行时协议技术架构解构
+  article: accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-030
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-031
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-032
+    targets: []
+  source_kind: mirror
+  analysis_hash: sha256:8aeec2dae13ecadccd387406c5a96b99da7b95ef8813ce9fecaa604e0aac37d3
+- at: '2026-12-15T20:32:47+08:00'
+  article_uid: beautyarch:2026-10-28:3ced0bd3
+  account: beautyarch
+  title: Personal Agent 架构设计剖析
+  article: accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-033
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-034
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-035
+    targets: []
+  source_kind: mirror
+  analysis_hash: sha256:a014eb6ed8c83c103f4a447539ff6a0ffb8c26ddf3fbaf91afdf035864584e68

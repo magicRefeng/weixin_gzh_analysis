@@ -14,6 +14,7 @@ from .utils import (
     format_dt,
     normalize_body,
     normalize_timestamp,
+    normalize_source_kind,
     normalize_url,
     now_shanghai,
     parse_datetime,
@@ -22,7 +23,7 @@ from .utils import (
     short_hash,
     slugify_title,
     split_front_matter,
-    validate_wechat_url,
+    validate_source_url,
 )
 
 UID_RE = re.compile(r"^[a-z0-9-]+:\d{4}-\d{2}-\d{2}:[0-9a-f]{8}$")
@@ -37,6 +38,7 @@ class ArticleRecord:
     account: str
     title: str
     source_url: str
+    source_kind: str
     published_at: str
     published_date: str
     month: str
@@ -57,6 +59,7 @@ class ArticleRecord:
             "account": self.account,
             "title": self.title,
             "source_url": self.source_url,
+            **({"source_kind": self.source_kind} if self.source_kind != "wechat" else {}),
             "published_at": self.published_at,
             "collected_at": self.collected_at,
             "archived_at": self.archived_at,
@@ -104,7 +107,8 @@ def build_article_record(
     if not isinstance(source_url_raw, str) or not source_url_raw.strip():
         raise RepoError(f"{source}: 缺少 source_url")
     source_url = normalize_url(source_url_raw)
-    validate_wechat_url(source_url)
+    source_kind = normalize_source_kind(front.get("source_kind"), f"{source}: source_kind")
+    validate_source_url(source_url, source_kind)
 
     if not front.get("published_at"):
         raise RepoError(f"{source}: 缺少 published_at")
@@ -161,6 +165,7 @@ def build_article_record(
         account=account,
         title=title,
         source_url=source_url,
+        source_kind=source_kind,
         published_at=pub_iso,
         published_date=pub_date,
         month=month,

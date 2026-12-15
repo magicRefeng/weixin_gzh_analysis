@@ -56,6 +56,8 @@ schema_version: 1
 account: jiqizhixin
 title: "文章原始标题"
 source_url: "https://mp.weixin.qq.com/s/xxxx"
+# wechat（默认，公众号原文）| official（官方技术站）| mirror（镜像/转载）
+source_kind: wechat
 published_at: "2026-12-15T08:30:00+08:00"
 collected_at: "2026-12-15T18:00:00+08:00"   # 可选；缺省等于 archived_at
 author: "作者"                              # 可选
@@ -68,6 +70,7 @@ repost_of: null                             # 转载时填原文的 article_uid
 注意事项：
 
 - 正文保留原文的小标题、列表、关键数据、图片链接；不要混入分析评论。
+- 优先使用公众号原文；无法取得原文时可使用官方技术站/镜像页并显式设置 `source_kind: official` 或 `mirror`，不得把镜像链接标成 `wechat`。
 - 图片默认保留原链接（Markdown 语法），不要把大图二进制提交进 Git；如需长期保存截图，放到外部对象存储并在正文引用稳定链接。微信图片可能存在防盗链，**原文链接始终是最终溯源依据**。
 - 这里没有照搬公众号文章，只是收集用于内部学习研究的文本与来源；不要将仓库公开为“全文转载站”，版权/撤稿处理见第 10 节。
 
@@ -82,7 +85,7 @@ python scripts/repo.py ingest inbox/jiqizhixin/2026-12-15-roi.md
 
 1. 解析 front matter 与正文；`schema_version` 必须为 1；`account` 必须存在于 `accounts.md` 且状态为 `active`（已归档文章补做分析时不受 `paused` 限制）。
 2. 校验 `title`、`published_at`；时间按 `Asia/Shanghai` 规范化（仅日期按当日 00:00 处理，无时区 datetime 报错）。
-3. 规范化 `source_url`（`https`、去 fragment、去跟踪参数、查询参数排序、去尾斜杠），校验域名 `mp.weixin.qq.com` 与 `/s` 路径。
+3. 解析 `source_kind`（缺省 `wechat`）；规范化 `source_url`（`https`、去 fragment、去跟踪参数、查询参数排序、去尾斜杠），`wechat` 校验 `mp.weixin.qq.com` 与 `/s` 路径，`official`/`mirror` 校验为公网 https 文章链接。
 4. 计算 `short_hash`（规范化 URL 的 SHA-256 前 8 位）、`article_uid`、`content_hash`（正文 SHA-256）与规范归档路径。
 5. 去重：
    - 同一规范化 URL 已归档：校验正文哈希与公众号/标题/发布时间完全一致后，按“已归档，校验通过”返回，**不重写、不更新 `archived_at`**；正文变化或元数据不一致则报错。

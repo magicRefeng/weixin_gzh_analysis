@@ -358,6 +358,7 @@ def ingest(
         "article_title": record.title,
         "published_at": record.published_at,
         "source_url": record.source_url,
+        **({"source_kind": record.source_kind} if record.source_kind != "wechat" else {}),
         "article_path": record.rel_path,
         "topic": topic.slug,
         "topic_title": topic.title,
