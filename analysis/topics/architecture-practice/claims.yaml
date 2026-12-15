@@ -1,0 +1,1247 @@
+# 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+topic: architecture-practice
+next_claim_number: 41
+updated_at: '2026-12-16T01:36:37+08:00'
+claims:
+- id: C-001
+  kind: conclusion
+  statement: DDD 的核心是把领域而非技术放在中心：通过统一语言、限界上下文与分层架构隔离业务复杂度；为不同业务子域定义清晰边界，避免同一业务概念在不同模块含义不一致。
+  evidence: 文章给出 DDD 定义、核心原则（聚焦领域、分层架构、限界上下文等），并以商品“价格”在不同模块定义不同为例说明缺少清晰边界会导致逻辑混乱。
+  confidence: medium
+  scope: 业务复杂、需要长期演进的软件系统
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-01-02:24df5225
+    article: accounts/jiagoux/articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md
+    analysis: analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md
+    published_at: '2026-01-02T22:34:56+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:48+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md
+    note: ''
+- id: C-002
+  kind: practice
+  statement: 把 DDD 落到 Spring Cloud Alibaba 电商微服务时，可按子域拆分商品、订单、库存、支付等服务，每个限界上下文设置聚合根，领域层承载核心业务（如订单聚合根计算总价），并用 DTO 隔离领域模型与接口层。
+  evidence: 文章架构分层与示例代码给出 Order 聚合根、OrderRequest/OrderResponse DTO、domain/应用/基础设施分层与微服务协作说明。
+  confidence: medium
+  scope: 微服务架构下的 DDD 落地示例
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-01-02:24df5225
+    article: accounts/jiagoux/articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md
+    analysis: analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md
+    published_at: '2026-01-02T22:34:56+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:48+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md
+    note: 示例为教学用简化模型，未验证生产一致性/性能。
+- id: C-003
+  kind: practice
+  statement: 微服务权限控制中，直接把 Shiro 与网关放同一服务会与用户服务形成相互依赖/循环调用；让每个服务共享同一个 Shiro 配置模块也会在启动时因服务提供者未就绪报错。可行做法是用户服务单独配置 Shiro 模块，其他服务共享授权模块，并把公共能力抽为 common-core/common-cache/common-auth 等模块。
+  evidence: 文章“微服务权限设计/设计方案/3.1 项目结构”说明两种方案行不通及最终方案：针对用户服务专门配置 Shiro 模块，其他服务共享授权模块，公共模块划分 common-cache/common-auth。
+  confidence: medium
+  scope: Spring Boot + Shiro + Dubbo/Zookeeper 微服务权限方案
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-06:887e6189
+    article: accounts/jiagoux/articles/2024-12/2024-12-06-一个微服务权限控制方案-887e6189.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md
+    published_at: '2024-12-06T22:38:04+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:50+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:50+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md
+    note: 文章为个人项目实践，方案较重。
+- id: C-004
+  kind: practice
+  statement: 多微服务要共享登录会话与权限数据，必须把 Session 从各服务本机内存移到共享存储（如 Redis）：通过自定义 SessionDAO/CacheManager 将会话/授权 realm 数据集中缓存，使视频等服务也能识别用户登录态并执行 @RequiresRoles 等权限校验。
+  evidence: 文章“共享 session 会话/授权模块/用户消费者服务/视频消费者服务”说明登录用户信息需共享，展示自定义 SessionDAO、CacheManager 与 Redis 共享实现，并在视频接口使用 @RequiresRoles("admin") 验证。
+  confidence: medium
+  scope: 微服务共享会话与权限校验
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-06:887e6189
+    article: accounts/jiagoux/articles/2024-12/2024-12-06-一个微服务权限控制方案-887e6189.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md
+    published_at: '2024-12-06T22:38:04+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:50+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:50+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md
+    note: 示例较复杂，未给安全性/性能测试。
+- id: C-005
+  kind: practice
+  statement: 号段模式由发号服务每次从数据库 code_seq 表批量获取一段 ID 并缓存本地，消费时优先从本地号段发号，仅在缓存不足时访问数据库；文中用 prefix 区分业务前缀、seq 记录当前序列，并在代码中以并发集合/阻塞队列缓存，缓存使用超过 UPDATE_THRESHOLD=0.9 等阈值时触发预加载下一段。
+  evidence: 文章“优缺点/应用场景/数据库设计/代码设计”给出 code_seq 表结构（env,prefix,seq,update_time）、CodeHandler 的缓存结构、UPDATE_THRESHOLD=0.9f 与预加载逻辑。
+  confidence: medium
+  scope: SpringBoot+MyBatis 实现号段模式分布式 ID
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-18:ae31c327
+    article: accounts/jiagoux/articles/2024-12/2024-12-18-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    published_at: '2024-12-18T22:26:25+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:52+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    note: 示例代码，非生产级验证。
+- id: C-006
+  kind: conclusion
+  statement: 号段模式的优点是显著减少数据库访问压力、提升性能并在数据库短时故障时仍可从本地缓存发号，也便于扩展分库分表；缺点是强依赖数据库，数据库故障或负载过高会直接影响发号服务；适合中等并发且不想引入 Redis 等额外中间件的场景（如订单号生成）。
+  evidence: 文章 1.1/1.2 列出优点（减少数据库压力、提升可用性/容错、扩展性）与缺点（依赖数据库），第 2 节写明适用于中等并发、不想引入额外中间件的场景。
+  confidence: high
+  scope: 分布式 ID 方案选型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-18:ae31c327
+    article: accounts/jiagoux/articles/2024-12/2024-12-18-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    published_at: '2024-12-18T22:26:25+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:52+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:52+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+    note: ''
+- id: C-007
+  kind: practice
+  statement: 接口防抖通常用于用户输入/表单提交等容易重复触发的接口；分布式部署下可在服务端以共享缓存（Redis SETNX+过期）或分布式锁（Redis/Redisson）实现：通过注解 @RequestLock 标记接口，由切面生成包含接口与参数的唯一 key，在设定时间窗内的重复请求被直接拒绝并返回友好提示。
+  evidence: 文章“思路解析”区分接口防抖适用类型，列出使用共享缓存与使用分布式锁两方案及流程图，给出 @RequestLock 注解、RequestKeyGenerator/LockKey 生成、Redis 缓存与 Redisson 实现及请求锁测试。
+  confidence: medium
+  scope: Web/微服务接口重复提交防护
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-22:c6828a4b
+    article: accounts/jiagoux/articles/2024-12/2024-12-22-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    published_at: '2024-12-22T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:55+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:55+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    note: 示例实现基于 Redis/Redisson，未给生产性能与过期策略细节。
+- id: C-008
+  kind: conclusion
+  statement: 接口防抖不能替代幂等：缓存过期或锁失效后相同请求仍可能重放，真正幂等还需要业务代码判断与数据库唯一索引（如给手机号加 UK）等兜底；生产环境的防抖 key 建议加入用户 ID/IP 等信息，避免不同用户相同参数被误判为重复提交。
+  evidence: 文章末尾明确“随着缓存消失、锁失效，还是可以发起同样的请求，所以要真正做到接口幂等性，还需要业务代码的判断、设置数据库表的 UK 索引等”，并提醒 key 生成没加用户/IP 等生产建议。
+  confidence: high
+  scope: 分布式接口幂等与防重设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2024-12-22:c6828a4b
+    article: accounts/jiagoux/articles/2024-12/2024-12-22-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    published_at: '2024-12-22T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:55+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:55+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+    note: ''
+- id: C-009
+  kind: conclusion
+  statement: 微服务架构需要在“分与合”之间取得动态平衡：随着业务发展，原来合理的拆分可能变得不合适，需要调整服务边界；如果拆分不当，会出现沟通协调复杂、依赖关系复杂、调用链路变长影响响应与吞吐、部署维护复杂、集成困难以及故障传播等问题。
+  evidence: 文章先说明微服务核心是独立部署/扩展/维护，再在“系统性能/部署维护/集成/故障传播”等段落列出拆分不当的问题，并强调分分合合需平衡。
+  confidence: high
+  scope: 微服务架构拆分与演进
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-01-07:0edc46aa
+    article: accounts/jiagoux/articles/2025-01/2025-01-07-小心别掉进微服务的-坑-里-0edc46aa.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md
+    published_at: '2025-01-07T22:30:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:57+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:57+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md
+    note: 概念性总结，未给企业案例。
+- id: C-010
+  kind: practice
+  statement: 微服务设计要治理重复调用、循环依赖与链路混乱三类常见问题，并通过服务的拆分与合并持续调整边界，避免为了拆而拆或长期保留不合理边界。
+  evidence: 文章小节标题“重复调用/循环依赖/链路混乱/服务的拆分与合并”给出讨论结构，指出拆分不当会导致重复调用等问题，并主张分合动态调整。
+  confidence: medium
+  scope: 微服务拆分治理
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-01-07:0edc46aa
+    article: accounts/jiagoux/articles/2025-01/2025-01-07-小心别掉进微服务的-坑-里-0edc46aa.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md
+    published_at: '2025-01-07T22:30:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:35:57+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:35:57+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md
+    note: 缺少具体检测工具与操作步骤。
+- id: C-011
+  kind: viewpoint
+  statement: 微服务常被宣传的许多收益（模块化、团队自治、独立部署、复用、技术多样性等）并非微服务独有，可追溯到模块化、EJB、SOA/Tuxedo 等更早理念；文章指出行业常忽视背景差异而盲目接受“微服务”作为主流实现方式。
+  evidence: 文章开篇引用 Santayana 并列举企业博文给出的微服务十大理由，逐条追溯其来源（微服务文献、20 年前 EJB 文献、Oracle Tuxedo），说明很多说法历史悠久。
+  confidence: medium
+  scope: 微服务架构选型批判性观点
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-04-24:0814a288
+    article: accounts/jiagoux/articles/2025-04/2025-04-24-你要的只是模块化-而不是微服务-0814a288.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md
+    published_at: '2025-04-24T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:00+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:00+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md
+    note: 观点性文章，未给系统综述方法。
+- id: C-012
+  kind: conclusion
+  statement: 如果目标主要是模块化与解耦，应优先考虑模块化（ Modular Monolith），而非默认微服务；微服务会额外引入分布式通信、数据一致性、部署运维和跨团队协作成本，架构选择应从实际目标与约束出发，不能把强化模块化误当成必须微服务化。
+  evidence: 文章标题与全文论点强调“你要的只是模块化，而不是微服务”，并逐一讨论微服务理由并非其专属、模块化可替代其收益。
+  confidence: medium
+  scope: 架构风格选型（模块化单体 vs 微服务）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-04-24:0814a288
+    article: accounts/jiagoux/articles/2025-04/2025-04-24-你要的只是模块化-而不是微服务-0814a288.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md
+    published_at: '2025-04-24T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:00+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:00+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md
+    note: 文章论证以观点为主，缺少量化成本/收益案例。
+- id: C-013
+  kind: viewpoint
+  statement: 文章给出微服务架构的常用组件全景：Nginx 作为流量入口承担路由转发/负载均衡/动静分离并通过多节点+Keepalived 高可用；API 网关负责鉴权（JWT/OAuth2）、路由与监控；后端拆分为多个业务服务，并配套注册中心、缓存与分布式锁、数据库、消息中间件、日志收集、调度中心、对象存储等。
+  evidence: 文章按“流量入口Nginx/网关/业务组件/服务注册中心/缓存和分布式锁/数据持久层/消息中间件/日志收集/任务调度中心/分布式对象存储”逐项概述并配一张架构图。
+  confidence: medium
+  scope: 微服务架构组件全景
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-06-23:fe99e748
+    article: accounts/jiagoux/articles/2025-06/2025-06-23-一张图搞懂微服务架构设计-fe99e748.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md
+    published_at: '2025-06-23T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:02+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md
+    note: 概览性文章，未验证具体规模适配。
+- id: C-014
+  kind: practice
+  statement: 组件选型需结合规模与后续扩展：Nginx 多节点+Keepalived、Eureka/Nacos/Zookeeper 作为注册中心、Redis 哨兵/集群与分布式锁、MySQL 读写分离/分库分表、网关可选 Spring Cloud Gateway/Zuul/Kong 等；数据库分库分表要充分考虑现有表结构与后续业务增长，不能只看短期拆分效果。
+  evidence: 文章各组件段落列举上述技术选项与高可用方式，并在数据持久层强调“具体如何拆分…要考虑后续可拓展性，不能短期拆了一时爽”。
+  confidence: medium
+  scope: 中大型微服务系统参考选型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-06-23:fe99e748
+    article: accounts/jiagoux/articles/2025-06/2025-06-23-一张图搞懂微服务架构设计-fe99e748.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md
+    published_at: '2025-06-23T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:02+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md
+    note: 技术组件版本与选型建议随时间变化。
+- id: C-015
+  kind: practice
+  statement: OpenAI 的无向量化 RAG 范例采用 Agentic RAG：加载法律 PDF（1194 页约 93 万 Token），因 GPT-4.1-mini 上下文窗口 100 万 Token 而策略性只读前 920 页；由 GPT-4.1-mini 做大块筛选、逐层钻取细分到最相关段落，并用 Scratchpad 记录选择前的思考，最终由 GPT-4.1 生成答案。
+  evidence: 文章“OpenAI 无向量化 RAG 的五大核心环节”列出 Document Loading、模型路由/大块筛选、逐层钻取、Scratchpad、Answer Generation，以及 1194 页/93 万 Token/920 页/GPT-4.1-mini/GPT-4.1 等参数。
+  confidence: medium
+  scope: OpenAI 示例（法律文档问答）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-07-11:bb82afb8
+    article: accounts/jiagoux/articles/2025-07/2025-07-11-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    published_at: '2025-07-11T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:05+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    note: 转述自 OpenAI 示例，未给完整评测。
+- id: C-016
+  kind: viewpoint
+  statement: 该方案用长上下文模型的多轮筛选替代 embedding 与向量库，减少向量化管线并保留文档结构；但依赖超长上下文能力，需要对文档做截断（92 万 Token 文档只读 920 页），且多轮模型调用带来成本与延迟，回答质量需与向量 RAG 对比验证。
+  evidence: 文章描述方案核心是模拟人类阅读、零向量化 Agentic RAG，并说明截断避免超限与逐层筛选流程；文中未给出与向量 RAG 的量化对比。
+  confidence: medium
+  scope: 长上下文知识问答/RAG 架构选型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-07-11:bb82afb8
+    article: accounts/jiagoux/articles/2025-07/2025-07-11-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    published_at: '2025-07-11T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:05+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+    note: 缺少准确率、成本、延迟数据。
+- id: C-017
+  kind: conclusion
+  statement: 微服务 Token 鉴权不推荐把 Token 在各服务间透传：这会让下游 API 隐式依赖当前登录用户（管理员/定时任务等场景需另写接口、复用率低）；更合理的是入口服务统一解析认证，将 userId 等显式作为入参/请求头传给下游，内部 API 不暴露外网并与外网路径区分。
+  evidence: 文章开头以用户签到、管理员手动加分、批量调度加分三个场景说明 Token 透传问题，并提出“不透传数据，显式提供入参”及内部接口路径隔离。
+  confidence: high
+  scope: 微服务鉴权与内部 API 设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-07-17:77601e72
+    article: accounts/jiagoux/articles/2025-07/2025-07-17-微服务token鉴权设计的几种方案-77601e72.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md
+    published_at: '2025-07-17T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:08+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:08+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md
+    note: ''
+- id: C-018
+  kind: viewpoint
+  statement: 常见方案各有取舍：Spring Cloud Gateway + Feign 需区分内部/外部 Controller、代码量增加；Gateway + Dubbo 在网关统一鉴权后转发 userId 等请求头，调用更简洁；Spring Boot Web + Dubbo 可去掉 Gateway 并将 Web 容器换 Undertow 以获非阻塞吞吐，适合服务由同一大团队维护、K8S 下可用 Ingress 替代网关。方案无对错，按团队与部署环境选择。
+  evidence: 文章对比 Token 透传、Feign 内部调用、Dubbo 内部调用（Spring Cloud Gateway+ 与 Spring Boot Web+）的优缺点，并说明 Undertow 非阻塞与 K8S 替换方案，结尾称“方案没有对错，选择适合自己的就是最好的”。
+  confidence: medium
+  scope: Java 微服务鉴权架构选型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-07-17:77601e72
+    article: accounts/jiagoux/articles/2025-07/2025-07-17-微服务token鉴权设计的几种方案-77601e72.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md
+    published_at: '2025-07-17T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:08+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:08+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md
+    note: 性能结论有前提，需压测验证。
+- id: C-019
+  kind: practice
+  statement: 限流/熔断/降级应先划定范围：易波动、响应慢、占用公共瓶颈资源（长事务、公共锁）、流量波动大、调用外部/第三方、容易积压并影响其他业务的接口/服务应优先治理；面向多个上游的通用组件需要资源分配与隔离流控，避免连锁反应。
+  evidence: 文章 1.1 节列出需要提前限流的接口 1–9 类及“资源分配流控”两类公共组件场景，涵盖事务调用外部接口、公共锁、活动接口、第三方依赖等。
+  confidence: medium
+  scope: 微服务稳定性治理范围划定
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-08-29:3a18c890
+    article: accounts/jiagoux/articles/2025-08/2025-08-29-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    published_at: '2025-08-29T22:28:34+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:10+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    note: 经验清单，未给优先级算法。
+- id: C-020
+  kind: conclusion
+  statement: 限流熔断阈值需要根据需求目标与容量评估设定，且不能随意在任意节点熔断限流：必须评估对数据准确性/脏数据的影响以及熔断后能否补偿恢复；例如增加一条请求可能多一条脏数据时，熔断设计要尤其谨慎。
+  evidence: 文章 2.1–2.2 节“需要满足两方面/设置依据/容量评估计算”，以及 1.2.2 注意事项“不要随意为了解决问题而在任意节点熔断限流，要评估数据的影响…能否做补偿恢复”。
+  confidence: medium
+  scope: 核心链路微服务熔断设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-08-29:3a18c890
+    article: accounts/jiagoux/articles/2025-08/2025-08-29-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    published_at: '2025-08-29T22:28:34+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:10+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+    note: 未给容量评估公式与案例数值。
+- id: C-021
+  kind: data
+  statement: 作者生产环境使用 64GB 内存服务器运行多个 SpringBoot 微服务，业务量上升后发现每个 Java 应用占用近 12GB 内存；排查中确认发布时没有设置 JVM 堆参数，应用使用默认值（文中比较了默认最大堆约为物理内存 1/4、初始堆约 1/64 等规则），在单机多实例部署下造成过高内存占用。
+  evidence: 文章背景/解决步骤/默认堆大小记录 64GB 服务器、每个 SpringBoot 近 12GB、jps/jmap -heap 查看最大堆及未设置 JVM 参数；列出客户端/服务器默认堆计算规则。
+  confidence: medium
+  scope: 作者生产环境 Spring Boot 微服务部署
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-09-07:dc0ef9bd
+    article: accounts/jiagoux/articles/2025-09/2025-09-07-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    published_at: '2025-09-07T22:29:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:13+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    note: 案例为单个生产事件复盘，具体应用配置未完整列出。
+- id: C-022
+  kind: practice
+  statement: 排查 Java 内存占用过高应检查 JVM 参数（-Xms/-Xmx 等是否设置）、用 jps/jmap/top 观察堆、非堆与 GC，并为每个微服务实例显式配置内存上限，避免多个进程使用默认堆值叠加占满节点。
+  evidence: 文章“复盘”给出检查 JVM 参数、观察内存使用（堆/非堆/GC）等排查思路，并总结未设置参数导致性能与资源浪费。
+  confidence: medium
+  scope: JVM 微服务部署与内存治理
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-09-07:dc0ef9bd
+    article: accounts/jiagoux/articles/2025-09/2025-09-07-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    published_at: '2025-09-07T22:29:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:13+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+    note: ''
+- id: C-023
+  kind: practice
+  statement: 在 Java 微服务中可于入口 Filter 获取 X-App-Trace-Id（没有则用 UUID 或 Snowflake 生成），通过 MDC.put 写入 SLF4J MDC，并在 Logback pattern 用 %X{traceId} 统一打印；请求结束需清理 MDC，避免线程复用污染下一条请求。
+  evidence: 文章“痛点/解决/MDC 原理/Logback 占位符”展示 TraceIdFilter 代码：取 header、为空生成 UUID、MDC.put，再 chain.doFilter；并给出 pattern 配置。
+  confidence: medium
+  scope: Java Web 服务日志链路追踪
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-05:019a3e09
+    article: accounts/jiagoux/articles/2025-10/2025-10-05-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    published_at: '2025-10-05T22:29:18+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:15+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    note: ''
+- id: C-024
+  kind: practice
+  statement: 异步任务和线程池不会自动继承 MDC：需通过自定义 ThreadPoolExecutor/TaskDecorator 或装饰 Runnable，在执行前把父线程 MDC 拷贝到子线程、结束后清理；集成 SkyWalking 时可用 Logback toolkit（TraceIdPatternLogbackLayout、%tid）把日志与 SkyWalking traceId 关联。
+  evidence: 文章给出 MDC 跨线程问题、MdcAwareThreadPoolExecutor 与 MdcAwareTaskDecorator 示例、MdcTaskUtils.adaptMdcRunnable 的拷贝/清理逻辑；并介绍 SkyWalking TraceIdPatternLogbackLayout 的 tid/sw_ctx converter。
+  confidence: medium
+  scope: 微服务异步线程池与 SkyWalking 日志整合
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-05:019a3e09
+    article: accounts/jiagoux/articles/2025-10/2025-10-05-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    published_at: '2025-10-05T22:29:18+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:15+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+    note: 需按实际 Logback/SkyWalking 版本适配。
+- id: C-025
+  kind: practice
+  statement: 秒杀系统应做多层削峰限流与异步化：前端+Redis 拦截只让扣减成功请求进入下游；MQ 堆积订单、消费者按能力取任务以保护处理层；Nginx 动静分离、gzip、集群与限流；同时用验证码/答题、防重复点击、IP/用户限流、黑名单与过载丢弃对抗恶意抢单和峰值。
+  evidence: 文章列 7 个维度与总体思路：前端+Redis 拦截、MQ 堆积、路由/网关限流熔断、安全控制（答题/随机休眠/防重复/黑名单/过载丢弃）、静态资源优化与 Nginx 配置示例。
+  confidence: medium
+  scope: 高并发秒杀/抢购系统架构
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-06:739b4bb8
+    article: accounts/jiagoux/articles/2025-10/2025-10-06-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    published_at: '2025-10-06T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:18+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    note: 要点式文章，缺少端到端实现与压测。
+- id: C-026
+  kind: conclusion
+  statement: 秒杀数据库层需要按实际 QPS 和业务权衡是否分库分表：分库可分散热点但会引入分布式事务和跨库查询性能下降；同时要避免单点、准备开关式功能降级（如转赠/提现等次要功能）并确保各层可降级。
+  evidence: 文章 2.1 节列出数据库分离/分库的代价（分布式事务、跨库查询差）与避免单点、临时关闭次要功能；2.3 节列安全与 Nginx 配置。
+  confidence: medium
+  scope: 秒杀系统数据库与降级设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-06:739b4bb8
+    article: accounts/jiagoux/articles/2025-10/2025-10-06-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    published_at: '2025-10-06T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:18+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+    note: 未给容量模型与一致性方案细节。
+- id: C-027
+  kind: practice
+  statement: 作者先梳理简化版抖音推荐系统的业务能力（用户行为数据、视频资源管理、个性化推荐、用户行为实时处理），再按能力抽象出用户、视频、推荐、数据处理四个微服务，并用 Spring Cloud + Eureka 搭建服务注册与调用示例。
+  evidence: 文章“业务梳理/架构设计/具体实现”列出四类核心功能与四个服务模块、Eureka 服务、项目搭建步骤；小结称重点是用业务拆解服务并用 Spring Cloud 构建项目。
+  confidence: medium
+  scope: Spring Cloud 微服务教学示例
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-11:42b65809
+    article: accounts/jiagoux/articles/2025-10/2025-10-11-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    published_at: '2025-10-11T22:27:05+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:21+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    note: 教学简化项目，非真实推荐系统。
+- id: C-028
+  kind: practice
+  statement: 服务调用外部依赖（如 Redis）需要做熔断降级：示例停掉 Redis 后推荐接口报错并触发降级返回所有视频数据，说明在依赖故障时提供兜底结果可提升系统可用性；该机制适用于所有调用其他服务的环节。
+  evidence: 文章第六节“服务降级”记录停止 Redis 后控制台报错、接口返回全部视频数据的测试，并在小结称任何需要调用别的服务的地方都可做熔断降级提升可用性。
+  confidence: medium
+  scope: 微服务依赖治理与故障降级
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-11:42b65809
+    article: accounts/jiagoux/articles/2025-10/2025-10-11-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    published_at: '2025-10-11T22:27:05+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:21+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+    note: 示例用停 Redis 模拟，未给熔断阈值/恢复策略。
+- id: C-029
+  kind: viewpoint
+  statement: 架构设计充满自由度，不是可复制的标准答案：过去成功经验只能参考、不能拷贝，因为行业生态、技术、人员与业务瓶颈都已变化；新架构分析必须建立在对当前问题的调查上，而且抽象必须以可实施为底线，否则是纸上谈兵。
+  evidence: 文章开篇指出“架构是一个充满自由度的工作…过去的成功经验都只能拿来参考，不适合用来拷贝”，以及“架构设计是建立在形而上的逻辑上…抽象必须以可以实施为底线”。
+  confidence: medium
+  scope: 架构设计与技术领导实践
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-13:e664dc98
+    article: accounts/jiagoux/articles/2025-10/2025-10-13-架构应该如何来理解-e664dc98.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md
+    published_at: '2025-10-13T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:23+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:23+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md
+    note: 作者个人经验观点。
+- id: C-030
+  kind: viewpoint
+  statement: 架构设计与实施不可分割：作者认为架构设计约 90% 工作是辅助实施团队推进和挑战架构战略，不是实施之外的独立设计；设计还要能适应人力、资源和市场变化，既不能用当前有限人数封死发展上限，也不能把失败归咎于“没给够人”。
+  evidence: 文章中段明确“架构设计是实施团队的一部分，没有独立于实施的架构设计”“90% 的工作是辅助实施”，并讨论人力从少到多及资源/市场变化下的多步策略。
+  confidence: medium
+  scope: 企业架构团队定位与分阶段架构设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-13:e664dc98
+    article: accounts/jiagoux/articles/2025-10/2025-10-13-架构应该如何来理解-e664dc98.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md
+    published_at: '2025-10-13T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:23+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:23+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md
+    note: 经验性主张，缺少案例与量化。
+- id: C-031
+  kind: viewpoint
+  statement: 多位回答者认为程序员较少成为架构师，部分原因是组织实际只需要少量架构角色（如 10 人团队只需一人每月投入少量时间做架构思考），并非所有程序员都必须走架构路线。
+  evidence: 文章 1 号知乎网友回答（上官人）称“架构师只有 10%，是因为我们只需要 10%”“10 个人团队只需一个人每月花几天想架构”；4 号回答引用类似观点。
+  confidence: medium
+  scope: 知乎网友经验观点
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-15:6e839c91
+    article: accounts/jiagoux/articles/2025-10/2025-10-15-为什么大部分程序员做不了架构师-6e839c91.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md
+    published_at: '2025-10-15T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:26+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:26+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md
+    note: 个人观点，团队规模与业务复杂度不同差异大。
+- id: C-032
+  kind: viewpoint
+  statement: 架构师与普通编码的职责不同：架构师要把握系统骨架与全局，骨架定歪会让团队跟着歪，需要能服众的技术判断；其成长更依赖项目经验、正确方法与承担机会，而非仅编码能力。
+  evidence: 文章 2 号回答称“写代码和做架构是两个不同的事情”“架构师拼的只有经验、正确的方法和项目数量”，3 号回答也认为架构师不是好玩的升级路线；1 号回答指出大团队架构师可量产。
+  confidence: medium
+  scope: 程序员职业发展与架构师角色
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-15:6e839c91
+    article: accounts/jiagoux/articles/2025-10/2025-10-15-为什么大部分程序员做不了架构师-6e839c91.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md
+    published_at: '2025-10-15T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:26+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:26+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md
+    note: 回答者观点，未给统一标准。
+- id: C-033
+  kind: practice
+  statement: tldb 提供字符串对象粒度的独占分布式锁：lock 阻塞等待直到取得锁；trylock 非阻塞、立即返回是否成功；成功获取后返回锁 key，业务完成必须显式 UnLock；锁的第二个参数是最长持有秒数，超时未释放由服务端强制释放。
+  evidence: 文章介绍 lock(string,int)/trylock(string,int) 语义、返回值与解锁约定，并说明超时强制释放机制。
+  confidence: medium
+  scope: tldb 分布式锁 API 使用说明
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-23:9b8319e2
+    article: accounts/jiagoux/articles/2025-10/2025-10-23-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    published_at: '2025-10-23T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:29+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:29+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    note: ''
+- id: C-034
+  kind: conclusion
+  statement: 文章说明分布式锁可由 Redis、MQ、数据库、ZooKeeper 等第三方服务实现；tldb 将锁实现在 MQ 模块，Go 需通过 tlmq-go 客户端调用。锁超时机制能避免死锁，但也要求业务评估持有时间并与锁续期/解锁策略匹配。
+  evidence: 文章开头列举常见分布式锁实现来源，说明 tldb 分布式锁在 MQ 模块、Go 必须用 tlmq-go，并强调超时后服务器强制释放。
+  confidence: medium
+  scope: 分布式锁方案选型与超时设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-23:9b8319e2
+    article: accounts/jiagoux/articles/2025-10/2025-10-23-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    published_at: '2025-10-23T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:29+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:29+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+    note: 文章未评估 tldb 锁的一致性与性能。
+- id: C-035
+  kind: practice
+  statement: LatchUtils 面向“同一线程向线程池提交一批耗时任务后等待全部完成”的场景，提供 submitTask(executor, runnable) 与 waitFor(timeout) 两个静态方法：内部用 ThreadLocal 收集当前线程提交的任务，通过 CountDownLatch 等并发原语等待所有任务完成，并在结束后自动清理线程本地列表，减少重复胶水代码。
+  evidence: 文章说明异步并行常见场景与原生工具样板代码问题，给出 LatchUtils API 概览（submitTask 提交异步任务、waitFor 指定时间内等待所有任务）、ThreadLocal 列表与自动清理说明及示例代码。
+  confidence: medium
+  scope: Java 应用内多异步任务聚合场景
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-26:3e806db7
+    article: accounts/jiagoux/articles/2025-10/2025-10-26-latchutils-简化java异步任务同步的利器-3e806db7.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md
+    published_at: '2025-10-26T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:32+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:32+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md
+    note: 示例与实现为作者自述，未给压测/异常场景测试。
+- id: C-036
+  kind: viewpoint
+  statement: 与直接使用 CountDownLatch/CompletableFuture 相比，LatchUtils 价值在于简化“提交—等待”模式并降低重复代码；但其语义是等待本线程提交的一批任务，不能替代更通用的 CompletableFuture 组合式编排。
+  evidence: 文章设置“方式一：直接使用 CountDownLatch”“方式二：使用 CompletableFuture”对比并给出结论；API 设计围绕当前线程任务列表。
+  confidence: medium
+  scope: 简单并行任务聚合的封装取舍
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-10-26:3e806db7
+    article: accounts/jiagoux/articles/2025-10/2025-10-26-latchutils-简化java异步任务同步的利器-3e806db7.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md
+    published_at: '2025-10-26T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:32+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:32+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md
+    note: 属于工程经验判断。
+- id: C-037
+  kind: conclusion
+  statement: 架构是对系统组成单元、单元之间的规则/约束与通信关系的抽象描述，其价值在于针对特定问题域和领域提供规范与指导；架构并非只有一种：业务架构、应用架构、技术架构、数据架构等分属不同视角与范围，复杂度也不同。
+  evidence: 文章第二至四节引用 Robert C. Martin、维基百科、IEEE 定义，归纳为“整体/组成、规则/约束、通信关系”，并列举业务架构、应用架构、技术架构、数据架构及企业级/业务线级视角。
+  confidence: high
+  scope: 软件架构概念与分类
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-11-01:378115cd
+    article: accounts/jiagoux/articles/2025-11/2025-11-01-复杂业务系统的通用架构设计-378115cd.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md
+    published_at: '2025-11-01T22:29:11+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:34+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md
+    note: 概念综述，无实证数据。
+- id: C-038
+  kind: viewpoint
+  statement: 业务架构偏顶层设计，负责业务领域划分、模型设计与统一语言，甚至影响组织架构；应用架构负责在业务设计之下决定模块划分、功能流程、逻辑与数据存储等实现方式。二者分属不同层次，不能混为一谈。
+  evidence: 文章第四节“业务架构/应用架构”给出两者职责：业务架构偏顶层…内化为领域通用语言；应用架构回答应用如何设计、模块/功能/技术/数据/流程如何实现。
+  confidence: medium
+  scope: 企业复杂业务系统架构分层
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-11-01:378115cd
+    article: accounts/jiagoux/articles/2025-11/2025-11-01-复杂业务系统的通用架构设计-378115cd.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md
+    published_at: '2025-11-01T22:29:11+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:34+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md
+    note: 作者经验性定义，不同方法论命名可能有差异。
+- id: C-039
+  kind: conclusion
+  statement: API 网关是微服务架构中位于接入层之下、业务服务层之上的基础中间件；它集中承担请求接入、路由转发、安全鉴权、限流熔断、缓存与可观测等控制面职责，避免客户端直接访问细粒度微服务带来的耦合、安全与多次请求问题。
+  evidence: 文章 1.1–1.3 节给出网关定义、四大职能（请求接入/中介策略/路由转发/日志监控等）与微服务下网关作用，并说明客户端直连多个服务的问题。
+  confidence: high
+  scope: 微服务接入与 API 网关设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-11-15:53439853
+    article: accounts/jiagoux/articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md
+    published_at: '2025-11-15T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:37+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md
+    note: ''
+- id: C-040
+  kind: viewpoint
+  statement: 网关选型需按业务场景与团队技术栈取舍：例如 Kong 性能好、适合流量网关但复杂业务系统不建议直接使用；Spring Cloud Gateway/Zuul2 对 Java 技术栈方便，但对 Lua 开发者不友好；OpenResty、Kong、Zuul2、Spring Cloud Gateway 应结合性能、高可用、扩展性比较后选择。
+  evidence: 文章 7 节分别介绍 OpenResty、Kong、Zuul2.0、Spring Cloud Gateway，第 8 节对比并作出上述判断。
+  confidence: medium
+  scope: 2025 年前后微服务网关选型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2025-11-15:53439853
+    article: accounts/jiagoux/articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md
+    published_at: '2025-11-15T22:28:00+08:00'
+    role: origin
+    added_at: '2026-12-16T01:36:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-16T01:36:37+08:00'
+    event: created
+    analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md
+    note: 技术组件能力随版本变化，结论需按当前版本复核。
+changelog:
+- at: '2026-12-16T01:35:48+08:00'
+  article_uid: jiagoux:2026-01-02:24df5225
+  account: jiagoux
+  title: DDD是什么？用一个电商的例子来入门
+  article: accounts/jiagoux/articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md
+  analysis: analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  analysis_hash: sha256:d447aac63ba9d4b0b9bed64d3ec89c2937ecd37428dfd56f412a04bd642244d5
+- at: '2026-12-16T01:35:50+08:00'
+  article_uid: jiagoux:2024-12-06:887e6189
+  account: jiagoux
+  title: 一个微服务权限控制方案
+  article: accounts/jiagoux/articles/2024-12/2024-12-06-一个微服务权限控制方案-887e6189.md
+  analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-003
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-004
+    targets: []
+  analysis_hash: sha256:8f62b5a8f22dffb59a47aa951f12fd21579de61ad5bae066fa1a9f93d0af5781
+- at: '2026-12-16T01:35:52+08:00'
+  article_uid: jiagoux:2024-12-18:ae31c327
+  account: jiagoux
+  title: SpringBoot + MyBatis 实现号段模式的分布式ID~
+  article: accounts/jiagoux/articles/2024-12/2024-12-18-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+  analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-006
+    targets: []
+  analysis_hash: sha256:89103937eb460d9bf7975787c005aa109fceac939585702027551d480d73713e
+- at: '2026-12-16T01:35:55+08:00'
+  article_uid: jiagoux:2024-12-22:c6828a4b
+  account: jiagoux
+  title: 分布式接口防抖，提升稳定性！再也不怕压测了
+  article: accounts/jiagoux/articles/2024-12/2024-12-22-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+  analysis: analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-007
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-008
+    targets: []
+  analysis_hash: sha256:71bd795746d85973b5882dbdb1c43301bb3c1d33ea03f3b9646080faaca58e59
+- at: '2026-12-16T01:35:57+08:00'
+  article_uid: jiagoux:2025-01-07:0edc46aa
+  account: jiagoux
+  title: 小心别掉进微服务的“坑”里！
+  article: accounts/jiagoux/articles/2025-01/2025-01-07-小心别掉进微服务的-坑-里-0edc46aa.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-009
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-010
+    targets: []
+  analysis_hash: sha256:d4ec0bc802f819aa80000edd938df973b3c4eacfac1bd966c136354516fc3ce1
+- at: '2026-12-16T01:36:00+08:00'
+  article_uid: jiagoux:2025-04-24:0814a288
+  account: jiagoux
+  title: 你要的只是模块化，而不是微服务
+  article: accounts/jiagoux/articles/2025-04/2025-04-24-你要的只是模块化-而不是微服务-0814a288.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-011
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-012
+    targets: []
+  analysis_hash: sha256:cad8b64e59a4919cc0c862c80da2732e5d863ec8bc9eb7c3b5cb21f8e2d90592
+- at: '2026-12-16T01:36:02+08:00'
+  article_uid: jiagoux:2025-06-23:fe99e748
+  account: jiagoux
+  title: 一张图搞懂微服务架构设计
+  article: accounts/jiagoux/articles/2025-06/2025-06-23-一张图搞懂微服务架构设计-fe99e748.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-013
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-014
+    targets: []
+  analysis_hash: sha256:096a9923f5eac1ad1515a0a9faf30e5544eb0c31b856c35965e45a4fb44ac961
+- at: '2026-12-16T01:36:05+08:00'
+  article_uid: jiagoux:2025-07-11:bb82afb8
+  account: jiagoux
+  title: OpenAI 无需向量化的RAG新范例：如何构建更高效、更智能的知识问答系统?
+  article: accounts/jiagoux/articles/2025-07/2025-07-11-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-015
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-016
+    targets: []
+  analysis_hash: sha256:4d242435fca77a9dbfeacc642e336ca465d4842c38654cc1f79c8234c274c54e
+- at: '2026-12-16T01:36:08+08:00'
+  article_uid: jiagoux:2025-07-17:77601e72
+  account: jiagoux
+  title: 微服务Token鉴权设计的几种方案
+  article: accounts/jiagoux/articles/2025-07/2025-07-17-微服务token鉴权设计的几种方案-77601e72.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-017
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-018
+    targets: []
+  analysis_hash: sha256:783c2039b069928e7b2201dc2b106af6b74d9ab6b4ebc8263dee61cc66c7e11c
+- at: '2026-12-16T01:36:10+08:00'
+  article_uid: jiagoux:2025-08-29:3a18c890
+  account: jiagoux
+  title: 浅谈微服务中限流熔断降级的方法论
+  article: accounts/jiagoux/articles/2025-08/2025-08-29-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-019
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-020
+    targets: []
+  analysis_hash: sha256:3e861e9b0f74f9ea44fe9e6dd55c46fee0d86013ee5b8d33ee7ce6c8926a861d
+- at: '2026-12-16T01:36:13+08:00'
+  article_uid: jiagoux:2025-09-07:dc0ef9bd
+  account: jiagoux
+  title: 为何内存不够用？微服务改造启动多个 SpringBoot 的陷阱与解决方案
+  article: accounts/jiagoux/articles/2025-09/2025-09-07-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-021
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-022
+    targets: []
+  analysis_hash: sha256:3e42e287e52b8a1f33e31aa32c7e413ed3f136c5e81e689c2d51f94d1e84ae54
+- at: '2026-12-16T01:36:15+08:00'
+  article_uid: jiagoux:2025-10-05:019a3e09
+  account: jiagoux
+  title: 分布式链路追踪：TraceIdFilter + MDC + Skywalking
+  article: accounts/jiagoux/articles/2025-10/2025-10-05-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-023
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-024
+    targets: []
+  analysis_hash: sha256:e81850fa04c30bafccfddc7dc4a2b9e5106a25946d4ce7822a8a475f8172bedd
+- at: '2026-12-16T01:36:18+08:00'
+  article_uid: jiagoux:2025-10-06:739b4bb8
+  account: jiagoux
+  title: 秒杀架构设计的 7 个思路技巧
+  article: accounts/jiagoux/articles/2025-10/2025-10-06-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-025
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-026
+    targets: []
+  analysis_hash: sha256:11f4e011d00db7169637e060a22080350949e011c8a573b569a5ca62d95eb849
+- at: '2026-12-16T01:36:21+08:00'
+  article_uid: jiagoux:2025-10-11:42b65809
+  account: jiagoux
+  title: 微服务架构设计与实践：用Spring Cloud实现抖音的推荐系统
+  article: accounts/jiagoux/articles/2025-10/2025-10-11-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-027
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-028
+    targets: []
+  analysis_hash: sha256:7be12611549b939faa522801be851af00678b33cab87aad025f46ebc95a7a1aa
+- at: '2026-12-16T01:36:23+08:00'
+  article_uid: jiagoux:2025-10-13:e664dc98
+  account: jiagoux
+  title: 架构应该如何来理解？
+  article: accounts/jiagoux/articles/2025-10/2025-10-13-架构应该如何来理解-e664dc98.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-029
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-030
+    targets: []
+  analysis_hash: sha256:b35a73e105b6c121a78e9e412dfd8d88e48bb8d7831dcb6d73b5ce28c1aa0a33
+- at: '2026-12-16T01:36:26+08:00'
+  article_uid: jiagoux:2025-10-15:6e839c91
+  account: jiagoux
+  title: 为什么大部分程序员做不了架构师？
+  article: accounts/jiagoux/articles/2025-10/2025-10-15-为什么大部分程序员做不了架构师-6e839c91.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-031
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-032
+    targets: []
+  analysis_hash: sha256:c0fcb847972c3086d4a4f0732c6adbb2c9c2644127b86960b747e2ee7bf91bc0
+- at: '2026-12-16T01:36:29+08:00'
+  article_uid: jiagoux:2025-10-23:9b8319e2
+  account: jiagoux
+  title: 全新的分布式锁，几行代码搞定，简单且强大
+  article: accounts/jiagoux/articles/2025-10/2025-10-23-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-033
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-034
+    targets: []
+  analysis_hash: sha256:30ec5bb9e7cd55bad40cc594f7725fa5dd7f8f3ab633cf5cf1577c8d55d24caa
+- at: '2026-12-16T01:36:32+08:00'
+  article_uid: jiagoux:2025-10-26:3e806db7
+  account: jiagoux
+  title: LatchUtils：简化Java异步任务同步的利器
+  article: accounts/jiagoux/articles/2025-10/2025-10-26-latchutils-简化java异步任务同步的利器-3e806db7.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-035
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-036
+    targets: []
+  analysis_hash: sha256:5147ee45830ca3784101f4311501d8166b094a7b490780b505dec5fa14ad0fd6
+- at: '2026-12-16T01:36:34+08:00'
+  article_uid: jiagoux:2025-11-01:378115cd
+  account: jiagoux
+  title: 复杂业务系统的通用架构设计
+  article: accounts/jiagoux/articles/2025-11/2025-11-01-复杂业务系统的通用架构设计-378115cd.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-037
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-038
+    targets: []
+  analysis_hash: sha256:9dc30bde531532d8a1541864a878a31d4bb75a4d5b22c235a0a4e0845194b069
+- at: '2026-12-16T01:36:37+08:00'
+  article_uid: jiagoux:2025-11-15:53439853
+  account: jiagoux
+  title: 微服务架构下网关的技术选型
+  article: accounts/jiagoux/articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md
+  analysis: analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-039
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-040
+    targets: []
+  analysis_hash: sha256:04850bafb84005c8b2a837bb7c32b4e8571dbb4adfc1dbf87f7162570f9ad721

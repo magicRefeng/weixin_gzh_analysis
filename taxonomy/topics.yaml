@@ -125,3 +125,32 @@ topics:
   status: active
   created_at: '2026-12-15'
   created_by: auto-ingest
+- slug: architecture-practice
+  title: 架构设计与工程实践
+  description: 企业级软件架构设计、架构思维、领域驱动设计（DDD）、分布式系统、微服务与工程稳定性实践；不包含 AI Coding 工具链、通用大模型训练与具体业务 Agent 落地。
+  aliases:
+  - 架构设计
+  - 软件架构
+  - 系统架构
+  - 架构思维
+  - 架构实践
+  - DDD
+  - 领域驱动设计
+  - 分布式系统
+  - 微服务
+  keywords:
+  - 架构
+  - 微服务
+  - DDD
+  - 领域驱动
+  - 分布式
+  - 限流
+  - 熔断
+  - 降级
+  - 网关
+  - 链路追踪
+  - 分布式锁
+  - 幂等
+  status: active
+  created_at: '2026-12-16'
+  created_by: auto-ingest

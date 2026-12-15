@@ -5,7 +5,7 @@
 - **微信号**：JiaGouX
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构
-- **归档统计**：共 220 篇 ｜ 已分析 1 篇 ｜ 待分析 219 篇
+- **归档统计**：共 220 篇 ｜ 已分析 21 篇 ｜ 待分析 199 篇
 - **备注**：截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检
 
 ## 文章列表
@@ -13,26 +13,26 @@
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-10-06 | 镜像 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | 已分析 | 2026-12-15 20:32 |
-| 2026-01-02 | 微信 | [DDD是什么？用一个电商的例子来入门](articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-11-15 | 微信 | [微服务架构下网关的技术选型](articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-11-01 | 微信 | [复杂业务系统的通用架构设计](articles/2025-11/2025-11-01-复杂业务系统的通用架构设计-378115cd.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-10-26 | 微信 | [LatchUtils：简化Java异步任务同步的利器](articles/2025-10/2025-10-26-latchutils-简化java异步任务同步的利器-3e806db7.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-10-23 | 微信 | [全新的分布式锁，几行代码搞定，简单且强大](articles/2025-10/2025-10-23-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-10-15 | 微信 | [为什么大部分程序员做不了架构师？](articles/2025-10/2025-10-15-为什么大部分程序员做不了架构师-6e839c91.md) | — | 待分析 | 2026-12-16 01:11 |
-| 2025-10-13 | 微信 | [架构应该如何来理解？](articles/2025-10/2025-10-13-架构应该如何来理解-e664dc98.md) | — | 待分析 | 2026-12-16 01:11 |
-| 2025-10-11 | 微信 | [微服务架构设计与实践：用Spring Cloud实现抖音的推荐系统](articles/2025-10/2025-10-11-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-10-06 | 微信 | [秒杀架构设计的 7 个思路技巧](articles/2025-10/2025-10-06-秒杀架构设计的-7-个思路技巧-739b4bb8.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-10-05 | 微信 | [分布式链路追踪：TraceIdFilter + MDC + Skywalking](articles/2025-10/2025-10-05-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-09-07 | 微信 | [为何内存不够用？微服务改造启动多个 SpringBoot 的陷阱与解决方案](articles/2025-09/2025-09-07-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2025-08-29 | 微信 | [浅谈微服务中限流熔断降级的方法论](articles/2025-08/2025-08-29-浅谈微服务中限流熔断降级的方法论-3a18c890.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2025-07-17 | 微信 | [微服务Token鉴权设计的几种方案](articles/2025-07/2025-07-17-微服务token鉴权设计的几种方案-77601e72.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2025-07-11 | 微信 | [OpenAI 无需向量化的RAG新范例：如何构建更高效、更智能的知识问答系统?](articles/2025-07/2025-07-11-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2025-06-23 | 微信 | [一张图搞懂微服务架构设计](articles/2025-06/2025-06-23-一张图搞懂微服务架构设计-fe99e748.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2025-04-24 | 微信 | [你要的只是模块化，而不是微服务](articles/2025-04/2025-04-24-你要的只是模块化-而不是微服务-0814a288.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2025-01-07 | 微信 | [小心别掉进微服务的“坑”里！](articles/2025-01/2025-01-07-小心别掉进微服务的-坑-里-0edc46aa.md) | — | 待分析 | 2026-12-16 01:16 |
-| 2024-12-22 | 微信 | [分布式接口防抖，提升稳定性！再也不怕压测了](articles/2024-12/2024-12-22-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2024-12-18 | 微信 | [SpringBoot + MyBatis 实现号段模式的分布式ID~](articles/2024-12/2024-12-18-springboot-mybatis-实现号段模式的分布式id-ae31c327.md) | — | 待分析 | 2026-12-16 01:15 |
-| 2024-12-06 | 微信 | [一个微服务权限控制方案](articles/2024-12/2024-12-06-一个微服务权限控制方案-887e6189.md) | — | 待分析 | 2026-12-16 01:16 |
+| 2026-01-02 | 微信 | [DDD是什么？用一个电商的例子来入门](articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-11-15 | 微信 | [微服务架构下网关的技术选型](articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-11-01 | 微信 | [复杂业务系统的通用架构设计](articles/2025-11/2025-11-01-复杂业务系统的通用架构设计-378115cd.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-11/2025-11-01-jiagoux-复杂业务系统的通用架构设计-378115cd.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-10-26 | 微信 | [LatchUtils：简化Java异步任务同步的利器](articles/2025-10/2025-10-26-latchutils-简化java异步任务同步的利器-3e806db7.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-26-jiagoux-latchutils-简化java异步任务同步的利器-3e806db7.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-10-23 | 微信 | [全新的分布式锁，几行代码搞定，简单且强大](articles/2025-10/2025-10-23-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-23-jiagoux-全新的分布式锁-几行代码搞定-简单且强大-9b8319e2.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-10-15 | 微信 | [为什么大部分程序员做不了架构师？](articles/2025-10/2025-10-15-为什么大部分程序员做不了架构师-6e839c91.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-15-jiagoux-为什么大部分程序员做不了架构师-6e839c91.md) | 已分析 | 2026-12-16 01:11 |
+| 2025-10-13 | 微信 | [架构应该如何来理解？](articles/2025-10/2025-10-13-架构应该如何来理解-e664dc98.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-13-jiagoux-架构应该如何来理解-e664dc98.md) | 已分析 | 2026-12-16 01:11 |
+| 2025-10-11 | 微信 | [微服务架构设计与实践：用Spring Cloud实现抖音的推荐系统](articles/2025-10/2025-10-11-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-11-jiagoux-微服务架构设计与实践-用spring-cloud实现抖音的推荐系统-42b65809.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-10-06 | 微信 | [秒杀架构设计的 7 个思路技巧](articles/2025-10/2025-10-06-秒杀架构设计的-7-个思路技巧-739b4bb8.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-06-jiagoux-秒杀架构设计的-7-个思路技巧-739b4bb8.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-10-05 | 微信 | [分布式链路追踪：TraceIdFilter + MDC + Skywalking](articles/2025-10/2025-10-05-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-10/2025-10-05-jiagoux-分布式链路追踪-traceidfilter-mdc-skywalking-019a3e09.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-09-07 | 微信 | [为何内存不够用？微服务改造启动多个 SpringBoot 的陷阱与解决方案](articles/2025-09/2025-09-07-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-09/2025-09-07-jiagoux-为何内存不够用-微服务改造启动多个-springboot-的陷阱与解决方案-dc0ef9bd.md) | 已分析 | 2026-12-16 01:15 |
+| 2025-08-29 | 微信 | [浅谈微服务中限流熔断降级的方法论](articles/2025-08/2025-08-29-浅谈微服务中限流熔断降级的方法论-3a18c890.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-08/2025-08-29-jiagoux-浅谈微服务中限流熔断降级的方法论-3a18c890.md) | 已分析 | 2026-12-16 01:16 |
+| 2025-07-17 | 微信 | [微服务Token鉴权设计的几种方案](articles/2025-07/2025-07-17-微服务token鉴权设计的几种方案-77601e72.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-07/2025-07-17-jiagoux-微服务token鉴权设计的几种方案-77601e72.md) | 已分析 | 2026-12-16 01:16 |
+| 2025-07-11 | 微信 | [OpenAI 无需向量化的RAG新范例：如何构建更高效、更智能的知识问答系统?](articles/2025-07/2025-07-11-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-07/2025-07-11-jiagoux-openai-无需向量化的rag新范例-如何构建更高效-更智能的知识问答系统-bb82afb8.md) | 已分析 | 2026-12-16 01:16 |
+| 2025-06-23 | 微信 | [一张图搞懂微服务架构设计](articles/2025-06/2025-06-23-一张图搞懂微服务架构设计-fe99e748.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-06/2025-06-23-jiagoux-一张图搞懂微服务架构设计-fe99e748.md) | 已分析 | 2026-12-16 01:16 |
+| 2025-04-24 | 微信 | [你要的只是模块化，而不是微服务](articles/2025-04/2025-04-24-你要的只是模块化-而不是微服务-0814a288.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-04/2025-04-24-jiagoux-你要的只是模块化-而不是微服务-0814a288.md) | 已分析 | 2026-12-16 01:16 |
+| 2025-01-07 | 微信 | [小心别掉进微服务的“坑”里！](articles/2025-01/2025-01-07-小心别掉进微服务的-坑-里-0edc46aa.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-01/2025-01-07-jiagoux-小心别掉进微服务的-坑-里-0edc46aa.md) | 已分析 | 2026-12-16 01:16 |
+| 2024-12-22 | 微信 | [分布式接口防抖，提升稳定性！再也不怕压测了](articles/2024-12/2024-12-22-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2024-12/2024-12-22-jiagoux-分布式接口防抖-提升稳定性-再也不怕压测了-c6828a4b.md) | 已分析 | 2026-12-16 01:15 |
+| 2024-12-18 | 微信 | [SpringBoot + MyBatis 实现号段模式的分布式ID~](articles/2024-12/2024-12-18-springboot-mybatis-实现号段模式的分布式id-ae31c327.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2024-12/2024-12-18-jiagoux-springboot-mybatis-实现号段模式的分布式id-ae31c327.md) | 已分析 | 2026-12-16 01:15 |
+| 2024-12-06 | 微信 | [一个微服务权限控制方案](articles/2024-12/2024-12-06-一个微服务权限控制方案-887e6189.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2024-12/2024-12-06-jiagoux-一个微服务权限控制方案-887e6189.md) | 已分析 | 2026-12-16 01:16 |
 | 2024-11-26 | 微信 | [假如你是架构师，你要做些什么?](articles/2024-11/2024-11-26-假如你是架构师-你要做些什么-fa030f56.md) | — | 待分析 | 2026-12-16 01:11 |
 | 2024-11-23 | 微信 | [DDD在交易业务中的有效实践](articles/2024-11/2024-11-23-ddd在交易业务中的有效实践-b2fb92ea.md) | — | 待分析 | 2026-12-16 01:16 |
 | 2024-11-11 | 微信 | [微服务设计、拆分原则](articles/2024-11/2024-11-11-微服务设计-拆分原则-b563afbb.md) | — | 待分析 | 2026-12-16 01:11 |

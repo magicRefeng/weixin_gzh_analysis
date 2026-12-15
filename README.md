@@ -60,7 +60,7 @@
 └── requirements.txt
 ```
 
-当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **5 个专题**（`ai-coding`、`agent-engineering`、`llm-applications`、`search-recsys-algorithm`、`foundation-models`）。截至 2026-12-16 共归档 **261 篇**原文（已分析 42 篇、待分析 219 篇）：已分析的 42 篇包括美团技术团队 11 篇（近三月官网归档全部文章）、腾讯/阿里/字节各 3 篇（微信原文）、dolphin07 19 篇（三个栏目主页全部页签，2026-05-24 至 12-05）、架构师镜像 1 篇与玄姐聊 AGI 2 篇（官方/镜像来源）；待分析的 219 篇为架构师 5 个历史合集（2015-08-09 至 2026-01-02，微信原文，见 [`docs/jiagoux-albums-archive.md`](docs/jiagoux-albums-archive.md)）。来源类型支持 `wechat`/`official`/`mirror`，详见 [`docs/initialization-coverage.md`](docs/initialization-coverage.md)。后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息，`微信号` 标为“待核实”的请按实际情况调整。
+当前已内置 **7 个追踪账号**（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队、架构师、dolphin07、玄姐聊 AGI）与 **6 个专题**（`ai-coding`、`agent-engineering`、`llm-applications`、`search-recsys-algorithm`、`foundation-models`、`architecture-practice`）。截至 2026-12-16 共归档 **261 篇**原文（已分析 62 篇、待分析 199 篇）：已分析的 62 篇包括美团技术团队 11 篇（近三月官网归档全部文章）、腾讯/阿里/字节各 3 篇（微信原文）、dolphin07 19 篇（三个栏目主页全部页签，2026-05-24 至 12-05）、架构师镜像 1 篇与玄姐聊 AGI 2 篇（官方/镜像来源）、架构师五合集第一批 20 篇（`architecture-practice` 专题）；待分析的 199 篇为架构师 5 个历史合集其余文章（2015-08-09 至 2026-01-02，微信原文，见 [`docs/jiagoux-albums-archive.md`](docs/jiagoux-albums-archive.md)）。来源类型支持 `wechat`/`official`/`mirror`，详见 [`docs/initialization-coverage.md`](docs/initialization-coverage.md)。后续新增由 `ingest` 自动归集并更新账本与汇总。清单不代表官方认证信息，`微信号` 标为“待核实”的请按实际情况调整。
 
 ## 快速开始
 
