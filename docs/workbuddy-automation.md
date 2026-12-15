@@ -92,7 +92,8 @@ python3 -m unittest discover -s tests -v
   - **自动任务只做增量**：以 `accounts/dolphin07/articles/` 已归档最新发布日期为界，只取之后新发布且 `source_url` 未归档的文章；不重复回补历史。
 - **美团技术团队**：官网历史页 `https://tech.meituan.com/history.html` 可枚举文章链接与日期，正文可抓取，可作为 `source_kind: official`。
 - **腾讯技术工程 / 阿里技术 / 字节跳动技术团队**：Wechat2RSS 公开 Feed（每个仅最新 20 条，适合每日增量；需核对是否已归档）。
-- **架构师 / 玄姐聊 AGI**：镜像页（夜雨聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
+- **架构师（JiaGouX）**：保留原镜像/搜索渠道（夜雨聆风/CIOAge/51CTO，`source_kind: mirror`，不得冒充微信原文）用于发现新文；另新增 5 个合集（`appmsgalbum`，`__biz=MzAwNjQwNzU2NQ==`）用于历史归档，已全量归档 219 篇微信原文（2015-08-09 至 2026-01-02，详见 `docs/jiagoux-albums-archive.md`）。合集首屏仅 10 篇，需滚动/按 `begin_msgid` 分页加载全部条目；自动任务只做增量，只取发布日期晚于已归档最新日期且 `source_url` 未归档的新文章，不重复扫描入库 219 篇旧文。合集 URL 的 `album_id`：`2248908232071102467`（架构思维）、`2248964151421222914`（架构实践）、`2248894963004522497`（DDD）、`2248909617936252929`（分布式）、`2248883253396946945`（微服务）。
+- **玄姐聊 AGI**：镜像页（夜雨聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
 
 ### 步骤 3：归档、分析、入库
 
