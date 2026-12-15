@@ -1,0 +1,210 @@
+# WorkBuddy 每日自动任务与仓库运行手册
+
+本仓库的定位是**产物与规则仓库**：GitHub 只保存提示词、规则、原文归档、分析、专题账本和生成的汇总；**不在 GitHub 上配置 Actions/自动任务**。每天由 **WorkBuddy 自动任务**触发执行：先同步最新 `main`，再按规则采集/分析/入库，校验通过后以仓库作者身份提交并推送产物。
+
+## 1. 参考仓库机制与落地方式
+
+参考 `magicRefeng/daily_trading_report` 的做法：
+
+| 机制 | 参考仓库 | 本仓库的落地 |
+| --- | --- | --- |
+| 任务步骤入库 | `AGENTS.md`、`prompt/*_task_guide.md`、`prompt/*_prompt.txt` | `AGENTS.md`、`prompts/analyze-article.md`、`docs/workflow.md`、本文件；WorkBuddy 自动任务先读仓库再执行 |
+| 先拉取再执行 | 每个任务手册“步骤 0：拉取代码仓库” | 启动强制运行 `bash scripts/cloud_sync.sh`：干净工作区 + `main` 快进到 `origin/main` + 校验 HEAD 一致 |
+| 每日自动执行 | 平台定时任务在空沙盒运行 | WorkBuddy 自动任务每天 09:00（Asia/Shanghai）运行，是唯一调度入口 |
+| 产物写回 Git | `script/auto_commit.sh` 提交推送 | 校验/测试通过后，以仓库作者 `magicRefeng <magicRefeng@126.com>` 提交并推送 `main`；**不使用 AI 身份** |
+| 规则闭环 | 晚报提取规则自动更新 `rules.md` | 分析内容只经 `ingest` 更新结构化 `claims.yaml` 与生成文件；治理文档/提示词只由人工提交，避免模型改写规则 |
+| 密钥隔离 | `.env` 忽略、环境变量优先 | 密钥只在 WorkBuddy 运行环境/凭据存储中；`.env.example` 只列变量名；不写进仓库、远程 URL 或日志 |
+
+不照搬的地方：
+
+- 不把 Token 拼进 clone URL / remote（会进入 `.git/config`、进程参数和错误日志）；
+- 不让报告内容用 `sed/awk` 改写 `AGENTS.md`/`README.md`（脆弱且容易被文章文本注入）；
+- 不使用单一超大 `rules.md` 全量投喂（本仓库按专题拆分 `claims.yaml`，分析只读目标专题）；
+- 不在 GitHub 上跑 Actions，也不要求 PR：自动任务本身先同步、再执行、通过 `validate` + 测试后才提交，直接推送 `main`；人工修改仍可走分支/PR。
+
+## 2. 自动任务执行契约
+
+WorkBuddy 自动任务在自己的任务工作区中运行（首次为空目录），仓库放在该工作区下的 `weixin_gzh_analysis/`；GitHub 远程为 `origin` → `https://github.com/magicRefeng/weixin_gzh_analysis.git`（`main`）。
+
+### 步骤 0：获取仓库并同步最新 `main`（强制）
+
+```bash
+REPO="$PWD/weixin_gzh_analysis"
+if [ ! -d "$REPO/.git" ]; then
+  git clone https://github.com/magicRefeng/weixin_gzh_analysis.git "$REPO"
+fi
+cd "$REPO"
+bash scripts/cloud_sync.sh
+```
+
+要求：
+
+- 仓库目录不存在时先 `clone`（凭据由系统钥匙串/运行环境提供，禁止把 Token 拼进 URL）；已存在时直接由 `cloud_sync.sh` 快进。
+- 输出 `cloud_sync: 已同步 origin/main @ <完整SHA>` 才可继续；失败、工作区不干净、分支不对、HEAD 与 `origin/main` 不一致时立即终止并报告，禁止在旧/脏内容上操作。
+- 后续所有命令都在 `$REPO`（即 `weixin_gzh_analysis/`）内执行；读取的 `accounts.md`、`taxonomy/topics.yaml`、`prompts/`、`analysis/` 才是最新版本。
+
+### 步骤 1：预检
+
+```bash
+python3 -m pip install -r requirements.txt   # 环境缺依赖时
+python3 scripts/repo.py validate
+python3 -m unittest discover -s tests -v
+```
+
+- 任一失败：不采集、不分析、不提交，报告错误后结束。
+- 读取 `accounts.md` 判断今日应巡检账号：
+
+| `accounts.md` 的 `建议频率` | 巡检日 |
+| --- | --- |
+| `daily` | 每天 |
+| `每周 3–5 次` | 周一、周三、周五 |
+| `weekly` | 周一 |
+| 其他值/`待定` | 暂不自动采集，报告中提示补全 |
+
+- 仅处理 `状态 = active` 的账号；`paused`/`archived` 跳过。
+
+### 步骤 2：采集近期文章
+
+对今日应巡检账号，用可用搜索/抓取工具查找最近文章：
+
+- 只采集**发布时间在最近 7 天内**、`source_url` 规范化后未出现在 `accounts/<slug>/articles/` 与 `inbox/` 中的文章；已处理的不可重复采集。
+- 每个账号每次最多采集 **2 篇**（优先最新），单次任务合计最多 **6 篇**；超出的留待下一次并写入报告。
+- **必须取得完整正文、原始标题、来源链接、发布时间** 才写入 `inbox/<account>/<文件名>.md`（模板 `templates/raw-article.md`）。只拿到搜索摘要、链接打不开、正文明显不完整或为转载聚合页时跳过并记录原因，不得根据标题/摘要编造正文。
+- 写作时保持原文观点与来源，不加入分析评论；`source_url` 用公众号原文链接，`published_at` 带时区（`+08:00`）。
+
+### 步骤 3：归档、分析、入库
+
+逐篇执行：
+
+```bash
+python3 scripts/repo.py ingest "inbox/<account>/<原文>.md"
+```
+
+然后按 `prompts/analyze-article.md` 阅读已归档原文并写分析到 `inbox/<account>/<原文>.analysis.md`（模板 `templates/analysis.md`）：
+
+```bash
+python3 scripts/repo.py ingest "inbox/<account>/<原文>.md" \
+  --analysis "inbox/<account>/<原文>.analysis.md" --cleanup
+```
+
+- 专题归属、`new`/`supports`/`duplicate`/`supersedes`/`conflicts`、`targets` 必须依据当前专题 `README.md` 与 `claims.yaml`；不能凭记忆或猜编号。
+- 分析必须给出可核验的 `evidence`；不能获取全文或无法判断时跳过该篇，**绝不编造**数据、引文或来源。
+- 若某篇分析多次无法通过校验，保留“已归档原文、待分析”的状态并跳过该篇（不提交半成品分析），在报告中列出待人工处理项。
+- 不手工编辑 `claims.yaml`、专题 `README.md`、`analysis/README.md`、`accounts/*/INDEX.md`；所有更新只经 `ingest` / `rebuild`。
+
+### 步骤 4：校验
+
+```bash
+python3 scripts/repo.py validate
+python3 -m unittest discover -s tests -v
+```
+
+只有两者全部通过才进入提交。若自动生成文件过期，运行 `python3 scripts/repo.py rebuild` 后重新校验。
+
+### 步骤 5：提交并推送产物（仓库作者身份）
+
+提交身份固定为仓库作者，不使用 AI/机器人身份：
+
+```bash
+git status --short
+git add accounts.md accounts/ analysis/ taxonomy/ inbox/
+git -c user.name=magicRefeng -c user.email=magicRefeng@126.com \
+  commit -m "auto: 每日公众号文章分析与入库 YYYY-MM-DD（N 篇）"
+```
+
+推送前确认远程 `main` 未在任务期间前进：
+
+```bash
+git fetch origin
+if [ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]; then
+  echo "origin/main 已前进：停止推送，需要按下方规则 rebase 并重跑 ingest" >&2
+  exit 1
+fi
+git push origin main
+```
+
+- 没有新增/变更文章时：不创建空提交，直接输出“今日无新增”报告。
+- 若 `origin/main` 前进：保留 `inbox/` 未入库输入，`git rebase origin/main` 后重新运行 `ingest`/`rebuild`/校验；**不要手工合并 `README.md`/`INDEX.md`/`claims.yaml`**。若编号/目标变化导致分析失效，按最新账本修改分析文件；无法安全重跑则中止并报告。
+- 若 `main` 被分支保护拒绝直接推送：改为推送 `bot/daily-YYYYMMDD` 分支，并在报告中说明，不强制推送。
+- 若认证失败：保留本地提交，报告提交 SHA 与错误；不得把令牌写进仓库、`.env`、日志或远程 URL。凭据应由 WorkBuddy 运行环境/系统凭据助手提供。
+
+### 步骤 6：任务摘要
+
+输出紧凑报告：
+
+- 同步后的提交 SHA；
+- 今日巡检账号、采集/归档/分析数量、跳过文章及原因；
+- 新专题、`conflicts`、`supersedes` 与需要人工复核的点；
+- `validate` 与测试结果；
+- 提交 SHA、是否推送成功（或失败原因）。
+
+## 3. WorkBuddy 自动任务提示词
+
+自动任务的调度配置保持极简，业务规则由本仓库承载；下面是对应的自包含提示词（如修改任务范围，同步更新本文件与自动任务配置）：
+
+```text
+你是 wechat-tech-watch 仓库的每日自动任务执行者。你运行在 WorkBuddy 自动任务的独立工作区中，仓库放在该工作区下的 weixin_gzh_analysis/；远程 origin 为 https://github.com/magicRefeng/weixin_gzh_analysis.git（main）。GitHub 仅存储产物与规则，不使用 GitHub Actions。
+
+步骤 0（获取仓库并同步，强制）：
+REPO="$PWD/weixin_gzh_analysis"
+若 "$REPO/.git" 不存在，执行 git clone https://github.com/magicRefeng/weixin_gzh_analysis.git "$REPO"（凭据由系统钥匙串/运行环境提供，禁止把令牌写进 URL）。
+然后 cd "$REPO" 并运行 bash scripts/cloud_sync.sh；只有输出“已同步 origin/main @ <sha>”才继续，失败立即结束并报告。后续所有命令都在该仓库目录内执行。
+
+开始业务操作前阅读仓库中的 AGENTS.md、docs/workbuddy-automation.md、docs/workflow.md、prompts/analyze-article.md、templates/raw-article.md、templates/analysis.md、accounts.md、taxonomy/topics.yaml。
+
+按以下步骤执行：
+0. 已由上面的获取仓库并同步步骤完成；未成功不得继续。
+1. 安装依赖（如缺失）并运行 python3 scripts/repo.py validate 与 python3 -m unittest discover -s tests -v；失败则停止。
+2. 读取 accounts.md，确定今日应巡检的 active 账号：建议频率 daily 每天；每周 3–5 次在周一/三/五；weekly 在周一；其他值跳过并提示。
+3. 用可用的搜索/抓取工具查找这些账号最近 7 天内发布的文章：排除 source_url 已出现在 accounts/ 或 inbox/ 的文章；每账号最多 2 篇、本次合计最多 6 篇。必须取得完整正文、原标题、原文链接、带时区的发布时间，才写入 inbox/<slug>/；只有摘要或网页打不开就跳过记录原因，绝不编造正文、数据或引文。
+4. 对每篇原文：先 python3 scripts/repo.py ingest <原文> 归档；再按 prompts/analyze-article.md 写分析文件到 inbox，再运行 python3 scripts/repo.py ingest <原文> --analysis <分析> --cleanup。专题归属与 targets 必须依据目标专题最新 README.md 与 claims.yaml；不编造证据。无法生成合格分析的文章保留“已归档、待分析”并在报告说明，不提交半成品分析。
+5. 运行 python3 scripts/repo.py validate 与 python3 -m unittest discover -s tests -v；全部通过才提交；必要时 rebuild 后重验。不要手工改 claims.yaml、README.md、INDEX.md 或治理文档。
+6. 有产物变更时，使用仓库作者身份提交：git add accounts.md accounts/ analysis/ taxonomy/ inbox/ 后执行 git -c user.name=magicRefeng -c user.email=magicRefeng@126.com commit -m "auto: 每日公众号文章分析与入库 YYYY-MM-DD（N 篇）"。推送前 git fetch origin 并确认 HEAD^ 等于 origin/main；若远程前进则停止推送，按 docs/workbuddy-automation.md 处理（rebase 后重跑 ingest，无法安全重跑则报告）。然后 git push origin main；若被保护则改为推送 bot/daily-YYYYMMDD 分支并说明。禁止强推，禁止把令牌写入仓库/日志/URL。无变更时不提交。
+7. 最终报告：同步 SHA、巡检账号、采集/归档/分析/跳过数量及原因、新专题/冲突/替代项、validate 与测试结果、提交 SHA 与推送状态。
+```
+
+## 4. 巡检节奏
+
+`accounts.md` 的 `建议频率` 是巡检节奏，自动任务每天都会运行，但只对“今日应巡检”的账号联网采集：
+
+- `daily`（架构师、玄姐聊 AGI）：每天采集；
+- `每周 3–5 次`（dolphin07）：周一、周三、周五采集；
+- `weekly`（阿里技术、腾讯技术工程、字节跳动技术团队、美团技术团队）：周一采集；
+- 调整频率只需修改 `accounts.md`，下一次自动任务同步 `main` 后生效。
+
+## 5. WorkBuddy 运行环境与密钥
+
+仓库内**不保存真实密钥**。凭据由 WorkBuddy 运行环境 / 系统凭据存储提供：
+
+| 凭据 | 用途 | 备注 |
+| --- | --- | --- |
+| GitHub 令牌/凭据（`GITHUB_TOKEN` 或系统钥匙串中的 github.com 凭据） | 拉取并推送 `main` | fine-grained PAT 至少需要该仓库 **Contents: Read and write**；不含 workflow 文件，因此 **Workflows 权限非必需**；不写入仓库、`.env`、remote URL 或日志 |
+| 模型服务密钥 | WorkBuddy Agent 自身调用模型 | 由 WorkBuddy 管理；不写入仓库/文章/提示词 |
+| 采集所需凭证（可选） | 若接入需登录的采集源 | 仅放环境/凭据存储；当前采集通过可用搜索/抓取工具完成 |
+
+- 本地 `.env` 已被忽略，模板见 `.env.example`；云端/自动任务只从运行环境读取。
+- 自动任务上报前检查日志/命令输出不含密钥；如怀疑泄露立即轮换凭据。
+- 令牌不出现在提交信息、分析 front matter、`inbox/` 或任何仓库文件中。
+
+## 6. 并发与失败处理
+
+| 场景 | 处理 |
+| --- | --- |
+| 同时有多个写账本的任务 | 禁止。WorkBuddy 自动任务固定单实例/单并发；手工运行前先确认没有自动任务在执行 |
+| 任务期间 `origin/main` 被其他提交推进 | 推送前检查失败 → `git rebase origin/main` 后重新运行 `ingest`/`rebuild`/校验；无法安全重跑则保留本地提交并报告，不手改生成文件 |
+| `cloud_sync.sh` 报工作区不干净/分支不对/未推送提交 | 任务终止并报告；禁止用 `reset --hard` 覆盖未提交内容 |
+| 校验或测试失败 | 不提交、不推送；修复后重跑；无法修复则报告并保留“待分析”原文 |
+| 文章无法可靠获取全文 | 跳过并记录；不得用摘要/猜测补写 |
+| 推送认证失败 | 保留本地提交并报告 SHA 与错误；检查 WorkBuddy 运行环境凭据后重试 |
+| 分支保护拒绝直接推送 | 推送 `bot/daily-YYYYMMDD` 分支并报告，不强制推送 |
+
+## 7. 任务运行检查清单
+
+- [ ] 已运行 `bash scripts/cloud_sync.sh` 并记录 `HEAD == origin/main` 的 SHA。
+- [ ] 预检 `validate` 与测试通过。
+- [ ] 只采集最近 7 天内、未归档、全文可获取的文章；无编造内容。
+- [ ] 所有写入通过 `ingest`/`rebuild`，未手改账本与生成文件。
+- [ ] 发布前 `validate` 与测试再次通过。
+- [ ] 提交作者/提交者均为 `magicRefeng <magicRefeng@126.com>`。
+- [ ] 已确认推送前 `origin/main` 未前进；未强推；未把密钥写入仓库/日志。
+- [ ] 最终报告列出新专题、冲突、替代、跳过原因与推送结果。

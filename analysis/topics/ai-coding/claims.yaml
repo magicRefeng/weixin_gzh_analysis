@@ -1,0 +1,7 @@
+# 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+topic: ai-coding
+next_claim_number: 1
+updated_at: null
+claims: []
+changelog: []
