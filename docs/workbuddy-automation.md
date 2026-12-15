@@ -26,9 +26,17 @@
 
 WorkBuddy 自动任务在自己的任务工作区中运行（首次为空目录），仓库放在该工作区下的 `weixin_gzh_analysis/`；GitHub 远程为 `origin` → `https://github.com/magicRefeng/weixin_gzh_analysis.git`（`main`）。
 
-### 步骤 0：获取仓库并同步最新 `main`（强制）
+### 步骤 0：注入凭据、获取仓库并同步最新 `main`（强制）
+
+**云端可移植凭据**：自动任务提示词中携带 `GITHUB_TOKEN`（真实令牌只保存在 WorkBuddy 自动任务配置中，进入仓库文件的只有变量名）。每次任务在空沙盒/云端运行时由步骤 0 注入环境变量并落到仓库外的受限文件，不依赖本机钥匙串或预先登录环境：
 
 ```bash
+export GITHUB_TOKEN='<自动任务提示词中的 GitHub 令牌>'
+mkdir -p "$HOME/.config/wechat-watch" && chmod 700 "$HOME/.config/wechat-watch"
+(umask 077 && printf '%s' "$GITHUB_TOKEN" > "$HOME/.config/wechat-watch/github_token")
+git config --global credential.https://github.com.helper \
+  '!f() { test "$1" = get || exit 0; echo username=magicRefeng; echo "password=${GITHUB_TOKEN:-$(cat "$HOME/.config/wechat-watch/github_token" 2>/dev/null)}"; }; f'
+
 REPO="$PWD/weixin_gzh_analysis"
 if [ ! -d "$REPO/.git" ]; then
   git clone https://github.com/magicRefeng/weixin_gzh_analysis.git "$REPO"
@@ -39,7 +47,8 @@ bash scripts/cloud_sync.sh
 
 要求：
 
-- 仓库目录不存在时先 `clone`（凭据由系统钥匙串/运行环境提供，禁止把 Token 拼进 URL）；已存在时直接由 `cloud_sync.sh` 快进。
+- 凭据通过环境变量 `GITHUB_TOKEN` 提供；git 凭据助手只从环境变量或 `$HOME/.config/wechat-watch/github_token`（权限 600）读取，**不写进 remote URL、`.git/config`、仓库文件、日志或提交**。后续每条新 shell 不会保留 `export`，由文件兜底；任务结束/沙盒销毁后文件随之消失，下次运行由提示词重新生成。
+- 仓库目录不存在时先 `clone`（用上述凭据助手认证）；已存在时直接由 `cloud_sync.sh` 快进。
 - 输出 `cloud_sync: 已同步 origin/main @ <完整SHA>` 才可继续；失败、工作区不干净、分支不对、HEAD 与 `origin/main` 不一致时立即终止并报告，禁止在旧/脏内容上操作。
 - 后续所有命令都在 `$REPO`（即 `weixin_gzh_analysis/`）内执行；读取的 `accounts.md`、`taxonomy/topics.yaml`、`prompts/`、`analysis/` 才是最新版本。
 
@@ -126,7 +135,7 @@ git push origin main
 - 没有新增/变更文章时：不创建空提交，直接输出“今日无新增”报告。
 - 若 `origin/main` 前进：保留 `inbox/` 未入库输入，`git rebase origin/main` 后重新运行 `ingest`/`rebuild`/校验；**不要手工合并 `README.md`/`INDEX.md`/`claims.yaml`**。若编号/目标变化导致分析失效，按最新账本修改分析文件；无法安全重跑则中止并报告。
 - 若 `main` 被分支保护拒绝直接推送：改为推送 `bot/daily-YYYYMMDD` 分支，并在报告中说明，不强制推送。
-- 若认证失败：保留本地提交，报告提交 SHA 与错误；不得把令牌写进仓库、`.env`、日志或远程 URL。凭据应由 WorkBuddy 运行环境/系统凭据助手提供。
+- 若认证失败：保留本地提交，报告提交 SHA 与错误；不得把令牌写进仓库、`.env`、日志或远程 URL。检查自动任务提示词中的 `GITHUB_TOKEN` 是否仍有效，以及步骤 0 的凭据文件与凭据助手是否已创建。
 
 ### 步骤 6：任务摘要
 
@@ -145,9 +154,13 @@ git push origin main
 ```text
 你是 wechat-tech-watch 仓库的每日自动任务执行者。你运行在 WorkBuddy 自动任务的独立工作区中，仓库放在该工作区下的 weixin_gzh_analysis/；远程 origin 为 https://github.com/magicRefeng/weixin_gzh_analysis.git（main）。GitHub 仅存储产物与规则，不使用 GitHub Actions。
 
-步骤 0（获取仓库并同步，强制）：
+步骤 0（注入凭据、获取仓库并同步，强制）：
+export GITHUB_TOKEN='<自动任务提示词中的 GitHub 令牌>'
+mkdir -p "$HOME/.config/wechat-watch" && chmod 700 "$HOME/.config/wechat-watch"
+(umask 077 && printf '%s' "$GITHUB_TOKEN" > "$HOME/.config/wechat-watch/github_token")
+git config --global credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo username=magicRefeng; echo "password=${GITHUB_TOKEN:-$(cat "$HOME/.config/wechat-watch/github_token" 2>/dev/null)}"; }; f'
 REPO="$PWD/weixin_gzh_analysis"
-若 "$REPO/.git" 不存在，执行 git clone https://github.com/magicRefeng/weixin_gzh_analysis.git "$REPO"（凭据由系统钥匙串/运行环境提供，禁止把令牌写进 URL）。
+若 "$REPO/.git" 不存在，执行 git clone https://github.com/magicRefeng/weixin_gzh_analysis.git "$REPO"（凭据由上述环境变量/凭据助手提供，禁止把令牌写进 URL 或仓库文件）。
 然后 cd "$REPO" 并运行 bash scripts/cloud_sync.sh；只有输出“已同步 origin/main @ <sha>”才继续，失败立即结束并报告。后续所有命令都在该仓库目录内执行。
 
 开始业务操作前阅读仓库中的 AGENTS.md、docs/workbuddy-automation.md、docs/workflow.md、prompts/analyze-article.md、templates/raw-article.md、templates/analysis.md、accounts.md、taxonomy/topics.yaml。
@@ -174,16 +187,17 @@ REPO="$PWD/weixin_gzh_analysis"
 
 ## 5. WorkBuddy 运行环境与密钥
 
-仓库内**不保存真实密钥**。凭据由 WorkBuddy 运行环境 / 系统凭据存储提供：
+仓库内**不保存真实密钥**。为支持云端/空沙盒任务，GitHub 令牌保存在 **WorkBuddy 自动任务配置的提示词**中（仅此一处），每次任务由步骤 0 注入环境变量并落到仓库外的运行时凭据文件：
 
-| 凭据 | 用途 | 备注 |
+| 凭据 | 用途 | 存放与注入方式 |
 | --- | --- | --- |
-| GitHub 令牌/凭据（`GITHUB_TOKEN` 或系统钥匙串中的 github.com 凭据） | 拉取并推送 `main` | fine-grained PAT 至少需要该仓库 **Contents: Read and write**；不含 workflow 文件，因此 **Workflows 权限非必需**；不写入仓库、`.env`、remote URL 或日志 |
+| GitHub 令牌（`GITHUB_TOKEN`） | 克隆、拉取并推送 `main` | 存于 WorkBuddy 自动任务提示词；运行时步骤 0 `export GITHUB_TOKEN=...` 并写入 `$HOME/.config/wechat-watch/github_token`（600），由 git 凭据助手读取；不依赖本机钥匙串；**不写入仓库、`.env`、`.git/config`、remote URL 或日志**。轮换令牌时需同步更新自动任务配置 |
 | 模型服务密钥 | WorkBuddy Agent 自身调用模型 | 由 WorkBuddy 管理；不写入仓库/文章/提示词 |
 | 采集所需凭证（可选） | 若接入需登录的采集源 | 仅放环境/凭据存储；当前采集通过可用搜索/抓取工具完成 |
 
-- 本地 `.env` 已被忽略，模板见 `.env.example`；云端/自动任务只从运行环境读取。
-- 自动任务上报前检查日志/命令输出不含密钥；如怀疑泄露立即轮换凭据。
+- 令牌权限：fine-grained PAT 至少需要该仓库 **Contents: Read and write**；仓库不含 workflow 文件，因此 **Workflows 权限非必需**。
+- 本地 `.env` 已被忽略，模板见 `.env.example`；云端/自动任务不读取仓库内 `.env`。
+- 自动任务上报前检查日志/命令输出不含密钥；如怀疑泄露立即轮换凭据，并同步更新自动任务提示词。
 - 令牌不出现在提交信息、分析 front matter、`inbox/` 或任何仓库文件中。
 
 ## 6. 并发与失败处理
