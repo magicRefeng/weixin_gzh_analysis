@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 40
-updated_at: '2026-12-16T00:07:56+08:00'
+next_claim_number: 51
+updated_at: '2026-12-17T06:36:47+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -916,6 +916,259 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
     note: ''
+- id: C-040
+  kind: conclusion
+  statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
+  evidence: 文章用寄快递类比“制度保障”与“技术证据”，给出 AICC = TEE + 端到端加密 + 远程证明：客户端 AICC-SDK 字段级加密，网关/路由/日志只经手密文；推理节点出具硬件信任根签名的证明报告，验证通过才释放密钥；并称明文与密钥不落盘。
+  confidence: medium
+  scope: 腾讯云 TC-AICC / WorkBuddy 企业版对高敏感数据的机密计算方案（厂商自述）
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-15:0b496abf
+    article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    published_at: '2026-12-15T17:34:41+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    note: ''
+- id: C-041
+  kind: viewpoint
+  statement: AICC 模型不是“安全版”、普通模型也不是“不安全版本”：所有模型共享同一套安全基线（数据不留存不训练、TLS、租户隔离、审计等），AICC 是在基线之上为高敏感数据额外叠加的机密计算保护档位，应按数据分级选择。
+  evidence: 文章 2.5 节列出 WorkBuddy 企业版共同基线，并明确“普通模型不是‘不安全’的版本；AICC 是在这套共同基线之上……是加分项，不是及格线”；3.2 节给出“选模型三问”：被第三方看到是否会出事或行业有强合规要求则选 AICC，公开资料与日常问答选普通模型，拿不准按敏感处理。
+  confidence: medium
+  scope: WorkBuddy 企业版模型选型
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-15:0b496abf
+    article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    published_at: '2026-12-15T17:34:41+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    note: ''
+- id: C-042
+  kind: data
+  statement: WorkBuddy 客户端显示的消耗倍率中，AICC 档位并非一律更贵：GLM-5.2 AICC 为 1.58x、GLM-5.3 AICC 为 1.38x，而同源普通 GLM-5.2 为 0.79x；Deepseek-V4.1-Flash AICC 为 0.22x。
+  evidence: 文章 2.4 节对比表“消耗倍率（客户端显示）”：普通 GLM-5.2 为 0.79x；GLM-5.2 AICC 1.58x、GLM-5.3 AICC 1.38x、Deepseek-V4.1-Flash AICC 0.22x；5.5 节建议敏感任务用 AICC、日常任务用普通模型以兼顾成本。
+  confidence: medium
+  scope: WorkBuddy 客户端显示值，随模型与定价调整
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-15:0b496abf
+    article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    published_at: '2026-12-15T17:34:41+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    note: ''
+- id: C-043
+  kind: practice
+  statement: AICC 的工程落地需要新开会话从第一句起使用（已发给普通模型的内容不会被追溯加密），由管理员按组织架构开放模型白名单，并用一次真实对话加“详细使用记录”中提问列为密文的截图完成验收，正式评审再补安全合规报告。
+  evidence: 文章 4.1.1 避坑指出同一会话先普通再切 AICC 不会追溯加密；5.3 节建议按组织架构为财务、法务、核心研发推荐 AICC；5.4 节给出“用详细使用记录做验收”的模板并说明腾讯内部用户在详细使用记录里提问列显示为密文。
+  confidence: medium
+  scope: WorkBuddy 企业旗舰版等已支持 TC-AICC 的部署形态
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-15:0b496abf
+    article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    published_at: '2026-12-15T17:34:41+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    note: ''
+- id: C-044
+  kind: data
+  statement: WorkBuddy 企业版自报已落地 50+ 行业、覆盖 50% 中国企业 500 强与 60% 中国企业 100 强；某车规级芯片供应商采用 AICC + HAI + GLM-5.2 的 AI Coding 云端推理方案后，长期算力成本约降低 40%。
+  evidence: 文章 2.6 节“谁在用”给出行业覆盖与开放平台 5 万+ 伙伴、20 万+ Skills；4.1.2 节参考案例称国内某领先的车规级智能汽车计算芯片供应商经内部安全合规审批投入研发场景，规模化使用后长期算力成本显著降低（约 40%）。
+  confidence: low
+  scope: 腾讯云/WorkBuddy 厂商自报，案例企业已脱敏
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-15:0b496abf
+    article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    published_at: '2026-12-15T17:34:41+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:39+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+    note: 未说明成本对比基准与统计口径。
+- id: C-045
+  kind: conclusion
+  statement: 桌面 Agent 会通过网盘连接器、脚本或命令行直接外发本地文件，不经过常规办公软件与上传通道，传统以通道为中心的 DLP 难以覆盖；需要基于 Agent 原始任务、对话上下文和工具调用参数做外发意图识别，再结合文件敏感级别执行审计或阻断。
+  evidence: 文章以“用户让 Agent 整理产品规划并发给合作方，Agent 通过网盘连接器、脚本或命令行发送”为例，说明普通 DLP 难以识别；飞连借助 AI 智能体结合原始任务、上下文和工具调用参数判断外发意图，识别后在终端本地检查文件是否敏感并按企业策略处置。
+  confidence: medium
+  scope: 部署了终端 Agent 且具备常规 DLP 的企业（厂商方案描述）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-16:b8ade61b
+    article: accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    published_at: '2026-12-16T11:00:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:45+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    note: ''
+- id: C-046
+  kind: practice
+  statement: Agent 数据防护需要把敏感数据进入模型的入口一并管控（Agent 本地文件读取、用户主动输入、工具调用结果），并在文件下载到本地后按来源追踪邮件、网盘、即时通信等后续流转，同时识别 AI 工具访问本地代码仓库的行为。
+  evidence: 文章 02 节称全面覆盖 Agent 本地文件读取、用户主动输入、工具调用结果进入模型等环节；03 节称以豆包工作为例可识别 Agent 生成文件并记录来源、登录账号与所属企业，纳入分类分级，并可结合工具类型、代码仓库来源、模型地址与账号类型管控 AI 工具访问代码仓库。
+  confidence: medium
+  scope: 企业桌面 Agent 数据安全场景
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-16:b8ade61b
+    article: accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    published_at: '2026-12-16T11:00:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:45+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    note: ''
+- id: C-047
+  kind: data
+  statement: 飞连宣称其 DSec-JEV 模型在 500 毫秒内完成 Agent 外发意图识别；在千人规模企业案例中，每天约一万条流转日志由人工核对约两天缩短为数据安全智能体数小时分析完，风险响应周期从以天计缩短到以小时计。
+  evidence: 文章 01 节称引入 DSec-JEV 模型并采用 System-One 快速决策机制，在 500 毫秒内完成意图识别；04 节给出千人企业每天约一万条流转日志、人工核对通常需要两天、引入数据安全智能体后分析完全部日志仅需数小时的对比。
+  confidence: low
+  scope: 火山引擎飞连产品自述指标与匿名企业案例，无第三方测试
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-16:b8ade61b
+    article: accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    published_at: '2026-12-16T11:00:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:45+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:45+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+    note: 厂商自报，缺统计口径与对照条件。
+- id: C-048
+  kind: practice
+  statement: 把媒体处理能力做成 Agent 友好的工具，关键在协议层：每个工具支持 --schema 运行时自省、用语义化描述让 Agent 按口语映射参数与场景、鉴权收敛为单个 API Key，并让云端异步与本地同步共用同一命令面（如 --local 切换）。
+  evidence: 作者安装后指出“每个工具支持 --schema 自省，Agent 运行时动态读出参数定义，不用把文档硬编码进 prompt”“mediakit-cli doctor 可以一键自检”“只要一个 API Key，没有 OAuth/STS/IAM”“云端异步、本地同步，对使用者来说只是同一句对话的下半句”，总评称“这些把给 Agent 用的工具做到了协议层”。
+  confidence: medium
+  scope: 面向 Agent 的 CLI/Skill 工具设计（AI MediaKit，作者个人实测）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-15:f8e8cf66
+    article: accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    published_at: '2026-12-15T18:30:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:47+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    note: ''
+- id: C-049
+  kind: data
+  statement: AI MediaKit 以 5 个 Skill 包提供 80 项媒体处理能力；实测中大模型版因采用生成式修复，1 分钟素材约需 15—20 分钟，结果链接有效期 24 小时，不同版本价差较大（专业版约为标准版 10—20 倍）。
+  evidence: 文章称“实际装进来的是 5 个 Skill 包、80 项能力”；工程化观察列出云端任务全异步、大模型版 Diffusion 修复 1 分钟素材约需 15—20 分钟、链接 24 小时有效、专业版约为标准版 10—20 倍；另称视频理解输入上限 5GB，而大模型普遍 50MB。
+  confidence: medium
+  scope: 作者在豆包工作环境下的实测摘要（节选转载，含官方公开素材与价格信息）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-15:f8e8cf66
+    article: accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    published_at: '2026-12-15T18:30:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:47+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    note: 作者单次实测，非批量压测。
+- id: C-050
+  kind: conclusion
+  statement: 视频类云端 AI 处理更适合批量与离线场景而非强实时场景；接入生产前必须用真实片源做小样验证，因为字幕擦除等能力有语言、位置、尺寸等适用范围与误擦边界。
+  evidence: 作者在字幕擦除实测中列出默认判定规则（画面下半部、水平居中、白色、中英文等）并提醒“出海流水线团队务必用真实片源过小样”；总评指出云端任务为异步，不适合实时性要求极高的场景；工程化观察建议先小样确认效果、成本和耗时再定默认版本。
+  confidence: medium
+  scope: AI MediaKit 短剧出海、二创剪辑与视频理解场景
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-15:f8e8cf66
+    article: accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    published_at: '2026-12-15T18:30:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:47+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:47+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -1182,3 +1435,71 @@ changelog:
     claim_id: C-039
     targets: []
   analysis_hash: sha256:81748849f0a07c22c8be3f11999c757c7f56c1039a177e8a06683d8e5d022825
+- at: '2026-12-17T06:36:39+08:00'
+  article_uid: tencenttech:2026-12-15:0b496abf
+  account: tencenttech
+  title: 拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践
+  article: accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-040
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-041
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-042
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-043
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-044
+    targets: []
+  analysis_hash: sha256:ed7fcbee4f3451eef80d7c5559d5439da2d0a2d30f8dd3a9d2f12e8df93cd1e7
+- at: '2026-12-17T06:36:45+08:00'
+  article_uid: bytedancetech:2026-12-16:b8ade61b
+  account: bytedancetech
+  title: 工作交给 Agent，如何保护敏感数据？
+  article: accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-045
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-046
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-047
+    targets: []
+  analysis_hash: sha256:e905d9adee725bc4bae80a4f80de14666cd11442d3402b0019ba4b7c0bc12662
+- at: '2026-12-17T06:36:47+08:00'
+  article_uid: bytedancetech:2026-12-15:f8e8cf66
+  account: bytedancetech
+  title: 用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松
+  article: accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-048
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-049
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-050
+    targets: []
+  analysis_hash: sha256:41a9a4fc9139f9297bc84c66976876441de62e93ea7477a8dc9a719b1c33f93c

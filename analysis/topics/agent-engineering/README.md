@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-16 00:07 ｜ 分析文章：13 篇 ｜ 来源公众号：7 个 ｜ 有效条目：39 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-17 06:36 ｜ 分析文章：16 篇 ｜ 来源公众号：7 个 ｜ 有效条目：50 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -46,6 +46,13 @@
 | C-037 | 结论 | 上下文中的规则不是免费的，会产生“决策债务”：系统提示词、CLAUDE.md、Skills、Memory 与用户输入可能互相冲突，模型需要判断优先级、适用范围和真实意图，消耗的不只是 Token 还有决策注意力；模型越强，用于补偿模型能力的旧规则折旧越快，可能从护栏变成噪声。 | 高 | Coding Agent 长期上下文与规则治理 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
 | C-038 | 结论 | AI Agent 治理正从自然语言文字约束迁移到系统结构：按“模型可自行判断 / 按需加载 / 必须由系统强制”分工，身份与通用边界放 System Prompt，仓库用途与不可推断约束放 CLAUDE.md/AGENTS.md，流程知识放 Skills 按需触发，当前任务材料放 References，权限/审批/测试放 Harness；能用接口状态机表达的边界不应写成长篇说明。 | 高 | Agent 上下文工程与治理设计 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
 | C-039 | 结论 | 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。 | 高 | 企业级 Agent 治理 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
+| C-040 | 结论 | 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。 | 中 | 腾讯云 TC-AICC / WorkBuddy 企业版对高敏感数据的机密计算方案（厂商自述） | [腾讯技术工程 2026-12-15](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) |
+| C-041 | 观点 | AICC 模型不是“安全版”、普通模型也不是“不安全版本”：所有模型共享同一套安全基线（数据不留存不训练、TLS、租户隔离、审计等），AICC 是在基线之上为高敏感数据额外叠加的机密计算保护档位，应按数据分级选择。 | 中 | WorkBuddy 企业版模型选型 | [腾讯技术工程 2026-12-15](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) |
+| C-043 | 实践 | AICC 的工程落地需要新开会话从第一句起使用（已发给普通模型的内容不会被追溯加密），由管理员按组织架构开放模型白名单，并用一次真实对话加“详细使用记录”中提问列为密文的截图完成验收，正式评审再补安全合规报告。 | 中 | WorkBuddy 企业旗舰版等已支持 TC-AICC 的部署形态 | [腾讯技术工程 2026-12-15](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) |
+| C-045 | 结论 | 桌面 Agent 会通过网盘连接器、脚本或命令行直接外发本地文件，不经过常规办公软件与上传通道，传统以通道为中心的 DLP 难以覆盖；需要基于 Agent 原始任务、对话上下文和工具调用参数做外发意图识别，再结合文件敏感级别执行审计或阻断。 | 中 | 部署了终端 Agent 且具备常规 DLP 的企业（厂商方案描述） | [字节跳动技术团队 2026-12-16](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) |
+| C-046 | 实践 | Agent 数据防护需要把敏感数据进入模型的入口一并管控（Agent 本地文件读取、用户主动输入、工具调用结果），并在文件下载到本地后按来源追踪邮件、网盘、即时通信等后续流转，同时识别 AI 工具访问本地代码仓库的行为。 | 中 | 企业桌面 Agent 数据安全场景 | [字节跳动技术团队 2026-12-16](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) |
+| C-048 | 实践 | 把媒体处理能力做成 Agent 友好的工具，关键在协议层：每个工具支持 --schema 运行时自省、用语义化描述让 Agent 按口语映射参数与场景、鉴权收敛为单个 API Key，并让云端异步与本地同步共用同一命令面（如 --local 切换）。 | 中 | 面向 Agent 的 CLI/Skill 工具设计（AI MediaKit，作者个人实测） | [字节跳动技术团队 2026-12-15](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) |
+| C-050 | 结论 | 视频类云端 AI 处理更适合批量与离线场景而非强实时场景；接入生产前必须用真实片源做小样验证，因为字幕擦除等能力有语言、位置、尺寸等适用范围与误擦边界。 | 中 | AI MediaKit 短剧出海、二创剪辑与视频理解场景 | [字节跳动技术团队 2026-12-15](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) |
 
 ## 2. 重要事实与数据
 
@@ -56,6 +63,10 @@
 | C-019 | 数据 | Qoder Cloud Agents 日任务量三个月内从十万级增至 2000 多万；重构后会话启动耗时 P99 低于 500 毫秒、单用户支持 1 万并发、沙箱综合成本约为常驻模式的 1%，相同底座模型下端到端有效任务评分比同类平台高 15.7 分。 | 中 | 阿里 Qoder Cloud Agents，2026 年生产数据 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md) |
 | C-024 | 数据 | Keeta 客服模型经过五轮迭代后，31B 模型 Bad Case 率下降到线上强模型的一半以下，线上满意度小幅超过线上强模型。 | 中 | Keeta 外卖售后客服 Agent | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) |
 | C-036 | 事实 | 2026 年 7 月 25 日，Claude Code 团队的 Thariq 分享：面向 Claude Opus 5、Claude Fable 5 等新模型，团队删除了超过 80% 的 Claude Code 系统提示词，编码评测没有出现可测量的损失。该结果为原文披露，作者提醒不能推导为所有 Agent 都应删掉 80% 提示词。 | 中 | Claude Code 特定模型与内部编码评测 | [dolphin07 2026-07-26](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md) |
+| C-042 | 数据 | WorkBuddy 客户端显示的消耗倍率中，AICC 档位并非一律更贵：GLM-5.2 AICC 为 1.58x、GLM-5.3 AICC 为 1.38x，而同源普通 GLM-5.2 为 0.79x；Deepseek-V4.1-Flash AICC 为 0.22x。 | 中 | WorkBuddy 客户端显示值，随模型与定价调整 | [腾讯技术工程 2026-12-15](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) |
+| C-044 | 数据 | WorkBuddy 企业版自报已落地 50+ 行业、覆盖 50% 中国企业 500 强与 60% 中国企业 100 强；某车规级芯片供应商采用 AICC + HAI + GLM-5.2 的 AI Coding 云端推理方案后，长期算力成本约降低 40%。 | 低 | 腾讯云/WorkBuddy 厂商自报，案例企业已脱敏 | [腾讯技术工程 2026-12-15](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) |
+| C-047 | 数据 | 飞连宣称其 DSec-JEV 模型在 500 毫秒内完成 Agent 外发意图识别；在千人规模企业案例中，每天约一万条流转日志由人工核对约两天缩短为数据安全智能体数小时分析完，风险响应周期从以天计缩短到以小时计。 | 低 | 火山引擎飞连产品自述指标与匿名企业案例，无第三方测试 | [字节跳动技术团队 2026-12-16](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) |
+| C-049 | 数据 | AI MediaKit 以 5 个 Skill 包提供 80 项媒体处理能力；实测中大模型版因采用生成式修复，1 分钟素材约需 15—20 分钟，结果链接有效期 24 小时，不同版本价差较大（专业版约为标准版 10—20 倍）。 | 中 | 作者在豆包工作环境下的实测摘要（节选转载，含官方公开素材与价格信息） | [字节跳动技术团队 2026-12-15](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -69,6 +80,9 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 字节跳动技术团队 | 微信 | [工作交给 Agent，如何保护敏感数据？](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md) | 新增 C-045；新增 C-046；新增 C-047 |
+| 2026-12-15 | 字节跳动技术团队 | 微信 | [用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) | 新增 C-048；新增 C-049；新增 C-050 |
+| 2026-12-15 | 腾讯技术工程 | 微信 | [拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) | 新增 C-040；新增 C-041；新增 C-042；新增 C-043；新增 C-044 |
 | 2026-12-10 | 字节跳动技术团队 | 微信 | [EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区](../../../accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | 新增 C-001；新增 C-002；新增 C-003 |
 | 2026-12-10 | 阿里技术 | 微信 | [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) | 新增 C-013；新增 C-014；新增 C-015 |
 | 2026-12-08 | 字节跳动技术团队 | 微信 | [从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | [分析 · workbuddy-manual-init](analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) | 新增 C-004；新增 C-005；新增 C-006 |
@@ -89,6 +103,9 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-17 06:36 | [用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md)（[分析](analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md)） | 新增 C-048；新增 C-049；新增 C-050 |
+| 2026-12-17 06:36 | [工作交给 Agent，如何保护敏感数据？](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md)（[分析](analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md)） | 新增 C-045；新增 C-046；新增 C-047 |
+| 2026-12-17 06:36 | [拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)（[分析](analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)） | 新增 C-040；新增 C-041；新增 C-042；新增 C-043；新增 C-044 |
 | 2026-12-16 00:07 | [Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)（[分析](analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)） | 新增 C-036；新增 C-037；新增 C-038；新增 C-039 |
 | 2026-12-15 20:32 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md)（[分析](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md)） | 新增 C-033；新增 C-034；新增 C-035 |
 | 2026-12-15 20:32 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md)（[分析](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md)） | 新增 C-030；新增 C-031；新增 C-032 |
@@ -98,6 +115,3 @@
 | 2026-12-15 19:55 | [Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md)（[分析](analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md)） | 新增 C-018；新增 C-019；新增 C-020 |
 | 2026-12-15 19:55 | [如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md)（[分析](analyses/2026-12/2026-12-03-alitech-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md)） | 新增 C-016；新增 C-017 |
 | 2026-12-15 19:55 | [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm（纯干货）](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md)（[分析](analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md)） | 新增 C-013；新增 C-014；新增 C-015 |
-| 2026-12-15 19:55 | [不只是Memory：Ontology如何让Coding Agent越用越懂项目？](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md)（[分析](analyses/2026-11/2026-11-13-tencenttech-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md)） | 新增 C-010；新增 C-011；新增 C-012 |
-| 2026-12-15 19:55 | [AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md)（[分析](analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md)） | 新增 C-007；新增 C-008；新增 C-009 |
-| 2026-12-15 19:55 | [从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md)（[分析](analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md)） | 新增 C-004；新增 C-005；新增 C-006 |

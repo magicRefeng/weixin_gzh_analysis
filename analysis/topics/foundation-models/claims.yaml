@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: foundation-models
-next_claim_number: 11
-updated_at: '2026-12-15T20:31:02+08:00'
+next_claim_number: 15
+updated_at: '2026-12-17T06:36:41+08:00'
 claims:
 - id: C-001
   kind: data
@@ -244,6 +244,98 @@ claims:
     event: created
     analysis: analysis/topics/foundation-models/analyses/2026-11/2026-11-18-meituantech-emnlp-2026-美团技术团队学术论文精选-3008f1dd.md
     note: ''
+- id: C-011
+  kind: viewpoint
+  statement: 多模态生成需要显式、统一且可解释的表征：视觉与音频通常被映射到隐空间后语义隐晦，把多模态内容直接写成纯 SVG 代码可使其可读、可编辑、可组合、可执行。
+  evidence: 文章开篇指出“语言以符号承载显式语义，视觉以像素记录时空变化，音频以波形刻画声学动态……视觉与音频通常需映射至隐空间，其表征往往隐式且难以解释”，据此提出 Qwen-SVG 以纯代码表征实现视觉、语言与音频统一生成。
+  confidence: medium
+  scope: 多模态生成模型的表征范式探索（阿里 Qwen 团队方案）
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-16:ba55d49d
+    article: accounts/alitech/articles/2026-12/2026-12-16-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    published_at: '2026-12-16T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:41+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    note: ''
+- id: C-012
+  kind: practice
+  statement: Qwen-SVG 把多模态内容统一写进一份 SVG：用 path/linearGradient 与 animateTransform 描述图像与动作，用 text 或 path 描述排版与书法，用 cosine/band 元素描述声音，使同一文件经浏览器渲染与 JS 解码同时输出图像、动画、字幕与音频。
+  evidence: 文章给出示例：CodeImage 描绘哆啦 A 梦与茶杯外观，CodeVideo 驱动举杯，CodeLanguage 呈现对白字幕，CodeAudio 表征角色语音，四类代码写入同一份 SVG 文件；并分别说明各模块使用的 SVG 元素与关键帧、ink/median 路径等细节。
+  confidence: medium
+  scope: Qwen-SVG 示例与官方演示案例
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-16:ba55d49d
+    article: accounts/alitech/articles/2026-12/2026-12-16-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    published_at: '2026-12-16T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:41+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    note: ''
+- id: C-013
+  kind: practice
+  statement: Qwen-SVG 的音频部分把波形转为可解码的频率成分：基于 MDCT 的 C-DCT 以重叠短窗编码量化余弦系数（16 kHz、窗长 64 毫秒、步长 32 毫秒），并以 band 描述低幅噪声包络、gainOffsetDb 控制增益。
+  evidence: 文章“从余弦分量到音频波形”一节说明分窗与编码规则，示例 <cosine at="9.536s" gainOffsetDb="-20" bins="50:-9"/>；普通话样例由 107 行代码重建出 73,168 个采样点，由 JavaScript 解码器合成并重叠相加。
+  confidence: medium
+  scope: Qwen-SVG 语音、音效与音乐样例
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-16:ba55d49d
+    article: accounts/alitech/articles/2026-12/2026-12-16-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    published_at: '2026-12-16T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:41+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    note: ''
+- id: C-014
+  kind: viewpoint
+  statement: Qwen-SVG 被作者定位为受限于 SVG 表达边界的初步探索，尚不足以刻画真实世界全部复杂性；其意义在于开启“代码作为连接感知、推理与行动的统一媒介”的方向。
+  evidence: 总结部分自述“受限于 SVG 的表达边界，Qwen-SVG 尚不足以刻画真实世界的全部复杂性，它只是一次初步探索”，并希望推动多模态生成从“感知层面的逼真”迈向“语义层面的统一”。
+  confidence: medium
+  scope: 阿里 Qwen 团队对自身工作的定位
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-16:ba55d49d
+    article: accounts/alitech/articles/2026-12/2026-12-16-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    published_at: '2026-12-16T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-17T06:36:41+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T06:36:41+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+    note: ''
 changelog:
 - at: '2026-12-15T20:31:00+08:00'
   article_uid: meituantech:2026-11-02:8ed6b05d
@@ -312,3 +404,27 @@ changelog:
     targets: []
   source_kind: official
   analysis_hash: sha256:8b6acbf7c9b3b380dc215f8cbc04e8ccd0acbc9f2f3027cf9af78d0c35f31f91
+- at: '2026-12-17T06:36:41+08:00'
+  article_uid: alitech:2026-12-16:ba55d49d
+  account: alitech
+  title: Qwen-SVG：统一代码表征，码出万形万声
+  article: accounts/alitech/articles/2026-12/2026-12-16-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+  analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-011
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-012
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-013
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-014
+    targets: []
+  analysis_hash: sha256:351b7c924f44cbc6c3f2805f98ec5a6fdb0ed50392b905fff6930c0afc030707
