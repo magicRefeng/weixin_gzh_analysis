@@ -94,6 +94,7 @@ python3 -m unittest discover -s tests -v
 - **腾讯技术工程 / 阿里技术 / 字节跳动技术团队**：Wechat2RSS 公开 Feed（每个仅最新 20 条，适合每日增量；需核对是否已归档）。
 - **架构师（JiaGouX）**：保留原镜像/搜索渠道（夜雨聆风/CIOAge/51CTO，`source_kind: mirror`，不得冒充微信原文）用于发现新文；五个 `appmsgalbum` 合集仅作一次性历史初始化（已归档 219 篇，不写入自动任务、不重复扫描）。
 - **玄姐聊 AGI**：镜像页（夜雨聆风/CIOAge/51CTO）可单篇抓取，但没有按账号的完整归档接口；不可用镜像页冒充微信原文，需标注 `source_kind: mirror`。
+- **补充通道（微信读书）**：当上面任一来源拿不到近期新文时，可用 `scripts/weread_collect.py` 作为补充发现通道取公众号最新文章（详见 §8）。它只写 `inbox/<slug>/`，仍需走正常 `ingest`；命中风控或缺少 Cookie 时只记录、不阻断其他账号。
 
 ### 步骤 3：归档、分析、入库
 
@@ -208,6 +209,7 @@ REPO="$PWD/weixin_gzh_analysis"
 | GitHub 令牌（`GITHUB_TOKEN`） | 克隆、拉取并推送 `main` | 存于 WorkBuddy 自动任务提示词；运行时步骤 0 `export GITHUB_TOKEN=...` 并写入 `$HOME/.config/wechat-watch/github_token`（600），由 git 凭据助手读取；不依赖本机钥匙串；**不写入仓库、`.env`、`.git/config`、remote URL 或日志**。轮换令牌时需同步更新自动任务配置 |
 | 模型服务密钥 | WorkBuddy Agent 自身调用模型 | 由 WorkBuddy 管理；不写入仓库/文章/提示词 |
 | 采集所需凭证（可选） | 若接入需登录的采集源 | 仅放环境/凭据存储；当前采集通过可用搜索/抓取工具完成 |
+| 微信读书 Cookie（`WEREAD_COOKIE`） | 微信读书补充采集通道（§8） | 存于 WorkBuddy 运行环境/凭据存储；每次任务由步骤 0 注入 `WEREAD_COOKIE` 环境变量（或 `WEREAD_COOKIE_FILE` 指向仓库外文件）；脚本只从环境变量读取，**不写入仓库、`.env`、日志、报告或 Git 历史**；Cookie 含个人登录态，Cookie 泄露或账号风控时立即轮换 |
 
 - 令牌权限：fine-grained PAT 至少需要该仓库 **Contents: Read and write**；仓库不含 workflow 文件，因此 **Workflows 权限非必需**。
 - 本地 `.env` 已被忽略，模板见 `.env.example`；云端/自动任务不读取仓库内 `.env`。
@@ -236,3 +238,66 @@ REPO="$PWD/weixin_gzh_analysis"
 - [ ] 提交作者/提交者均为 `magicRefeng <magicRefeng@126.com>`。
 - [ ] 已确认推送前 `origin/main` 未前进；未强推；未把密钥写入仓库/日志。
 - [ ] 最终报告列出新专题、冲突、替代、跳过原因与推送结果。
+- [ ] 若使用微信读书补充通道：Cookie 仅来自环境变量、未落盘；命中风控已停并报告；产物经 `ingest` 入库。
+
+## 8. 微信读书补充采集通道（可选）
+
+`scripts/weread_collect.py` 把微信读书当作"公众号最新文章发现器"：读取目标号最新一篇（或前 N 篇）文章的元信息与正文，还原成微信原文直链，规范化去重后写入 `inbox/<slug>/`，再按正常流程 `ingest`。定位是**补充通道**——仅当某账号的主来源（镜像/搜索/RSS/官网/栏目页）拿不到近期新文时使用；只在已收录的号上有效，且有收录延迟。**不写入每日自动任务提示词**去主动巡检合集历史（合集仅一次性历史初始化，见 §2）。
+
+### 8.1 接口与原理
+
+| 接口 | 作用 | 说明 |
+| --- | --- | --- |
+| `GET /api/mp/cover?bookId=` | 最新一篇的 reviewId / 标题 / 封面 | 默认主路径，稳定 |
+| `GET /web/mp/articles?bookId=&offset=0` | 文章列表 | 可选 `--use-list`；部分 Cookie 返回 `-2041`，脚本自动回退 cover |
+| `GET /web/mp/content?reviewId=` | 正文 HTML | 提取 `#js_content`（回退 `rich_media_content`），转 Markdown |
+| `GET /web/shelf/bookIds` | 检查登录态 | 排查用，不在采集路径 |
+
+- `bookId = MP_WXS_<__biz 的 base64 解码>`（如 `MzAwNjQwNzU2NQ==` → `MP_WXS_3006407565`）；脚本从 `KNOWN_BIZ` 按 slug 推导，或由 `--biz` / `--book-id` 显式指定。
+- 原文直链：从 `reviewId`（形如 `<bookId>_<token>`）剥离 bookId 前缀得到 token，并把微信读书写成 `~` 的字符还原为 `_`，拼成 `https://mp.weixin.qq.com/s/<token>`；`mpInfo.originalId` 可作兜底。
+- 依赖仅标准库 + 仓库内 `wxrepo.utils`；`requirements.txt` 无需新增。
+
+### 8.2 凭据注入（强制，不落盘）
+
+Cookie 只从环境变量读取，脚本任何输出（含报告、错误）都不会打印 Cookie：
+
+```bash
+# 方式一：直接注入（由 WorkBuddy 运行环境/凭据提供，不写入仓库）
+export WEREAD_COOKIE='wr_vid=...; wr_skey=...; wr_rt=...'
+
+# 方式二：指向仓库外的凭据文件
+export WEREAD_COOKIE_FILE="$HOME/.config/wechat-watch/weread_cookie"
+```
+
+从已登录的 `weread.qq.com` 打开开发者工具 → Network → 任一请求 → Request Headers → 复制完整 Cookie。新版无需 `x-wr-ticket`。
+
+### 8.3 用法
+
+```bash
+# 自检（纯函数，无需网络/Cookie）
+python3 scripts/weread_collect.py --self-test
+
+# 采集某账号最新 2 篇（先 dry-run 看报告，确认无误再正式写）
+WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug jiagoux --max 2 --dry-run
+WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug jiagoux --max 2
+
+# 未知 __biz 的账号：显式传 biz 或 bookId
+WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug beautyarch \
+  --biz '<该号 __biz>' --max 1
+```
+
+退出码：`0` 正常（含无更新/已归档全跳过）；`2` 认证或风控（无 Cookie、Cookie 失效、`-2010/-2012/-2041/-2042/-2014`）；`3` 其他配置/网络错误。自动任务据此判断：退出码 2 仅记录并跳过该通道，不反复重试。
+
+### 8.4 安全、限频与降级
+
+- **增量去重**：以规范化 `source_url` 与 `accounts/<slug>/articles/`、`inbox/<slug>/` 比对，已归档不再写。
+- **不编造**：正文不足 120 字、无 `#js_content`、缺标题或缺有效发布时间即跳过并记录原因；疑似"环境异常/需验证"不入库。
+- **限频**：默认每次请求间隔 `--interval 2.0` 秒；命中风控错误码立即停止，不重试、不换号硬闯。
+- **Cookie 生命周期**：Cookie 会过期（`-2012`）；失效时报告并等待人工重新注入，不自动绕过。Cookie 含个人登录态，按敏感凭据管理。
+- **与仓库边界一致**：脚本只产出 `inbox/` 原文（`source_kind: wechat`），不碰账本/汇总/治理文档；关联分析仍按 `prompts/analyze-article.md` 生成。
+
+### 8.5 与自动任务的对接建议
+
+- 步骤 2 中，对当日应巡检的 active 账号，若主来源无新增且配置了 `WEREAD_COOKIE`，可对本通道 `--dry-run` 试探；有新版再正式采集。
+- 写入 `inbox/` 后按步骤 3/4 正常 `ingest` + 分析 + 校验 + 提交。
+- 报告中单列该通道：采集/跳过数量、使用的路径（cover/list）、风控或 Cookie 失效原因（不含 Cookie 值）。
