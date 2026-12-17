@@ -5,15 +5,17 @@
 - **微信号**：JiaGouX
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构
-- **归档统计**：共 222 篇 ｜ 已分析 222 篇 ｜ 待分析 0 篇
+- **归档统计**：共 224 篇 ｜ 已分析 224 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | 微信 | [Hermes Agent 上手机了，如何让你的个人 Agent 24 小时在线？](articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | 已分析 | 2026-12-18 06:44 |
 | 2026-12-15 | 微信 | [模型升级了，你的 AGENTS.md 可能也该改了](articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md) | 已分析 | 2026-12-17 12:59 |
 | 2026-12-14 | 微信 | [DeepSeek 不只是做 AI Coding，它正在造自己的 Agent 工作台](articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md) | 已分析 | 2026-12-17 12:59 |
+| 2026-12-13 | 微信 | [Google 的 1,300 次实验：AI 自测全绿，真就能放心交付吗？](articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md) | 已分析 | 2026-12-18 06:44 |
 | 2026-10-06 | 镜像 | [Codex Harness 源码拆解：Agent 控制面如何嵌进业务系统](articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) | 已分析 | 2026-12-15 20:32 |
 | 2026-01-02 | 微信 | [DDD是什么？用一个电商的例子来入门](articles/2026-01/2026-01-02-ddd是什么-用一个电商的例子来入门-24df5225.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2026-01/2026-01-02-jiagoux-ddd是什么-用一个电商的例子来入门-24df5225.md) | 已分析 | 2026-12-16 01:15 |
 | 2025-11-15 | 微信 | [微服务架构下网关的技术选型](articles/2025-11/2025-11-15-微服务架构下网关的技术选型-53439853.md) | [架构设计与工程实践](../../analysis/topics/architecture-practice/README.md)<br>[分析文件](../../analysis/topics/architecture-practice/analyses/2025-11/2025-11-15-jiagoux-微服务架构下网关的技术选型-53439853.md) | 已分析 | 2026-12-16 01:15 |

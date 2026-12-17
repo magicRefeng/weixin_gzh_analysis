@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 58
-updated_at: '2026-12-17T13:00:15+08:00'
+next_claim_number: 67
+updated_at: '2026-12-18T06:46:24+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -467,6 +467,13 @@ claims:
     published_at: '2026-12-01T18:21:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:42+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:20+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -475,6 +482,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
     note: ''
+  - at: '2026-12-18T06:46:20+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: 补充了自托管个人 Agent 的恢复边界：客户端断开不终止任务，但机器崩溃后的 unknown 执行不自动重试。
 - id: C-021
   kind: conclusion
   statement: 评价商家广告助手能否用于生产，不能只看最终回答是否“像对的”，必须验证任务全过程是否正确完成，包括意图与时间范围理解、数据和工具调用、关键规则遵守、最终账户状态或交付物是否符合预期。
@@ -539,6 +550,20 @@ claims:
     role: origin
     added_at: '2026-12-15T20:31:02+08:00'
     source_kind: official
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:22+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:24+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -547,6 +572,14 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-17-meituantech-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md
     note: 具体提升数值需查正文完整数据。
+  - at: '2026-12-18T06:46:22+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: 补充了架构对照实验的控制变量原则与模型升级后移除过时代偿的演进流程。
+  - at: '2026-12-18T06:46:24+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: 补充了可执行模拟器边界、决策分支覆盖与模拟+离线巡检+线上分流+人工审批的评测工程化实例。
 - id: C-024
   kind: data
   statement: Keeta 客服模型经过五轮迭代后，31B 模型 Bad Case 率下降到线上强模型的一半以下，线上满意度小幅超过线上强模型。
@@ -563,6 +596,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:31:03+08:00'
     source_kind: official
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:24+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -571,6 +611,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
     note: 厂商/团队自报，缺少独立审计。
+  - at: '2026-12-18T06:46:24+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: 补充了完整量化结果（1.97%、+1.73 个百分点、-70.5%、559 冻结用例）与成本口径；与 meituantech 2026-11-26 原文同源。
 - id: C-025
   kind: conclusion
   statement: RSI 的关键在于“判”：先通过巡检证据确认失败，再做归因定责，把工具调用或 SOP 问题剔除，只让模型学习自己的错；修复构造按事发时 SOP 并混合多个 SOP 版本训练，OPSD 特权信息来自巡检归因。
@@ -587,6 +631,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:31:03+08:00'
     source_kind: official
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:24+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -595,6 +646,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
     note: ''
+  - at: '2026-12-18T06:46:24+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: 补充了巡检盲化与双角色复核、Bad Case 四条件、五类归因表和首错修复四约束等可操作细节。
 - id: C-026
   kind: conclusion
   statement: 仅看模拟测试通过率会误判模型质量：冷启动后模型模拟通过率从 79.0% 升至 93.0%，但巡检 Bad Case 率 6.42% 反而高于未训练基座 5.59% 和线上强模型 4.60%，线上满意度低 4.57 个百分点；因此上线需离线巡检综合分与真实缺陷分布共同把关。
@@ -611,6 +666,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:31:03+08:00'
     source_kind: official
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:24+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -619,6 +681,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md
     note: 数字为团队报告，评测集口径未在摘要展开。
+  - at: '2026-12-18T06:46:24+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: 补充了多轮迭代中两个分数的反向变化与等权综合分门槛。
 - id: C-027
   kind: conclusion
   statement: Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。
@@ -742,6 +808,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:32:46+08:00'
     source_kind: mirror
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:22+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -750,6 +823,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md
     note: ''
+  - at: '2026-12-18T06:46:22+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: 补充了治理层三条底线的具体清单，支持 Agent Runtime 核心是任务生命周期管理的结论。
 - id: C-032
   kind: practice
   statement: 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。
@@ -814,6 +891,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:32:47+08:00'
     source_kind: mirror
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:20+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -822,6 +906,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md
     note: ''
+  - at: '2026-12-18T06:46:20+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: 补充了一个具体工程实现案例：多端共享同一宿主状态，且明确区分同主机多端与多主机不同步。
 - id: C-035
   kind: practice
   statement: Personal Agent 架构把“发现问题”和“允许行动”分开：Goal Engine 先产出 Gap 再让 Planner 生成任务，Policy Engine 依据问题来源、行动档位和风险授权；模型只生成意图，有副作用的动作必须经过 Execution Controller 的准备、预检、提交、验证四阶段并写入 Evidence Ledger。
@@ -932,6 +1020,13 @@ claims:
     published_at: '2026-12-14T22:45:52+08:00'
     role: support
     added_at: '2026-12-17T13:00:15+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:22+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -948,6 +1043,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
     note: 补充了“治理落到系统结构”的插件身份隔离案例：用应用身份与用户授权拆插件，而非在提示词里反复提醒注意安全。
+  - at: '2026-12-18T06:46:22+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: 补充了按职责分层的系统化框架，支持治理从自然语言约束迁移到系统结构的判断。
 - id: C-039
   kind: conclusion
   statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
@@ -970,6 +1069,13 @@ claims:
     published_at: '2026-12-15T21:43:39+08:00'
     role: support
     added_at: '2026-12-17T13:00:13+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:22+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -982,6 +1088,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
     note: 补充了新模型能力提升但停手边界更易失守的证据，支持“关键红线不能靠自然语言规则、应交给确定性系统”的边界。
+  - at: '2026-12-18T06:46:22+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: 补充了 Skill/Workflow 判别三问与高风险审批必须由执行引擎阻断的实践，支持硬边界不能只靠自然语言规则。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1396,6 +1506,213 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
     note: ''
+- id: C-058
+  kind: conclusion
+  statement: 个人 Agent 能否 24 小时在线，主要取决于宿主机是否常开、断电重启后网关能否自动拉起以及错过/中断任务能否正确恢复，而不是模型单次可推理步数。
+  evidence: 文章对比 Hermes 与 OpenAI Persistent Mode 后指出：关闭手机 App/浏览器任务仍在宿主机跑，但笔记本合盖休眠会同时挂起进程与网络；宿主机重启或 Gateway 崩溃时进行中的任务会被标为 unknown 且不会自动重试；macOS LaunchAgent 与 Windows 计划任务都要等用户登录桌面后才启动，Linux 则可用 loginctl enable-linger。
+  confidence: medium
+  scope: 自托管 Hermes Agent；依据官方文档、v1.0.6 源码与社区 issue 推演
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: ''
+- id: C-059
+  kind: conclusion
+  statement: 异步远程审批必须把发送失败、超时、他端已处理定义为显式终态，且等待审批的心跳不能与任务推进心跳复用，否则看门狗会把卡死的调用误判为仍在工作。
+  evidence: 'Hermes 默认 approvals.timeout=300 秒，源码注释 Silence is not consent，超时不计入拒绝次数、定时任务/webhook/异步子 Agent 回合默认直接拒绝。Issue #169610 中旧版 v0.23.6 把超时设为 24 小时，Telegram 限流导致审批消息发送彻底失败，前台分支未抛错关闭门禁；同时工具层每 30 秒打活跃心跳刷新不活跃时间，使 1,800 秒看门狗和重启卡死检测均失效，调用挂了近 23 小时直到重启宿主机。'
+  confidence: high
+  scope: Hermes Agent v0.23.6 的 Telegram 通道实录；同类异步远程审批系统通用
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: ''
+- id: C-060
+  kind: practice
+  statement: 常驻个人 Agent 应按变化而非固定间隔唤醒模型：纯脚本任务零模型调用，脚本预检返回 wakeAgent:false 时不唤醒模型，有回调的事件走 webhook，并按作业设置推理档位、禁止定时任务内再管理定时任务。
+  evidence: 文章算账：每 5 分钟调用一次模型巡检，30 天为 8,640 次推理，单次几千 Token 即可消耗数千万输入 Token。Hermes Cron 提供 no_agent（全程零模型调用）、script + wakeAgent（无变化直接结束，有变化带 context 唤醒）、外部事件 webhook 三条路径，并支持单作业推理档位与在定时任务会话内禁用定时任务管理工具。
+  confidence: medium
+  scope: Hermes Agent Cron 调度能力（官方文档）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: ''
+- id: C-061
+  kind: practice
+  statement: 个人 Agent 开放远程入口时，服务应默认只监听 127.0.0.1、对公网监听配鉴权否则拒绝启动，并通过 Tailscale Serve 或 Cloudflare Tunnel 等加密隧道访问；远程通知预览加密（AES-256-GCM）不等同于系统全链路端到端加密。
+  evidence: Hermes 内置网页服务默认绑定 127.0.0.1:9120 明文 HTTP，文档禁止直接映射公网并提醒不要误用公开的 tailscale funnel；审批推送经 APNs/FCM 中继，宿主机先加密预览正文，手机本地解密，拿不到密钥或锁屏时退回无正文提醒；官方明确加密范围仅限通知预览。
+  confidence: medium
+  scope: Hermes Agent 安全与移动连接文档（v1.0.6）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-17:e8c10557
+    article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    published_at: '2026-12-17T21:57:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+    note: ''
+- id: C-062
+  kind: practice
+  statement: Agent 上下文应按稳定性分层：稳定规则放 System Prompt、可复用方法放 Skill、高频变化事实放 Knowledge、个体状态放 Memory、运行过程放 File 与 State，并遵守处理方法与事实动静分离。
+  evidence: System Prompt 定义身份、目标、基础行为、工具入口与安全边界，当前任务与环境变化按轮追加以保持前缀稳定；Skill 将一类处理方法标准化，产品参数与最新制度留在 Knowledge，避免知识更新牵动 Skill；Memory 记录偏好、历史决策与未完成任务并需召回/更新/衰减/删除；任务进度、生成文件、审批状态进入 File 与 State，而非全部塞进 Memory。
+  confidence: medium
+  scope: 企业级 Agent 上下文与记忆设计
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:22+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:22+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: ''
+- id: C-063
+  kind: viewpoint
+  statement: 能力层工具选型应按复用范围而非概念新旧：单个 Agent 使用的成熟 API 直接接入即可，多个 Agent 需要统一发现/描述/授权时才值得上 MCP；Skill 私有脚本在多个 Skill 复用时再沉淀为共享 CLI。
+  evidence: 文章指出 API、MCP、Script、CLI 没有绝对先进落后：企业已有成熟 API 且只给一个 Agent 用，直接接入通常更简单；多个 Agent 都要调用同一能力并希望统一发现描述授权，MCP 价值才体现；Script 适合 Skill 私有执行，多个 Skill 反复调用再沉淀共享 CLI；没有沙箱和文件系统的环境不能照搬该方案。工具架构不是协议越多越好，而是复用边界越清楚越好。
+  confidence: medium
+  scope: 企业 Agent 工具与 MCP 选型
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:22+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:22+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: ''
+- id: C-064
+  kind: conclusion
+  statement: Multi-Agent 不应作为架构先进性的默认目标：只有需要上下文隔离、真正并行或独立角色/不同模型三类信号出现时才拆分，且 Sub-Agent 必须返回结论、证据、状态与失败原因的结果契约，而不是把完整执行过程倒回主上下文。
+  evidence: 文章指出 Agent 数量增加会带来上下文割裂、状态同步、结果合并与成本控制问题：步骤高度耦合时单 Agent 加多 Skill 更连贯；子任务翻大量文件日志而主 Agent 只关心结论适合 Sub-Agent；串行任务强拆只增通信成本；生成与评审、方案与反方、代码与测试等独立角色可用 Multi-Agent；拆分后必须定义结果契约。以财报分析为例，仅两三份财报时单 Agent 已足够。
+  confidence: medium
+  scope: 企业 Agent 协同架构设计
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-15:c191bf58
+    article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    published_at: '2026-12-15T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:22+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:22+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+    note: ''
+- id: C-065
+  kind: data
+  statement: 小增量训练下把学习信号定义在模型自身输出上的在线自蒸馏（OPSD）比模仿固定文本的 SFT/DPO 更稳定：同等修复样本与预算下 SFT 训练中崩溃，DPO 模拟通过率仅 15.1%，OPSD 达 94.1%、Bad Case 1.97%、综合分 96.07。
+  evidence: 消融实验从上一版模型出发、使用相同修复样本与训练预算：SFT 逐渐失稳不断输出工具调用被冒烟测试拦下；DPO 第一轮就把会话转给人工，模拟通过率 15.1%、综合分 56.61；OPSD 94.1% 通过率、1.97% Bad Case、96.07 综合分。OPSD 部署配置为截断到 Teacher 前 K=32 个 Token 的 Forward KL 加每 Token 零下限；Teacher 为本轮冻结模型副本，附加失败位置/当时 SOP/验证修复作为特权信息，梯度只更新 Student。
+  confidence: medium
+  scope: CARE 的消融实验与 OPSD 配置对比；仅尝试两个 K 值，不能推断 K 越小越好
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:24+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:24+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: ''
+- id: C-066
+  kind: conclusion
+  statement: 多版本 SOP 混合训练的目标是让模型学会“遵循输入里的那版策略”而非背住最新规则，但旧版 SOP 下是否仍照做尚未验证，训练混合多版本的收益目前只是推断。
+  evidence: 失败发生在不同时间，Skill/SOP 可能已修订，CARE 有意保留混合：好样本标准不是 SOP 最新，而是修复遵循了输入里的那版 SOP，旧策略样本不丢弃也不改写；归因诊断也以事发时 Skill/SOP 为准。作者在不足中明确：评估只覆盖当前 SOP，给模型旧版 SOP 是否照做尚无实验，混合多版本的好处目前只是推断。
+  confidence: medium
+  scope: CARE 训练数据构造与作者自述局限
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-16:a215f597
+    article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    published_at: '2026-12-16T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:24+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:24+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -1804,3 +2121,113 @@ changelog:
     targets:
     - C-005
   analysis_hash: sha256:0eb59f07e1e38dde9f95bdb5bf9795af93f1ebda44288ba08120d4f76e4d9f26
+- at: '2026-12-18T06:46:20+08:00'
+  article_uid: jiagoux:2026-12-17:e8c10557
+  account: jiagoux
+  title: Hermes Agent 上手机了，如何让你的个人 Agent 24 小时在线？
+  article: accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-034
+  - key: c2
+    relation: new
+    claim_id: C-058
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-059
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-020
+  - key: c5
+    relation: new
+    claim_id: C-060
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-061
+    targets: []
+  analysis_hash: sha256:a2da891b2ce6f66cc27d26fd6e1a346f717e24108977e68c8454fe9fdcc4157b
+- at: '2026-12-18T06:46:22+08:00'
+  article_uid: beautyarch:2026-12-15:c191bf58
+  account: beautyarch
+  title: Agent 架构设计与落地实践
+  article: accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+  - key: c2
+    relation: new
+    claim_id: C-062
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-039
+  - key: c4
+    relation: new
+    claim_id: C-063
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-064
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-031
+  - key: c7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-023
+  analysis_hash: sha256:24393c3b0999e309f8eba2454f9b955ddcdc32725e97c1665e9775711dd5f210
+- at: '2026-12-18T06:46:24+08:00'
+  article_uid: beautyarch:2026-12-16:a215f597
+  account: beautyarch
+  title: 智能客服 Agent 的 RSI 架构实战
+  article: accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-024
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-025
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+  - key: c4
+    relation: new
+    claim_id: C-065
+    targets: []
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-023
+  - key: c6
+    relation: new
+    claim_id: C-066
+    targets: []
+  analysis_hash: sha256:ecb5dcea7e05f972a7e158a704f8065c1e96961c24ac5d980ecc8082f6c70cb1

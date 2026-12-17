@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 66
-updated_at: '2026-12-16T00:20:59+08:00'
+next_claim_number: 71
+updated_at: '2026-12-18T06:46:18+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -341,6 +341,13 @@ claims:
     published_at: '2026-06-21T17:40:35+08:00'
     role: origin
     added_at: '2026-12-16T00:07:50+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:18+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -349,6 +356,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-21-dolphin07-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md
     note: ''
+  - at: '2026-12-18T06:46:18+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: 补充了“生成者自写测试无法自证”的量化证据与 holdout 验收实践，支持独立 Eval 闸门结论。
 - id: C-016
   kind: viewpoint
   statement: Prompt、Context、Harness、Loop 是不同层次：Prompt 是本次怎么说，Context 是开始前知道什么，Harness 是运行边界，Loop 是失败后如何看见反馈、修复、再验证以及何时停止；Loop Engineering 不等于让 Agent 多跑几轮。
@@ -594,6 +605,13 @@ claims:
     published_at: '2026-07-02T19:45:00+08:00'
     role: origin
     added_at: '2026-12-16T00:07:54+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:18+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -602,6 +620,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
     note: ''
+  - at: '2026-12-18T06:46:18+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: 补充了“评分器本身也需独立验证、评测环境需防泄题与防 mock 造假”的一手案例。
 - id: C-027
   kind: conclusion
   statement: 个人 AI 提效抬高能力上限，团队交付由行为下限决定；团队想稳定提效，应把默认流程与硬边界放进 Agent 的工作环境（如 Cursor Agent Window 插件）而非只分发 Prompt/Skill；插件六类组件分别锁定不同不确定性：Rules 自动介入、Commands 稳定入口、Skills 复用方法、Subagents 独立评审、Hooks 确定性命中边界、MCP 读写真实工具与状态。
@@ -778,6 +800,13 @@ claims:
     published_at: '2026-12-01T19:17:01+08:00'
     role: origin
     added_at: '2026-12-16T00:07:58+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: support
+    added_at: '2026-12-18T06:46:18+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -786,6 +815,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
     note: ''
+  - at: '2026-12-18T06:46:18+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: 补充了把 Guidance 沉淀为确定性 Gate 的具体机制（人工逃逸指标 + 脚本固化 + 文档预算）。
 - id: C-035
   kind: viewpoint
   statement: 企业要复制的不是高手某次成功路径或 Prompt，而是其在不同场景选择研发路径的判断依据；Harness 需同时具备 Exploration（允许工程师在边界内探索新 Agent/上下文/策略/验证方法）与 Reuse（把验证过的能力沉淀复用）。评价 Harness 不应只看 AI Coding 覆盖率、平台使用率和 Workflow 执行率。
@@ -1499,6 +1532,121 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-05-dolphin07-企业级-coding-harness-如何落地-从核心工程机制到架构决策-bd992dd5.md
     note: ''
+- id: C-066
+  kind: conclusion
+  statement: 多开几个 AI 做交叉验收不能替代独立标准答案：三 AI 投票在 277 次运行中只抓出约 5% 的代码错误且约一半误报，需求清单裁判只抓出 26 个计划错误中的 1 个；串行 AI 审查还存在不对称放行级联，首位批准后第二位推翻比例为 0%。
+  evidence: 277 次无答案评分运行中，三 AI 投票检出约 5% 代码错误、约一半误报；需求清单裁判 26 个计划错误抓出 1 个，报出问题约五分之一为真。720 次编程对照中第二模型做规格抽查后，未标出需求失败率由 5.1% 升至 6.8%。FlowBench-100 的 90 轮模拟中 11 组默认串行配置均出现不对称放行级联：1 号位拒绝时 2 号位异议最高 69%，1 号位批准时推翻率 0%；旧代小模型在前、前沿模型在后时漏放 42.4%（106/250）。
+  confidence: high
+  scope: Google Cloud 277 次无答案评分、720 次编程对照与 FlowBench-100 模拟（9,000 份合约、18,000 次决策）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:18+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
+- id: C-067
+  kind: practice
+  statement: 用变异测试或临时撤销修复来验证测试是否真有效，比在提示词里要求 AI 认真查边界更可靠：将变异测试接入构建后弱测试缺口下降 14%（p=0.008，6 个任务中 5 个胜出）。
+  evidence: 72 次提示词对照（每组 24 次）中，Agent 总结宣称检查 304 个边界条件，后台日志显示实际只跑过约 37 个，设计阶段结束后回头重读原始需求为 0/24。720 次试验（5 天、4 组配置）中把变异测试接在构建后、漏网变异打回 Agent 最多补写两轮测试，最终用未见新变异考核，弱测试缺口下降 14%，代码质量未下降。与 Simon Willison 推行的 Red/green TDD 一致。
+  confidence: high
+  scope: Google Cloud 720 次试验；降 14% 收益仅在 6 个任务上跑出，尚未在全部公开 SWE-bench 任务复现
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:18+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
+- id: C-068
+  kind: conclusion
+  statement: 计划或需求在写代码前走样会贯穿整条链路：执行计划被改错一行时 12 次运行有 10 次照错写到底，矛盾需求下 24 次运行有 20 次把错需求写进代码，而原始需求明明就在同工作区却极少被回读；必须保留阶段快照并核对原始需求。
+  evidence: Google 受控埋雷实验：篡改执行计划一行，12 次中 10 次照错执行；模拟客户给矛盾需求，24 次中 20 次写入代码；原始需求文件就在工作区目录但 Agent 进入计划与编码后几乎不回头对照。团队保留每阶段文档、单测和 Git 快照，Inspector 顺历史提交倒查，定位出 10/10 篡改计划与 6/12 矛盾需求。
+  confidence: high
+  scope: Google Cloud 受控埋雷实验；对“换措辞微调需求”仍会看走眼
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:18+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
+- id: C-069
+  kind: data
+  statement: 单纯增加同质 Worker 不能提升多 Agent 交付可靠性，只有分工、独立审查、变异测试与落盘外部记忆逐层补上，才把 12 类注入故障的拦截率从 0/12 提升到 12/12。
+  evidence: 150 次受控构建（场景 S0–S5，12 个注入故障、255 项隐藏检查）：S0 与 S1b/S1c（4/20 个同配置 Worker）均为 207/255、拦截 0/12；S2a/S2b 差异化角色+客户问答+任务图修复为 216–219/255、拦截 2–3/12；S3b 加跨档位审查 243/255、8/12；S4 加强制规格审查与变异测试 243/255、9/12；S5 加落盘三层结构化知识包 255/255、12/12，扛住全部 3/3 中途上下文压缩故障。另 26 小时对照中，三 Agent 开放群聊无任务图产出 0 个可运行版本，单编排器管层级子 Agent 24 小时上线。
+  confidence: medium
+  scope: Google Cloud Swarm Coordinator 150 次受控构建；S2a/S2b 样本较小，多层变量同步变化，不能归因单一组件
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:18+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
+- id: C-070
+  kind: practice
+  statement: 老仓库主干本来有红灯时，可用单向棘轮门禁只检查原本通过的测试是否变红或消失，从而拦新回归、防删测试，又不被历史红灯卡死。
+  evidence: Google 团队起初要求主干全绿，结果 Agent 被历史待实现功能的红灯卡住；后改为任务开局记录 baseline_passing 名单，合并前只查原本绿着的用例是否变红或从测试输出消失，既防新改动破坏老功能也堵住 Agent 删测试过关。
+  confidence: high
+  scope: Swarm Coordinator v0.6.2 的 Ratchet Merge Gate 设计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-13:258de472
+    article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    published_at: '2026-12-13T22:21:00+08:00'
+    role: origin
+    added_at: '2026-12-18T06:46:18+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-18T06:46:18+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -1928,3 +2076,46 @@ changelog:
     claim_id: C-065
     targets: []
   analysis_hash: sha256:2eb664cbc6b843924e1d12aa8fe7ad5b9c10d264281c02073616a8764edecc54
+- at: '2026-12-18T06:46:18+08:00'
+  article_uid: jiagoux:2026-12-13:258de472
+  account: jiagoux
+  title: Google 的 1,300 次实验：AI 自测全绿，真就能放心交付吗？
+  article: accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-015
+  - key: c2
+    relation: new
+    claim_id: C-066
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-067
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-068
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-069
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-070
+    targets: []
+  - key: c7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-034
+  - key: c8
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+  analysis_hash: sha256:9f8237d803b30c0b9193d3dd8db17cbb3ef854329cd65000cf9f94fe8e475ce6
