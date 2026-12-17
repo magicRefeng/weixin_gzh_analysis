@@ -176,6 +176,12 @@ def find_review(data: dict[str, Any]) -> dict[str, Any]:
     return {}
 
 
+def extract_published_from_html(html: str) -> str:
+    """从微信文章页 HTML 的 var ct 提取发布时间。"""
+    match = re.search(r"\bvar\s+ct\s*=\s*['\"]?(\d{9,13})", html)
+    return normalize_ts(match.group(1)) if match else ""
+
+
 def normalize_ts(value: Any) -> str:
     """Unix 秒/毫秒 → 带 +08:00 的 ISO 字符串；无法解析返回空串。"""
     if isinstance(value, bool) or value in (None, ""):
@@ -406,15 +412,17 @@ def collect_one(root: Path, slug: str, book_id: str, cookie: str, *, max_items: 
             result["skipped"].append({"title": title, "reason": "已归档", "url": normalized})
             continue
 
-        published = normalize_ts(review.get("createTime") or mp_info.get("time"))
-        if not published:
-            result["skipped"].append({"title": title, "reason": "缺少有效发布时间", "url": normalized})
-            continue
-
+        # cover 接口通常不带时间；先取正文 HTML，再从 var ct 兜底解析。
         raw_html = http_get("/web/mp/content", {"reviewId": review_id}, cookie)
         payload = api_payload(raw_html)
         if payload:
             check_api_error(payload)
+        published = normalize_ts(review.get("createTime") or mp_info.get("time"))
+        if not published:
+            published = extract_published_from_html(raw_html)
+        if not published:
+            result["skipped"].append({"title": title, "reason": "缺少有效发布时间", "url": normalized})
+            continue
         body = html_to_markdown(raw_html)
         if len(body) < MIN_BODY_CHARS:
             result["skipped"].append({

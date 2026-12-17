@@ -250,7 +250,7 @@ REPO="$PWD/weixin_gzh_analysis"
 | --- | --- | --- |
 | `GET /api/mp/cover?bookId=` | 最新一篇的 reviewId / 标题 / 封面 | 默认主路径，稳定 |
 | `GET /web/mp/articles?bookId=&offset=0` | 文章列表 | 可选 `--use-list`；部分 Cookie 返回 `-2041`，脚本自动回退 cover |
-| `GET /web/mp/content?reviewId=` | 正文 HTML | 提取 `#js_content`（回退 `rich_media_content`），转 Markdown |
+| `GET /web/mp/content?reviewId=` | 正文 HTML | 提取 `#js_content`（回退 `rich_media_content`），转 Markdown；`cover` 不含发布时间时从页面 `var ct` 兜底解析 |
 | `GET /web/shelf/bookIds` | 检查登录态 | 排查用，不在采集路径 |
 
 - `bookId = MP_WXS_<__biz 的 base64 解码>`（如 `MzAwNjQwNzU2NQ==` → `MP_WXS_3006407565`）；脚本从 `KNOWN_BIZ` 按 slug 推导，或由 `--biz` / `--book-id` 显式指定。

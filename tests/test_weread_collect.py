@@ -17,6 +17,7 @@ from weread_collect import (  # noqa: E402
     biz_to_book_id,
     check_api_error,
     extract_div,
+    extract_published_from_html,
     find_review,
     html_to_markdown,
     normalize_ts,
@@ -98,6 +99,13 @@ class TimestampTests(unittest.TestCase):
         self.assertEqual(normalize_ts("bad"), "")
         self.assertEqual(normalize_ts(None), "")
         self.assertEqual(normalize_ts(123), "")
+
+    def test_extract_published_from_html(self) -> None:
+        self.assertEqual(
+            extract_published_from_html("<script>var ct = '1797388200';</script>"),
+            normalize_ts(1797388200),
+        )
+        self.assertEqual(extract_published_from_html("<html>无时间字段</html>"), "")
 
 
 class HtmlTests(unittest.TestCase):
