@@ -16,6 +16,6 @@
 | bytedancetech | 字节跳动技术团队 | 待核实 | active | 基础架构、算法工程、AI 应用与工程实践 | weekly | 首批建议清单，按需调整 |
 | meituantech | 美团技术团队 | 待核实 | active | 工程架构、算法、研发效能与 AI 实践 | weekly | 首批建议清单，按需调整 |
 | jiagoux | 架构师 | JiaGouX | active | Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构 | daily | 截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检 |
-| dolphin07 | dolphin07 | gh_0129e2e918c8 | active | 企业级 Coding Harness / Spec Coding、AI Native 研发管理与组织变革、Dynamic Harness、Context/Skills/Verification 工程、Nexum 实践 | 每周 3–5 次 | 截至 2026-12-15：以 Coding Harness / Spec Coding 长文与手册连载为主，按系列跟进 |
+| dolphin07 | dolphin07 | gh_0129e2e918c8 | active | 企业级 Coding Harness / Spec Coding、AI Native 研发管理与组织变革、Dynamic Harness、Context/Skills/Verification 工程、Nexum 实践 | daily | 截至 2026-12-17：以 Coding Harness / Spec Coding 长文与手册连载为主，按系列每日跟进 |
 | beautyarch | 玄姐聊 AGI | beautyArch | active | 企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发 | daily | 截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检 |
 <!-- ACCOUNTS:END -->
