@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 51
-updated_at: '2026-12-17T06:36:47+08:00'
+next_claim_number: 58
+updated_at: '2026-12-17T13:00:15+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -111,6 +111,13 @@ claims:
     published_at: '2026-12-08T18:28:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:39+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -119,6 +126,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-08-bytedancetech-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md
     note: ''
+  - at: '2026-12-17T13:00:15+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    note: 补充了工具定义与工具指南同样受上下文规模约束的证据，按需加载不仅适用于项目文档，也适用于外部工具目录。
 - id: C-006
   kind: conclusion
   statement: 只靠开放协议不足以支撑企业协作：Agent Plugins 1.0 目前未包含 hooks，自动记忆流转存在规范空白；团队场景还需要多租户隔离、个人记忆隔离和目录级权限管理。
@@ -672,6 +683,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:32:45+08:00'
     source_kind: mirror
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -680,6 +698,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
     note: ''
+  - at: '2026-12-17T13:00:15+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    note: 补充了运行时恢复与业务状态提交分离的具体实现：运行日志丢失可恢复执行现场，但外部事务/幂等仍归业务后端。
 - id: C-030
   kind: conclusion
   statement: 生产级 Agent Protocol 的最小稳定表达集包括 Thread/Session、Run/Task、Step、Event、Artifact、Checkpoint 六类对象，配合 stream/interrupt/resume/cancel/retry 等生命周期操作；它们比任何具体框架 API 更稳定，分别回答长期任务、执行、步骤、进展、产物和恢复问题。
@@ -862,6 +884,13 @@ claims:
     published_at: '2026-07-26T10:50:28+08:00'
     role: origin
     added_at: '2026-12-16T00:07:56+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -870,6 +899,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
     note: ''
+  - at: '2026-12-17T13:00:13+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: 补充了“决策债务”的成本机制证据：成本主要落在规则触发的动作与推理步数，而非输入文件字数。
 - id: C-038
   kind: conclusion
   statement: AI Agent 治理正从自然语言文字约束迁移到系统结构：按“模型可自行判断 / 按需加载 / 必须由系统强制”分工，身份与通用边界放 System Prompt，仓库用途与不可推断约束放 CLAUDE.md/AGENTS.md，流程知识放 Skills 按需触发，当前任务材料放 References，权限/审批/测试放 Harness；能用接口状态机表达的边界不应写成长篇说明。
@@ -885,6 +918,20 @@ claims:
     published_at: '2026-07-26T10:50:28+08:00'
     role: origin
     added_at: '2026-12-16T00:07:56+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:13+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -893,6 +940,14 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
     note: ''
+  - at: '2026-12-17T13:00:13+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: 补充了规则分层归宿与准入/退出机制的实例：治理应从堆叠自然语言转向按职责迁移到 Skills、权限、CI 等系统结构。
+  - at: '2026-12-17T13:00:15+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    note: 补充了“治理落到系统结构”的插件身份隔离案例：用应用身份与用户授权拆插件，而非在提示词里反复提醒注意安全。
 - id: C-039
   kind: conclusion
   statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
@@ -908,6 +963,13 @@ claims:
     published_at: '2026-07-26T10:50:28+08:00'
     role: origin
     added_at: '2026-12-16T00:07:56+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: support
+    added_at: '2026-12-17T13:00:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -916,6 +978,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md
     note: ''
+  - at: '2026-12-17T13:00:13+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: 补充了新模型能力提升但停手边界更易失守的证据，支持“关键红线不能靠自然语言规则、应交给确定性系统”的边界。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1168,6 +1234,167 @@ claims:
   - at: '2026-12-17T06:36:47+08:00'
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md
+    note: ''
+- id: C-051
+  kind: data
+  statement: 自动生成的 AGENTS.md 在 SWE-bench Lite 与 CTXbench 上未显著提高解决率，却平均增加约 20%–23% 成本；开发者维护的文件在 CTXbench 上相对无文件仅提高 2.4%（p=0.21，不显著），成本最高增加 19%。
+  evidence: ETH Zurich 团队（arXiv:2602.11988v3）横测 Claude Code（Sonnet-4.5）、Codex（GPT-5.2、GPT-5.1 Mini）与 Qwen Code（Qwen3-30B-Coder）：SWE-bench 自动生成 vs 无文件解决率 -0.5%（p=0.87）、成本 +20%；CTXbench 自动生成 -2%（p=0.37）、成本 +23%；CTXbench 开发者维护 +2.4%（p=0.21）、成本最高 +19%。
+  confidence: high
+  scope: arXiv:2602.11988v3（2026-09-29 v3），SWE-bench Lite 与 CTXbench，上述三个 Coding Agent 与模型
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:13+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: ''
+- id: C-052
+  kind: data
+  statement: 在 OpenAI Codex（gpt-5.2-codex）的 10 个仓库、124 个 PR 上，提供 AGENTS.md 使运行时间均值缩短 20.27%、中位数缩短 28.64%，输出 Token 均值减少 20.08%、中位数减少 16.58%。
+  evidence: Jai Lal Lulla 等（arXiv:2601.20404v1）对比有无 AGENTS.md：运行时间均值 162.94 秒→129.91 秒、中位数 98.57 秒→70.34 秒；输出 Token 均值 5,744.81→4,591.46、中位数 2,925→2,440。作者仅随机抽查 50 个 PR 做人工合理性检查，未对全部 124 个任务跑完整功能通过率验证。
+  confidence: medium
+  scope: arXiv:2601.20404v1，10 个仓库、124 个 GitHub PR，gpt-5.2-codex，仅验证速度未全面验证通过率
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:13+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: ''
+- id: C-053
+  kind: practice
+  statement: 模型升级后瘦身 AGENTS.md 可用四步对照法：先让新模型只审查不改文件，再用旧故障任务或高频真实任务统一验收标准，固定代码/模型/推理设置并隔离全局与子目录规则后一次只改一条规则（条件允许做新旧模型×原精简规则 2×2 对照），最后同时记录验收结果与耗时、Token、工具调用数等开销。
+  evidence: 文章给出四步：1）审查暂不修改，保留所有显式审批与安全边界；2）用旧题统一验收标准，验收条件写进所有对照组的任务说明；3）固定提交、模型版本、推理设置和启动目录，隔离 ~/.codex/AGENTS.md 与 AGENTS.override.md，先挑一条最耗时规则替换对照；4）把耗时、输入/输出/缓存 Token、工具调用次数、读取文件数和改动范围记在同一张表。作者说明这是基于现有研究与 11 月实操的推演，尚未跨多代模型实际跑完。
+  confidence: medium
+  scope: 作者基于两篇论文与 2026-11 实操推演，尚无跨多代模型的完整对照结果
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:13+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: ''
+- id: C-054
+  kind: fact
+  statement: Codex 会把从全局配置到当前工作目录的 AGENTS.md 逐层拼接并共用默认 32 KiB 容量桶（project_doc_max_bytes），超出后按字节截断，过长的根手册会挤掉更深子目录的规则；会话中途修改规则时只在对话末尾追加“新指令覆盖旧指令”，旧规则仍留在历史中。
+  evidence: 作者核对 openai/codex 仓库提交 c0c230e673 的实现：每层优先读 AGENTS.override.md，未受信任仓库跳过；所有层级共用一个默认 32 KiB 的 project_doc_max_bytes；中途切目录或改规则的声明为“新提供的指令替换此前所有指令”。同时提到 Claude Code 压缩后会把静态文件重新装回，并附带“未必与当前任务相关可忽略”的隐藏提醒。
+  confidence: medium
+  scope: openai/codex 提交 c0c230e673 与 Claude Code 2026-09 观察，具体实现可能随版本变化
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-15:ae84c32c
+    article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    published_at: '2026-12-15T21:43:39+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:13+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+    note: ''
+- id: C-055
+  kind: conclusion
+  statement: DeepSeek Harness 0.3 将 Computer Use 拆成不带模型适配器的独立 MCP 服务（dsh --profile cua-mcp），向外部模型只提供操作说明、运行本机脚本、重置环境三个接口；本机侧作为有状态会话守门员负责同连接脚本排队、运行期清理与资源生命周期，不发起模型推理。
+  evidence: 文章描述 RC2 新增 dsh --profile cua-mcp：拔掉模型把本机驱动暴露给 Claude Code、Cursor、VS Code、Codex；因 macOS 版操作说明书约一万三千字会被 4000 字左右的工具描述截断，故拆成单独接口按需发全文，让模型把操作写进同一段本机脚本在持久环境执行；本机服务按连接排队脚本，只负责资源和生命周期，重置环境可插队叫停，另有中断后清理按键、断连清理及按键未清干净时拦截新脚本的测试。
+  confidence: medium
+  scope: DeepSeek Harness 0.3.0-rc.2 的 Computer Use 设计与源码测试（部分用例跑在模拟驱动上）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:15+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    note: ''
+- id: C-056
+  kind: data
+  statement: 截至 2026 年 11 月 4 日的官方 API 口径，DeepSeek Harness 日活 154 万、日消耗约 92 万亿 Token、第三方插件约 3.5 万个，约 60% 的活跃用户装过或自己写过插件；团队公开目标是成为“Agent 时代的操作系统”。
+  evidence: 文章引用 DeepSeek 团队 11 月 8 日插件社区长文的数据（截至 11 月 4 日官方 API 口径）：日活 154 万、日消耗约 92 万亿 Token、第三方插件约 3.5 万个、约 60% 活跃用户装过或写过插件；并称 8 月 13 日发 v0.1、9 月底上线桌面端，团队希望 DSH 成为“Agent 时代的操作系统”。
+  confidence: low
+  scope: DeepSeek 团队自报的官方 API 口径，未经第三方审计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:15+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    note: ''
+- id: C-057
+  kind: conclusion
+  statement: 重型插件底座在扩展为通用 Agent 工作台的同时会付出两类代价：底层快速演进带来破坏性升级适配成本（0.3 涉及 Node 24、底层内核与 Agent/会话接口调整），长任务和多插件运行又会产生很大的输入 Token 吞吐并依赖便宜且高命中的缓存；0.3 的时间线、续跑、群聊机器人仍处实验阶段。
+  evidence: 文章引用 Hacker News 与 Reddit 重度用户讨论：0.3 破坏性调整使私有插件需跟随迁移；长任务和多插件输入 Token 吞吐很大，吃便宜且高命中缓存；并说明 0.3 仍是预发布候选版，时间线、续跑、群聊机器人均为实验性能力，离跨设备常驻与安全隔离还有距离。
+  confidence: medium
+  scope: DSH 0.3 RC 阶段与社区讨论，非大规模生产统计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-14:200026c6
+    article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+    published_at: '2026-12-14T22:45:52+08:00'
+    role: origin
+    added_at: '2026-12-17T13:00:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-17T13:00:15+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
@@ -1503,3 +1730,77 @@ changelog:
     claim_id: C-050
     targets: []
   analysis_hash: sha256:41a9a4fc9139f9297bc84c66976876441de62e93ea7477a8dc9a719b1c33f93c
+- at: '2026-12-17T13:00:13+08:00'
+  article_uid: jiagoux:2026-12-15:ae84c32c
+  account: jiagoux
+  title: 模型升级了，你的 AGENTS.md 可能也该改了
+  article: accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-051
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-037
+  - key: c3
+    relation: new
+    claim_id: C-052
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-039
+  - key: c5
+    relation: new
+    claim_id: C-053
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+  - key: c7
+    relation: new
+    claim_id: C-054
+    targets: []
+  analysis_hash: sha256:8ad5cf9cdbf495ebe5aa9abcd6b5c7c9efb37f186cd4257ba140a582eb3371ba
+- at: '2026-12-17T13:00:15+08:00'
+  article_uid: jiagoux:2026-12-14:200026c6
+  account: jiagoux
+  title: DeepSeek 不只是做 AI Coding，它正在造自己的 Agent 工作台
+  article: accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-055
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-029
+  - key: c4
+    relation: new
+    claim_id: C-056
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-057
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-005
+  analysis_hash: sha256:0eb59f07e1e38dde9f95bdb5bf9795af93f1ebda44288ba08120d4f76e4d9f26
