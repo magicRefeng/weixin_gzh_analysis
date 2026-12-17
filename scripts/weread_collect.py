@@ -8,6 +8,8 @@
 安全与边界（重要）：
 - Cookie 只从环境变量 WEREAD_COOKIE（或 WEREAD_COOKIE_FILE 指向的仓库外文件）
   读取，绝不写入仓库、日志或报告；脚本任何输出都不会打印 Cookie。
+- 默认采集前调用 /web/login/renewal 续期；文件来源且续期成功时原子写回（600），
+  环境变量来源只在本次进程内使用新值，不落盘。
 - 本脚本不编造正文/标题/时间：拿不到完整正文或发布时间就跳过该篇并记录原因。
 - 命中风控/登录错误码（-2010/-2012/-2041/-2042/-2014）立即停止，不重试、不绕过。
 - 严格限频；只做增量（已归档 source_url 不再写）。
@@ -30,12 +32,14 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
 from html.parser import HTMLParser
+from http.cookies import SimpleCookie
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -61,6 +65,9 @@ HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Referer": "https://weread.qq.com/",
 }
+
+RENEW_PATH = "/web/login/renewal"
+RENEW_PAYLOAD = {"rq": "%2Fweb%2Fbook%2Fread", "ql": False}
 
 # 风控 / 登录态错误码：命中即停，不重试
 AUTH_ERRORS = {
@@ -327,6 +334,126 @@ def load_cookie(cookie_env: str, file_env: str) -> str:
     return cookie
 
 
+def resolve_cookie_file(cookie_env: str, file_env: str) -> Path | None:
+    """返回实际被读取的仓库外 Cookie 文件；环境变量优先时不改写文件。"""
+    if os.environ.get(cookie_env, "").strip():
+        return None
+    raw = os.environ.get(file_env, "").strip()
+    if not raw:
+        return None
+    path = Path(raw).expanduser()
+    return path if path.is_file() else None
+
+
+def parse_cookie_header(cookie: str) -> dict[str, str]:
+    """把 Cookie 请求头解析为有序字典；值中的等号原样保留。"""
+    parsed: dict[str, str] = {}
+    for part in cookie.split(";"):
+        name, sep, value = part.strip().partition("=")
+        if sep and name:
+            parsed[name] = value.strip()
+    return parsed
+
+
+def format_cookie_header(cookies: dict[str, str]) -> str:
+    return "; ".join(f"{name}={value}" for name, value in cookies.items())
+
+
+def merge_set_cookie(cookie: str, set_cookie_headers: Iterable[str]) -> tuple[str, list[str]]:
+    """合并服务端 Set-Cookie；忽略删除项，返回新请求头与被更新的字段名。"""
+    cookies = parse_cookie_header(cookie)
+    updated: list[str] = []
+    for header in set_cookie_headers:
+        if not header:
+            continue
+        jar = SimpleCookie()
+        try:
+            jar.load(header)
+        except Exception:  # noqa: BLE001 - 单条畸形 Cookie 不影响其他字段
+            continue
+        for name, morsel in jar.items():
+            value = (morsel.value or "").strip()
+            max_age = (morsel["max-age"] or "").strip()
+            if not value or max_age == "0":
+                continue
+            if cookies.get(name) != value:
+                cookies[name] = value
+                if name not in updated:
+                    updated.append(name)
+    return format_cookie_header(cookies), updated
+
+
+def persist_cookie_file(path: Path, cookie: str) -> None:
+    """原子更新仓库外 Cookie 文件，权限固定为 600；不记录内容。"""
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    tmp_name = ""
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", delete=False,
+        ) as handle:
+            tmp_name = handle.name
+            os.chmod(tmp_name, 0o600)
+            handle.write(cookie.strip() + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, path)
+        os.chmod(path, 0o600)
+    finally:
+        if tmp_name and os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+
+
+def renew_cookie(cookie: str, timeout: int = 25) -> tuple[str, dict[str, Any]]:
+    """调用微信读书 renewal，仅在 succ=1 且收到新 wr_skey 时返回新 Cookie。"""
+    payload = json.dumps(RENEW_PAYLOAD, separators=(",", ":")).encode("utf-8")
+    headers = {
+        **HEADERS,
+        "Origin": BASE,
+        "Referer": BASE + "/",
+        "Content-Type": "application/json;charset=UTF-8",
+        "Cookie": cookie,
+    }
+    request = urllib.request.Request(BASE + RENEW_PATH, data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw = response.read().decode("utf-8", "replace")
+            set_cookie_headers = response.headers.get_all("Set-Cookie", []) or []
+            ticket_present = bool(response.headers.get("x-wr-ticket"))
+            wrpa_present = bool(response.headers.get("x-wrpa-0"))
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            raise AuthError(f"会话续期 HTTP {exc.code}：登录态失效或被拒绝") from exc
+        raise CollectError(f"会话续期 HTTP {exc.code}") from exc
+    except urllib.error.URLError as exc:
+        raise CollectError(f"会话续期网络请求失败：{exc.reason}") from exc
+
+    data = api_payload(raw)
+    if not data:
+        raise CollectError("会话续期返回非 JSON 响应")
+    check_api_error(data)
+    if data.get("succ") not in (1, "1", True):
+        raise AuthError("会话续期未返回 succ=1，保留原 Cookie")
+
+    refreshed, updated = merge_set_cookie(cookie, set_cookie_headers)
+    before = parse_cookie_header(cookie)
+    after = parse_cookie_header(refreshed)
+    if "wr_skey" not in updated or not after.get("wr_skey"):
+        raise AuthError("会话续期响应没有新的 wr_skey，保留原 Cookie")
+    if after.get("wr_vid") != before.get("wr_vid"):
+        raise AuthError("会话续期后 wr_vid 发生变化，保留原 Cookie")
+
+    return refreshed, {
+        "attempted": True,
+        "renewed": True,
+        "updated_cookies": updated,
+        "wr_skey_changed": after.get("wr_skey") != before.get("wr_skey"),
+        "ticket_present": ticket_present,
+        "wrpa_present": wrpa_present,
+        "persisted": False,
+    }
+
+
 def http_get(path: str, params: dict[str, str], cookie: str, timeout: int = 25) -> str:
     url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={**HEADERS, "Cookie": cookie})
@@ -506,6 +633,12 @@ def self_test() -> None:
             pass
         else:
             raise AssertionError(f"错误码 {code} 应触发 AuthError")
+    original = "wr_vid=123; wr_skey=old; wr_rt=refresh%3Dvalue"
+    merged, updated = merge_set_cookie(original, ["wr_skey=new; Path=/; HttpOnly"])
+    assert updated == ["wr_skey"], updated
+    assert parse_cookie_header(merged) == {
+        "wr_vid": "123", "wr_skey": "new", "wr_rt": "refresh%3Dvalue",
+    }
     print("weread_collect self-test: OK")
 
 
@@ -520,6 +653,15 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="只报告不写文件")
     parser.add_argument("--cookie-env", default="WEREAD_COOKIE", help="Cookie 环境变量名")
     parser.add_argument("--cookie-file-env", default="WEREAD_COOKIE_FILE", help="Cookie 文件路径环境变量名")
+    renew_group = parser.add_mutually_exclusive_group()
+    renew_group.add_argument("--renew", dest="renew", action="store_true", help="采集前续期（默认）")
+    renew_group.add_argument("--no-renew", dest="renew", action="store_false", help="跳过采集前续期")
+    persist_group = parser.add_mutually_exclusive_group()
+    persist_group.add_argument("--persist-cookie", dest="persist_cookie", action="store_true",
+                               help="续期后写回仓库外 Cookie 文件（默认，文件来源时）")
+    persist_group.add_argument("--no-persist-cookie", dest="persist_cookie", action="store_false",
+                               help="续期结果只在本次进程内使用")
+    parser.set_defaults(renew=True, persist_cookie=True)
     parser.add_argument("--self-test", action="store_true", help="运行内置纯函数自检（无需网络）")
     args = parser.parse_args()
 
@@ -529,13 +671,32 @@ def main() -> int:
     if not args.slug:
         parser.error("缺少 --slug（或使用 --self-test）")
 
-    report: dict[str, Any] = {"dry_run": args.dry_run, "accounts": []}
+    report: dict[str, Any] = {"dry_run": args.dry_run, "accounts": [], "renewal": {
+        "attempted": False, "renewed": False, "persisted": False,
+    }}
     try:
         cookie = load_cookie(args.cookie_env, args.cookie_file_env)
+        cookie_file = resolve_cookie_file(args.cookie_env, args.cookie_file_env)
         book_id = resolve_book_id(args.slug, args.biz, args.book_id)
-    except (AuthError, CollectError) as exc:
-        print(json.dumps({"fatal": str(exc)}, ensure_ascii=False))
+        if args.renew:
+            report["renewal"]["attempted"] = True
+            cookie, renewal = renew_cookie(cookie)
+            report["renewal"].update(renewal)
+            if cookie_file and args.persist_cookie:
+                try:
+                    persist_cookie_file(cookie_file, cookie)
+                except OSError as exc:
+                    raise CollectError(f"续期成功但无法安全写回 Cookie 文件：{exc}") from exc
+                report["renewal"]["persisted"] = True
+    except AuthError as exc:
+        report["fatal"] = str(exc)
+        report["fatal_kind"] = "auth_or_risk"
+        print(json.dumps(report, ensure_ascii=False, indent=2))
         return 2
+    except CollectError as exc:
+        report["fatal"] = str(exc)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 3
 
     try:
         result = collect_one(

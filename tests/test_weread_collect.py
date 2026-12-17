@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import stat
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -19,8 +22,13 @@ from weread_collect import (  # noqa: E402
     extract_div,
     extract_published_from_html,
     find_review,
+    format_cookie_header,
     html_to_markdown,
+    merge_set_cookie,
     normalize_ts,
+    parse_cookie_header,
+    persist_cookie_file,
+    renew_cookie,
     review_id_to_mp_url,
 )
 
@@ -129,6 +137,101 @@ class HtmlTests(unittest.TestCase):
 
     def test_no_content_returns_empty(self) -> None:
         self.assertEqual(html_to_markdown("<html><body>无正文容器</body></html>"), "")
+
+
+class CookieRenewalTests(unittest.TestCase):
+    def test_parse_preserves_equals_and_order(self) -> None:
+        cookie = "wr_vid=123; wr_rt=web%40x%3D; wr_skey=abc"
+        parsed = parse_cookie_header(cookie)
+        self.assertEqual(list(parsed), ["wr_vid", "wr_rt", "wr_skey"])
+        self.assertEqual(parsed["wr_rt"], "web%40x%3D")
+        self.assertEqual(format_cookie_header(parsed), cookie)
+
+    def test_merge_updates_skey_and_preserves_long_lived_fields(self) -> None:
+        merged, updated = merge_set_cookie(
+            "wr_vid=123; wr_skey=old; wr_rt=long; custom=keep",
+            ["wr_skey=new; Path=/; HttpOnly", "wr_vid=123; Path=/"],
+        )
+        self.assertEqual(updated, ["wr_skey"])
+        self.assertEqual(parse_cookie_header(merged), {
+            "wr_vid": "123", "wr_skey": "new", "wr_rt": "long", "custom": "keep",
+        })
+
+    def test_merge_ignores_deleted_and_empty_values(self) -> None:
+        merged, updated = merge_set_cookie(
+            "wr_vid=123; wr_skey=old",
+            ["wr_skey=; Max-Age=0; Path=/", "wr_rt=; Path=/"],
+        )
+        self.assertEqual(updated, [])
+        self.assertEqual(parse_cookie_header(merged)["wr_skey"], "old")
+
+    @staticmethod
+    def _response(body: str, set_cookie: list[str] | None = None) -> Any:
+        class Headers:
+            def get_all(self, name: str, default: Any = None) -> Any:
+                return set_cookie or [] if name.lower() == "set-cookie" else default
+
+            def get(self, name: str, default: Any = None) -> Any:
+                return default
+
+        class Response:
+            headers = Headers()
+
+            def __enter__(self) -> "Response":
+                return self
+
+            def __exit__(self, *args: Any) -> None:
+                return None
+
+            def read(self) -> bytes:
+                return body.encode("utf-8")
+
+        return Response()
+
+    def test_renewal_success_uses_new_skey(self) -> None:
+        response = self._response('{"succ":1}', ["wr_skey=new; Path=/; HttpOnly"])
+        with patch("weread_collect.urllib.request.urlopen", return_value=response) as opened:
+            refreshed, meta = renew_cookie("wr_vid=123; wr_skey=old; wr_rt=long")
+        request = opened.call_args.args[0]
+        self.assertEqual(request.get_method(), "POST")
+        self.assertEqual(json.loads(request.data), {"rq": "%2Fweb%2Fbook%2Fread", "ql": False})
+        self.assertEqual(request.get_header("Cookie"), "wr_vid=123; wr_skey=old; wr_rt=long")
+        self.assertEqual(parse_cookie_header(refreshed)["wr_skey"], "new")
+        self.assertEqual(parse_cookie_header(refreshed)["wr_rt"], "long")
+        self.assertTrue(meta["renewed"])
+        self.assertTrue(meta["wr_skey_changed"])
+        self.assertEqual(meta["updated_cookies"], ["wr_skey"])
+
+    def test_renewal_requires_success_and_new_skey(self) -> None:
+        cases = [
+            ('{"succ":0}', ["wr_skey=new; Path=/"]),
+            ('{"succ":1}', []),
+            ('{"succ":1}', ["wr_rt=new; Path=/"]),
+        ]
+        for body, cookies in cases:
+            with self.subTest(body=body, cookies=cookies):
+                with patch("weread_collect.urllib.request.urlopen",
+                           return_value=self._response(body, cookies)):
+                    with self.assertRaises(AuthError):
+                        renew_cookie("wr_vid=123; wr_skey=old; wr_rt=long")
+
+    def test_renewal_rejects_identity_change(self) -> None:
+        response = self._response('{"succ":1}', [
+            "wr_skey=new; Path=/", "wr_vid=999; Path=/",
+        ])
+        with patch("weread_collect.urllib.request.urlopen", return_value=response):
+            with self.assertRaises(AuthError):
+                renew_cookie("wr_vid=123; wr_skey=old; wr_rt=long")
+
+    def test_persist_cookie_file_is_atomic_and_private(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "private" / "weread_cookie"
+            persist_cookie_file(path, "wr_vid=123; wr_skey=new; wr_rt=long")
+            self.assertEqual(path.read_text(encoding="utf-8").strip(),
+                             "wr_vid=123; wr_skey=new; wr_rt=long")
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE(path.parent.stat().st_mode), 0o700)
+            self.assertEqual(list(path.parent.iterdir()), [path])
 
 
 if __name__ == "__main__":

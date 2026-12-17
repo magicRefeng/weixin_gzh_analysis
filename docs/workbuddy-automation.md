@@ -32,6 +32,7 @@ WorkBuddy 自动任务在自己的任务工作区中运行（首次为空目录�
 
 ```bash
 export GITHUB_TOKEN='<自动任务提示词中的 GitHub 令牌>'
+export WEREAD_COOKIE='<自动任务提示词中的完整微信读书 Cookie>'
 mkdir -p "$HOME/.config/wechat-watch" && chmod 700 "$HOME/.config/wechat-watch"
 (umask 077 && printf '%s' "$GITHUB_TOKEN" > "$HOME/.config/wechat-watch/github_token")
 git config --global credential.https://github.com.helper \
@@ -172,6 +173,7 @@ git push origin main
 
 步骤 0（注入凭据、获取仓库并同步，强制）：
 export GITHUB_TOKEN='<自动任务提示词中的 GitHub 令牌>'
+export WEREAD_COOKIE='<自动任务提示词中的完整微信读书 Cookie>'
 mkdir -p "$HOME/.config/wechat-watch" && chmod 700 "$HOME/.config/wechat-watch"
 (umask 077 && printf '%s' "$GITHUB_TOKEN" > "$HOME/.config/wechat-watch/github_token")
 git config --global credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo username=magicRefeng; echo "password=${GITHUB_TOKEN:-$(cat "$HOME/.config/wechat-watch/github_token" 2>/dev/null)}"; }; f'
@@ -210,7 +212,7 @@ REPO="$PWD/weixin_gzh_analysis"
 | GitHub 令牌（`GITHUB_TOKEN`） | 克隆、拉取并推送 `main` | 存于 WorkBuddy 自动任务提示词；运行时步骤 0 `export GITHUB_TOKEN=...` 并写入 `$HOME/.config/wechat-watch/github_token`（600），由 git 凭据助手读取；不依赖本机钥匙串；**不写入仓库、`.env`、`.git/config`、remote URL 或日志**。轮换令牌时需同步更新自动任务配置 |
 | 模型服务密钥 | WorkBuddy Agent 自身调用模型 | 由 WorkBuddy 管理；不写入仓库/文章/提示词 |
 | 采集所需凭证（可选） | 若接入需登录的采集源 | 仅放环境/凭据存储；当前采集通过可用搜索/抓取工具完成 |
-| 微信读书 Cookie（`WEREAD_COOKIE`） | 微信读书补充采集通道（§8） | 存于 WorkBuddy 运行环境/凭据存储；每次任务由步骤 0 注入 `WEREAD_COOKIE` 环境变量（或 `WEREAD_COOKIE_FILE` 指向仓库外文件）；脚本只从环境变量读取，**不写入仓库、`.env`、日志、报告或 Git 历史**；Cookie 含个人登录态，Cookie 泄露或账号风控时立即轮换 |
+| 微信读书 Cookie（`WEREAD_COOKIE`） | 微信读书补充采集通道（§8） | 存于 WorkBuddy 自动任务配置/运行环境；每次任务由步骤 0 注入 `WEREAD_COOKIE` 环境变量（本地调试可用 `WEREAD_COOKIE_FILE` 指向仓库外文件）；脚本默认先续期，**不写入仓库、`.env`、日志、报告或 Git 历史**；文件来源仅在续期成功后原子写回原文件（600）。Cookie 含个人登录态，泄露或账号风控时立即轮换 |
 
 - 令牌权限：fine-grained PAT 至少需要该仓库 **Contents: Read and write**；仓库不含 workflow 文件，因此 **Workflows 权限非必需**。
 - 本地 `.env` 已被忽略，模板见 `.env.example`；云端/自动任务不读取仓库内 `.env`。
@@ -239,7 +241,7 @@ REPO="$PWD/weixin_gzh_analysis"
 - [ ] 提交作者/提交者均为 `magicRefeng <magicRefeng@126.com>`。
 - [ ] 已确认推送前 `origin/main` 未前进；未强推；未把密钥写入仓库/日志。
 - [ ] 最终报告列出新专题、冲突、替代、跳过原因与推送结果。
-- [ ] 若使用微信读书补充通道：Cookie 仅来自环境变量、未落盘；命中风控已停并报告；产物经 `ingest` 入库。
+- [ ] 若使用微信读书补充通道：Cookie 未写入仓库/日志；续期结果已脱敏报告；命中风控已停并报告；产物经 `ingest` 入库。
 
 ## 8. 微信读书补充采集通道
 
@@ -253,6 +255,7 @@ REPO="$PWD/weixin_gzh_analysis"
 | `GET /web/mp/articles?bookId=&offset=0` | 文章列表 | 可选 `--use-list`；部分 Cookie 返回 `-2041`，脚本自动回退 cover |
 | `GET /web/mp/content?reviewId=` | 正文 HTML | 提取 `#js_content`（回退 `rich_media_content`），转 Markdown；`cover` 不含发布时间时从页面 `var ct` 兜底解析 |
 | `GET /web/shelf/bookIds` | 检查登录态 | 排查用，不在采集路径 |
+| `POST /web/login/renewal` | 续期并获取新 `wr_skey` | 采集前默认调用；请求体 `{"rq":"%2Fweb%2Fbook%2Fread","ql":false}`；仅 `succ=1` 且 `Set-Cookie` 含新 `wr_skey` 时采用 |
 
 - `bookId = MP_WXS_<__biz 的 base64 解码>`（如 `MzAwNjQwNzU2NQ==` → `MP_WXS_3006407565`）；脚本从 `KNOWN_BIZ` 按 slug 推导，或由 `--biz` / `--book-id` 显式指定。
 - 原文直链：从 `reviewId`（形如 `<bookId>_<token>`）剥离 bookId 前缀得到 token，并把微信读书写成 `~` 的字符还原为 `_`，拼成 `https://mp.weixin.qq.com/s/<token>`；`mpInfo.originalId` 可作兜底。
@@ -272,13 +275,18 @@ export WEREAD_COOKIE_FILE="$HOME/.config/wechat-watch/weread_cookie"
 
 从已登录的 `weread.qq.com` 打开开发者工具 → Network → 任一请求 → Request Headers → 复制完整 Cookie。新版无需 `x-wr-ticket`。
 
+自动任务每次启动都会先调用 renewal，用长期登录态换取新的 `wr_skey`，因此日常只需要维护有效的 `wr_vid`、`wr_rt` 等长期字段。`wr_skey` 仍会按服务端规则短期过期，但不再需要每天手工复制。若服务端未来同时轮换 `wr_rt`，则以长期凭据实际失效时的告警为准。
+
 ### 8.3 用法
 
 ```bash
 # 自检（纯函数，无需网络/Cookie）
 python3 scripts/weread_collect.py --self-test
 
-# 采集某账号最新 2 篇（先 dry-run 看报告，确认无误再正式写）
+# 默认先续期再采集；排查时可显式跳过续期
+WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug jiagoux --max 1 --dry-run --no-renew
+
+# 采集某账号最新 2 篇（默认先续期；先 dry-run 看报告，确认无误再正式写）
 WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug jiagoux --max 2 --dry-run
 WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug jiagoux --max 2
 
@@ -295,12 +303,13 @@ WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug beautyarch \
 - **广告过滤**：正式写入前按 §2 的广告判定规则检查；广告、软文、课程/商品售卖、优惠码/扫码引流等内容直接跳过并记录，不进入 `ingest` 和分析流程。技术文章中的举例提及不视为广告，无法确定时保守跳过。
 - **不编造**：正文不足 120 字、无 `#js_content`、缺标题或缺有效发布时间即跳过并记录原因；疑似“环境异常/需验证”不入库。
 - **限频**：默认每次请求间隔 `--interval 2.0` 秒；命中风控错误码立即停止，不重试、不换号硬闯。
-- **Cookie 生命周期**：Cookie 会过期（`-2012`）；失效时报告并等待人工重新注入，不自动绕过。Cookie 含个人登录态，按敏感凭据管理。
+- **Cookie 生命周期**：默认每次采集前调用 `/web/login/renewal` 续期，只有 `succ=1`、`Set-Cookie` 含新 `wr_skey` 且 `wr_vid` 不变时才使用新值；失败保留原凭据并结束该通道，不重试、不绕过。长期 `wr_rt` 失效或服务端要求重新登录时，报告并等待人工注入。Cookie 含个人登录态，按敏感凭据管理。
+- **续期结果保存**：环境变量来源只在本次进程内使用新 Cookie，不落盘；`WEREAD_COOKIE_FILE` 来源且续期成功时原子写回仓库外文件（权限 600）。WorkBuddy 空沙盒不保证文件跨运行保留，因此云端标准注入仍以自动任务中的长期 Cookie 为准。
 - **与仓库边界一致**：脚本只产出 `inbox/` 原文（`source_kind: wechat`），不碰账本/汇总/治理文档；关联分析仍按 `prompts/analyze-article.md` 生成。
 
 ### 8.5 与自动任务的对接
 
-- 步骤 2 中，对当日应巡检的 **dolphin07、架构师、玄姐聊 AGI**，每次都必须先尝试公众号原文，再对本通道执行 `--dry-run` 比对；有新增且非广告才正式采集。其他账号可按需使用。
+- 步骤 2 中，对当日应巡检的 **dolphin07、架构师、玄姐聊 AGI**，每次都必须先尝试公众号原文，再对本通道执行 `--dry-run` 比对；脚本默认在 `--dry-run` 和正式采集前分别续期。有新增且非广告才正式采集。其他账号可按需使用。
 - 同一篇文章以公众号原文为准：公众号原文可采时，不写入微信读书重复候选；候选已暂存但未归档时，用公众号原文替换后再 `ingest`。
 - 写入 `inbox/` 后按步骤 3/4 正常 `ingest` + 分析 + 校验 + 提交；广告在 `ingest` 前跳过。
-- 报告中单列该通道：采集/跳过数量、使用的路径（cover/list）、原文优先/判重结果、广告跳过数量、风控或 Cookie 失效原因（不含 Cookie 值）。
+- 报告中单列该通道：采集/跳过数量、使用的路径（cover/list）、续期是否成功及更新字段名、原文优先/判重结果、广告跳过数量、风控或 Cookie 失效原因（不含 Cookie 值）。
