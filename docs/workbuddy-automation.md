@@ -191,7 +191,8 @@ REPO="$PWD/weixin_gzh_analysis"
 4. 对每篇原文：先 python3 scripts/repo.py ingest <原文> 归档；再按 prompts/analyze-article.md 写分析文件到 inbox，再运行 python3 scripts/repo.py ingest <原文> --analysis <分析> --cleanup。专题归属与 targets 必须依据目标专题最新 README.md 与 claims.yaml；不编造证据。无法生成合格分析的文章保留“已归档、待分析”并在报告说明，不提交半成品分析。
 5. 运行 python3 scripts/repo.py validate 与 python3 -m unittest discover -s tests -v；全部通过才提交；必要时 rebuild 后重验。不要手工改 claims.yaml、README.md、INDEX.md 或治理文档。
 6. 有产物变更时，使用仓库作者身份提交：git add accounts.md accounts/ analysis/ taxonomy/ inbox/ 后执行 git -c user.name=magicRefeng -c user.email=magicRefeng@126.com commit -m "auto: 每日公众号文章分析与入库 YYYY-MM-DD（N 篇）"。推送前 git fetch origin 并确认 HEAD^ 等于 origin/main；若远程前进则停止推送，按 docs/workbuddy-automation.md 处理（rebase 后重跑 ingest，无法安全重跑则报告）。然后 git push origin main；若被保护则改为推送 bot/daily-YYYYMMDD 分支并说明。禁止强推，禁止把令牌写入仓库/日志/URL。无变更时不提交。
-7. 最终报告：同步 SHA、巡检账号、采集/归档/分析/跳过数量及原因、新专题/冲突/替代项、validate 与测试结果、提交 SHA 与推送状态。
+7. 按 §9 将本次新增的有效分析所对应的专题精华同步到 ima；没有新增有效分析则跳过，不重复上传。ima 失败不阻塞 GitHub 提交，但必须在报告说明。
+8. 最终报告：同步 SHA、巡检账号、采集/归档/分析/跳过数量及原因、新专题/冲突/替代项、ima 同步/跳过/失败清单、validate 与测试结果、提交 SHA 与推送状态。
 ```
 
 ## 4. 巡检节奏
@@ -241,6 +242,7 @@ REPO="$PWD/weixin_gzh_analysis"
 - [ ] 已确认推送前 `origin/main` 未前进；未强推；未把密钥写入仓库/日志。
 - [ ] 最终报告列出新专题、冲突、替代、跳过原因与推送结果。
 - [ ] 若使用微信读书补充通道：Cookie 未写入仓库/日志；续期结果已脱敏报告；命中风控已停并报告；产物经 `ingest` 入库。
+- [ ] 按 §9 同步本次有有效分析增量的专题精华到 ima；同名旧版已替换，无增量不重复上传；失败已报告。
 
 ## 8. 微信读书补充采集通道
 
@@ -312,3 +314,35 @@ WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug beautyarch \
 - 同一篇文章以公众号原文为准：公众号原文可采时，不写入微信读书重复候选；候选已暂存但未归档时，用公众号原文替换后再 `ingest`。
 - 写入 `inbox/` 后按步骤 3/4 正常 `ingest` + 分析 + 校验 + 提交；广告在 `ingest` 前跳过。
 - 报告中单列该通道：采集/跳过数量、使用的路径（cover/list）、续期是否成功及更新字段名、原文优先/判重结果、广告跳过数量、风控或 Cookie 失效原因（不含 Cookie 值）。
+
+## 9. 任务结束后同步 ima 精华
+
+目标知识库为当前已连接 ima 连接器下的「微信用户的知识库」。只同步**本次新产生且通过校验的有效分析**所对应的专题成果，不把全部原文、账本或运维文件搬进 ima。
+
+### 9.1 同步范围
+
+- 本次至少有一篇非广告文章完成有效分析时，推送受影响专题的 `analysis/topics/<slug>/README.md`。
+- 本次新增或新建专题时，同时推送更新后的 `analysis/README.md` 总览。
+- 本次没有新增有效分析、只采集到广告、只重复归档或分析失败时，不推送。
+- 架构师历史合集的 199 篇自动抽取分析不单独逐篇推送；其专题汇总可随有效增量更新，但报告须注明自动抽取部分仍待人工复核。
+- 不上传原文全文、`claims.yaml`、脚本、测试、Cookie 或自动任务凭据。
+
+### 9.2 专用副本与链接
+
+上传前在仓库外临时目录生成 ima 专用 Markdown，不改仓库源文件：
+
+1. 文件使用稳定名称，如 `01-AI-Coding工程化与度量.md`、`00-专题分析总览.md`，便于后续更新同一份。
+2. 将专题汇总中的相对链接转换为 `https://github.com/magicRefeng/weixin_gzh_analysis/blob/main/<路径>` 绝对地址，并正确 URL 编码；原文和分析链接应能在 ima 中打开。
+3. 顶部注明源文件路径与同步日期；不得包含任何凭据。
+
+### 9.3 上传与更新
+
+1. 使用当前会话已连接的 ima 连接器，先确认可写知识库；目标不存在或不可写时跳过并报告，不擅自新建或改投其他库。
+2. 先列出现有资料，按稳定文件名查重。同名旧版使用 REPLACE 更新，避免每天产生重复副本；新文件正常入库。
+3. 本地 Markdown 按 `create_media → COS 上传 → add_knowledge` 完整流程执行，三步缺一不可。
+4. 入库是异步解析；只确认“已提交入库”，不把尚未解析成功说成“已可检索”。
+5. 部分失败只重试失败项一次；仍失败则报告文件名与原因，不整批重提，也不阻塞已完成的 GitHub 提交。
+
+### 9.4 报告字段
+
+最终报告增加：ima 目标库、推送文件清单、更新/新增/跳过数量、失败项与原因、是否已提交入库（不包含 Cookie、令牌或上传签名 URL）。
