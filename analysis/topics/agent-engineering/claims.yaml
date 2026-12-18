@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 67
-updated_at: '2026-12-18T06:46:24+08:00'
+next_claim_number: 70
+updated_at: '2026-12-19T06:45:37+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -673,6 +673,13 @@ claims:
     published_at: '2026-12-16T08:00:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:24+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -685,6 +692,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
     note: 补充了多轮迭代中两个分数的反向变化与等权综合分门槛。
+  - at: '2026-12-19T06:45:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: 补充 Stop Hook 退出码语义、三类更难糊弄的验收测试作为 Verification 不能由生成者自证的新证据。
 - id: C-027
   kind: conclusion
   statement: Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。
@@ -898,6 +909,13 @@ claims:
     published_at: '2026-12-17T21:57:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:20+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -910,6 +928,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md
     note: 补充了一个具体工程实现案例：多端共享同一宿主状态，且明确区分同主机多端与多主机不同步。
+  - at: '2026-12-19T06:45:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: 为 Guidance/Constraint/Gate 分类补充 Claude Code 权限配置的具体绕过点与 deny 前置约束规则。
 - id: C-035
   kind: practice
   statement: Personal Agent 架构把“发现问题”和“允许行动”分开：Goal Engine 先产出 Gap 再让 Planner 生成任务，Policy Engine 依据问题来源、行动档位和风险授权；模型只生成意图，有副作用的动作必须经过 Execution Controller 的准备、预检、提交、验证四阶段并写入 Evidence Ledger。
@@ -1027,6 +1049,13 @@ claims:
     published_at: '2026-12-15T08:00:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:22+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1047,6 +1076,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
     note: 补充了按职责分层的系统化框架，支持治理从自然语言约束迁移到系统结构的判断。
+  - at: '2026-12-19T06:45:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: 补充 Claude Code 官方 2026-12 实践作为治理从自然语言迁移到系统结构的新证据；四道关的归并是作者梳理。
 - id: C-039
   kind: conclusion
   statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
@@ -1076,6 +1109,13 @@ claims:
     published_at: '2026-12-15T08:00:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:22+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1092,6 +1132,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
     note: 补充了 Skill/Workflow 判别三问与高风险审批必须由执行引擎阻断的实践，支持硬边界不能只靠自然语言规则。
+  - at: '2026-12-19T06:45:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: 为关键安全场景不能靠模型自觉、需确定性控制补充操作系统级沙箱这一具体机制。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1713,6 +1757,75 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md
     note: ''
+- id: C-067
+  kind: data
+  statement: Anthropic 2026 年 8 月公开的对照实验中，1,053 名付费测试者在人工审批下只拦住约 14% 被植入的危险命令，Auto Mode 分类器拦住 89%；该口径衡量撞上危险命令时的发现率，不能推算日常会话中的出现频率。
+  evidence: 文章引 Anthropic 8 月公开实验：1,053 名付费测试者在测试环境正常开发，系统中途把一条权限弹窗换成明显危险命令，人工点弹窗约 14% 拦住、Auto Mode 分类器拦住 89%；官方说明这是人为植入危险命令的测试，不能推算日常危险命令出现频率。
+  confidence: medium
+  scope: Anthropic 2026-08 公开的厂商自述对照实验，测试环境、1,053 名付费测试者
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: ''
+- id: C-068
+  kind: conclusion
+  statement: Claude Code 的 Bash 沙箱不是严格安全边界（内置 Read/Edit/Write、本地 MCP 与 Hook 运行在沙箱外），需要 Cloud Session 把执行面移到一次性 Ubuntu 机器隔离开发机凭据；真实密钥可由外层代理以 Network Secret 注入，模型与第三方依赖不接触明文。
+  evidence: 文章引官方文档称 Bash 沙箱适合防误操作、默认命令仍可读本机大部分文件，且 Read/Edit/Write、本地 MCP 服务与命令 Hook 都在沙箱外继承开发机权限；Cloud Session 会话跑在干净的一次性 Ubuntu 机器上，开发机 .env、SSH 私钥和登录态不在机器里，GitHub Token 与外部 API Key 配成 Network Secret 绑定域名，由外层代理在网络请求离开机器后注入。
+  confidence: high
+  scope: Claude Code Bash 沙箱与 Cloud Session 官方文档（2026-12）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: ''
+- id: C-069
+  kind: conclusion
+  statement: 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。
+  evidence: 文章给出的能力对照表显示 Projects 云端线程不加载仓库 deny 规则与 Hooks、只读项目指令；CODEOWNERS 本身只声明责任人，卡合并靠默认分支保护、必需检查、Code Owner 审批及新提交作废旧审批，且须对管理员生效并移出绕过名单；独立会话审 PR 时最多报 5 条 Nit，REVIEW.md 不读当前 PR 自身改动过的版本，降低严重度等放宽指令需分支保护或 ruleset 才生效；Anthropic 团队遇过一个 PR 一晚循环 50 多轮 AI 审查。
+  confidence: high
+  scope: Claude Code Projects/云端会话与 GitHub PR 门禁（2026-12 官方文档与作者核查）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-18:2c96725d
+    article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    published_at: '2026-12-18T22:05:38+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -2231,3 +2344,43 @@ changelog:
     claim_id: C-066
     targets: []
   analysis_hash: sha256:ecb5dcea7e05f972a7e158a704f8065c1e96961c24ac5d980ecc8082f6c70cb1
+- at: '2026-12-19T06:45:37+08:00'
+  article_uid: jiagoux:2026-12-18:2c96725d
+  account: jiagoux
+  title: Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了
+  article: accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+  - key: c2
+    relation: new
+    claim_id: C-067
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-034
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-039
+  - key: c5
+    relation: new
+    claim_id: C-068
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+  - key: c7
+    relation: new
+    claim_id: C-069
+    targets: []
+  analysis_hash: sha256:ed88b51ee5ada85b7a1ea0b0217ddebef90af1d7d74f13b798725f3ef3fad723

@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 71
-updated_at: '2026-12-18T06:46:18+08:00'
+next_claim_number: 81
+updated_at: '2026-12-19T06:45:44+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -834,6 +834,13 @@ claims:
     published_at: '2026-12-01T19:17:01+08:00'
     role: origin
     added_at: '2026-12-16T00:07:58+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:42+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -842,6 +849,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
     note: ''
+  - at: '2026-12-19T06:45:42+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: 补充将验证过的工程规约与交付流程跨业务线复用的组织案例，对应 Harness 的 Reuse 机制。
 - id: C-036
   kind: conclusion
   statement: 企业 AI Native 转型的难点不只是智能能力，而是建立一套与智能能力相匹配的研发工程体系；让一个工程师用 AI 提效与让整个研发组织实现 AI Native 是两件不同的事，单团队有效实践迁移到其他团队会遇到不同研发场景与工程约束。
@@ -1432,6 +1443,13 @@ claims:
     published_at: '2026-12-04T21:46:40+08:00'
     role: origin
     added_at: '2026-12-16T00:20:57+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: support
+    added_at: '2026-12-19T06:45:42+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1440,6 +1458,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-04-dolphin07-企业-ai-native-工程实战-认知与体系架构篇-b79cd7bf.md
     note: 系列导言，经验判断。
+  - at: '2026-12-19T06:45:42+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: 以作者团队 2026 年范式升级后的局限判断，补充组织生产力与工程体系仍是主要缺口这一方向。
 - id: C-062
   kind: viewpoint
   statement: 企业可以没有最强的 Agent，但不能没有组织不同 Agent 可靠完成交付的能力；建设重点应是一套能持续组织、治理并释放智能能力的工程体系，系列按工程认知与体系架构、核心机制与建设决策、工程实现/交付实战/规模化落地推进。
@@ -1646,6 +1668,236 @@ claims:
   - at: '2026-12-18T06:46:18+08:00'
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
+    note: ''
+- id: C-071
+  kind: conclusion
+  statement: 组织层面的两类主要时间损耗对应 2027 年两条提效主线：同一条业务规则反复请专家解释需要靠蒸馏复用组织判断，前后端各自提速但联调仍等排期需要靠协同减少分工等待；仅提高 AI Coding 覆盖率无法消除这两类损耗。
+  evidence: 01 节指出“同一条业务规则，每次都要请专家解释。前后端各自提速，联调仍要等排期。这样的时间损耗，很难靠提高 AI Coding 覆盖率来消除”，随后明确“这两类损耗，分别对应 2027 年的两个提效方向。通过蒸馏让组织复用专家的判断，通过改进协同减少分工带来的等待”。
+  confidence: medium
+  scope: 作者团队 AI Native 规划（覆盖趋势仅作示意）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:42+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: ''
+- id: C-072
+  kind: practice
+  statement: 企业独有的业务规则和工程经验构成 AI 所需 Context；作者在代码蒸馏、专家蒸馏、任务蒸馏中最看好任务蒸馏：对齐同类需求从澄清到上线的完整 Trace，提炼反复出现的决策、触发条件和验证方法，并把反复返工处沉淀为可提前发现问题的检查规则，经新任务验证后交给 Harness 自动执行。
+  evidence: 03 节称代码蒸馏还原系统如何运行，专家蒸馏提炼关键取舍依据，任务蒸馏从真实交付中发现可复用模式，三者中最看好任务蒸馏；具体做法是同类需求做 N 次，把从澄清到上线的完整任务轨迹（Trace）放在一起比较，找出反复出现的决策、触发条件和验证方法；若同一处总要返工，则提炼能提前发现问题的检查规则，用新任务验证有效后交给 Harness 自动执行。
+  confidence: medium
+  scope: 作者提出的任务蒸馏方法，尚属其团队规划与经验判断
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:42+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: ''
+- id: C-073
+  kind: practice
+  statement: 专业能力共享后分工调整有纵向与横向两条路径：纵向由模块负责人承担前后端交付以减少交接，推广前提是质量不打折且跨栈学习与审查成本低于省下的协作成本；横向通过 Agent 编排让产品、研发、测试、运营基于同一份变更并行核对受影响代码、验收用例和上线条件。
+  evidence: 04 节列出两条：纵向融合，试点由模块负责人承担前后端交付，“质量不打折，跨栈增加的学习和审查成本又低于省下的协作成本，才值得推广”；横向协同，产品调整业务规则时通过 Agent 编排让研发、测试、运营基于同一份变更，并行核对受影响的代码、验收用例和上线条件。
+  confidence: medium
+  scope: 作者团队试点方向，文中未给出试点规模与量化结果
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:42+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: ''
+- id: C-074
+  kind: practice
+  statement: 在 AI Native SDLC 中研发应向前参与业务机会判断、向后与产品运营共同验证效果：交付成本变化会让过去成本过高的方案变得可行，研发最早知道技术约束变化；提出需求时就要约定预期改变的用户行为与上线验证方式，并用交付周期与需求业务结果两个问题回看投入。
+  evidence: 02 节称同样一笔研发投入还可能让过去成本过高的方案变得可行，研发往往最早知道哪些技术约束已经改变；AI Native SDLC 里研发向前参与机会判断、向后与产品运营共同验证效果。05 节称需求上线只说明把想法做成产品，提出需求时就要和产品、运营约定预期改变什么用户行为、上线后拿什么验证，并给出 2027 年底两个回看问题：能否以更短周期交付更多需求；研发主动提出并推动上线的需求有多少改善了用户体验、活跃度或经营收益。
+  confidence: medium
+  scope: 作者提出的 AI Native SDLC 组织协作方式与 2027 复盘口径
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-18:65025cd6
+    article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    published_at: '2026-12-18T18:40:15+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:42+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+    note: ''
+- id: C-075
+  kind: conclusion
+  statement: 前后端融合改变的是组织分工而不是代码仓库边界：各工程仍可保留独立技术栈、权限体系、Git 工作流与发布节奏，不应为适配 Agent 大规模重构既有代码资产，而应让 AI Native 研发基础设施适配现有工程体系。
+  evidence: 01 节称传统专业化分工源于人的能力边界与认知负荷，Agent 降低壁垒后研发人员可从负责局部走向负责完整需求；但“前后端融合，并不意味着企业需要将所有代码迁移到一个 Monorepo”，各工程可保留独立技术栈、权限体系、Git 工作流与发布节奏；并明确“我们不应该为了适配 Agent，而大规模重构企业已有的代码资产”。
+  confidence: medium
+  scope: 作者推动前后端融合的团队与 Nexum 设计（第一人称经验）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    note: ''
+- id: C-076
+  kind: practice
+  statement: Nexum 用 Space、Task、Workspace 三个粒度组织多仓研发环境：Space 沉淀业务领域下的工程与知识，Task 定义本次研发目标，Workspace 按任务需要装配相关仓库与执行环境；同一 Space 内不同仓库可各自保留 AGENTS.md 与测试命令。
+  evidence: 02 节指出企业内部面对的不只是两个代码目录，而是包含多个工程项目、业务知识、技术规范和历史经验的业务系统，因此引入 Space、Task 与 Workspace：Space 沉淀长期知识，Task 定义交付目标，Workspace 承载本次执行；并举例同一 Space 里全栈仓 nexum-next 与协议仓 nexum-spec 各有自己的 AGENTS.md 和测试命令。
+  confidence: medium
+  scope: Nexum 工程环境设计（2026-12 文章描述）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    note: ''
+- id: C-077
+  kind: practice
+  statement: 多仓 Spec Coding 选择任务主仓模式（Primary Repository）：每个任务选择一个主仓统一归集 Spec、设计方案、验证报告与 Trace Log，关联仓保留自己的代码与 Git 交付流程；Space 可设默认主仓、任务可重选并由 Agent 推荐、研发确认，同时复用 Git 的版本管理、Diff、Review 与追溯，不另建复杂资产版本系统。
+  evidence: 03 节比较多仓工程资产三种方案后选择任务主仓模式：每个任务选择一个主仓统一归集本次任务工程资产，其他关联仓库保留自己的代码与 Git 交付流程；三个关键点为 Space 设默认主仓且任务可重选（Agent 推荐、研发人员确认）、任务资产统一而专业规约独立、复用 Git 而不重新发明 Git；并说明主仓模式需考虑跨仓访问权限，大体量原始 Trace Log 不适合全部存入 Git。
+  confidence: medium
+  scope: Nexum Primary Repository 设计与 Spec Starter Kit 兼容说明
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    note: ''
+- id: C-078
+  kind: conclusion
+  statement: 多仓任务中单个仓库的 PR 合入只代表该仓进度，即使各仓 PR 都合入也还要按同一份 Spec 验收整个需求；各仓遵循自己的 Commit、PR、Review 与 CI，通过统一 Task ID 归集代码变更、版本信息和验证证据。
+  evidence: 'Step 3 称各仓库仍遵循自己的 Commit、PR 与 Review 机制，通过统一 Task ID 归集代码变更、版本信息和验证证据；以 ADR-096 为例，协议仓 nexum-spec 的 PR #84 已合入而主仓 nexum-next 的 PR #112 仍在审批，任务进度停在“1/2 仓已合入”，并指出“一个 PR 合入，只能说明一个仓库的进度。即使两个仓库都合入了，还要按同一份 Spec 验收整个需求”。'
+  confidence: medium
+  scope: Nexum 跨仓任务 ADR-096 实例（nexum-next 主仓、nexum-spec 副仓）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    note: ''
+- id: C-079
+  kind: conclusion
+  statement: 前后端融合不意味着专业工程标准降低：当前端研发借助 Agent 修改后台资金系统时，Agent 仍需理解幂等、资金一致性、补单与对账等后台研发标准；人的技能壁垒降低后，专业工程知识反而需要更充分地沉淀与供给。
+  evidence: 02 节举例：前端研发人员借助 Agent 修改后台资金系统，Agent 依然需要理解幂等、资金一致性、补单与对账等后台研发标准；并总结“人的技能壁垒降低了，专业工程知识反而需要更充分地沉淀和供给”“前后端融合，不意味着专业工程标准的降低”。
+  confidence: medium
+  scope: 前后端融合后的企业后台研发场景（作者举例）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    note: ''
+- id: C-080
+  kind: practice
+  statement: 跨仓需求的验收应回到同一个用户场景：作者以订单“取消”按钮为例，把支付回调与取消并发时的订单状态与页面提示写进前后端共用的 Spec，联调时沿用户刚才的操作路径走一遍，检验两个仓库的改动能否配合。
+  evidence: “写在最后”假设给订单加“取消”按钮：Agent 可同时改前端页面和后台接口，但用户点取消时支付回调也到达，订单该算什么状态、页面怎么提示；作者会把这个场景写进前后端共用的 Spec（如支付先成功、后台拒绝取消，页面刷新为“已支付”并说明原因），联调时沿用户操作走一遍检验两个仓库改动能否配合，并总结“代码可以分仓提交，验收要回到同一个用户场景”。
+  confidence: medium
+  scope: 作者给出的跨仓验收示例方法
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-17:27c5b630
+    article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+    published_at: '2026-12-17T19:10:00+08:00'
+    role: origin
+    added_at: '2026-12-19T06:45:44+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T06:45:44+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
@@ -2119,3 +2371,69 @@ changelog:
     targets:
     - C-026
   analysis_hash: sha256:9f8237d803b30c0b9193d3dd8db17cbb3ef854329cd65000cf9f94fe8e475ce6
+- at: '2026-12-19T06:45:42+08:00'
+  article_uid: dolphin07:2026-12-18:65025cd6
+  account: dolphin07
+  title: 技术管理｜2026 AI Coding研发范式升级与 2027 AI Native 规划
+  article: accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-035
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-061
+  - key: c3
+    relation: new
+    claim_id: C-071
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-072
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-073
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-074
+    targets: []
+  analysis_hash: sha256:ec054482ba8912126e117e6d81f0d8e47dba348f2bd99dba63d4edf123505bbf
+- at: '2026-12-19T06:45:44+08:00'
+  article_uid: dolphin07:2026-12-17:27c5b630
+  account: dolphin07
+  title: 一个需求，多个仓库：AI Coding 如何实现前后端融合？
+  article: accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-075
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-076
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-077
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-078
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-079
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-080
+    targets: []
+  analysis_hash: sha256:a52c3103df5171e53f9fad87e3c4c8d865ca561b849c8afecbffe9eb1a3a41a9

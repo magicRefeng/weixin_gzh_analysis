@@ -5,13 +5,15 @@
 - **微信号**：gh_0129e2e918c8
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业级 Coding Harness / Spec Coding、AI Native 研发管理与组织变革、Dynamic Harness、Context/Skills/Verification 工程、Nexum 实践
-- **归档统计**：共 19 篇 ｜ 已分析 19 篇 ｜ 待分析 0 篇
+- **归档统计**：共 21 篇 ｜ 已分析 21 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-17：以 Coding Harness / Spec Coding 长文与手册连载为主，按系列每日跟进
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | 微信 | [技术管理｜2026 AI Coding研发范式升级与 2027 AI Native 规划](articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | 已分析 | 2026-12-19 06:43 |
+| 2026-12-17 | 微信 | [一个需求，多个仓库：AI Coding 如何实现前后端融合？](articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md) | 已分析 | 2026-12-19 06:43 |
 | 2026-12-05 | 微信 | [企业级 Coding Harness 如何落地？从核心工程机制到架构决策](articles/2026-12/2026-12-05-企业级-coding-harness-如何落地-从核心工程机制到架构决策-bd992dd5.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-05-dolphin07-企业级-coding-harness-如何落地-从核心工程机制到架构决策-bd992dd5.md) | 已分析 | 2026-12-16 00:18 |
 | 2026-12-04 | 微信 | [企业 AI Native 工程实战｜认知与体系架构篇](articles/2026-12/2026-12-04-企业-ai-native-工程实战-认知与体系架构篇-b79cd7bf.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-04-dolphin07-企业-ai-native-工程实战-认知与体系架构篇-b79cd7bf.md) | 已分析 | 2026-12-16 00:18 |
 | 2026-12-03 | 微信 | [企业级 Coding Harness 工程实践手册 · 开篇](articles/2026-12/2026-12-03-企业级-coding-harness-工程实践手册-开篇-572c080b.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md) | 已分析 | 2026-12-16 00:04 |
