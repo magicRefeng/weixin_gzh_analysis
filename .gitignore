@@ -15,3 +15,6 @@ config/*.env
 !config/*.env.example
 
 .workbuddy/
+
+# ima 同步专用副本：由自动任务临时生成，不进入仓库
+output/
