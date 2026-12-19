@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 81
-updated_at: '2026-12-19T06:45:44+08:00'
+next_claim_number: 84
+updated_at: '2026-12-19T17:21:37+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -467,6 +467,13 @@ claims:
     published_at: '2026-06-30T19:39:10+08:00'
     role: origin
     added_at: '2026-12-16T00:07:52+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-19:683c0300
+    article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    published_at: '2026-12-19T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-19T17:21:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -475,6 +482,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-30-dolphin07-爆肝长文-sdd-实战上篇-从-vibe-coding-到渐进式-spec驱动开发-b0b75592.md
     note: 作者经验判断，无量化对照。
+  - at: '2026-12-19T17:21:37+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    note: 以真实项目补充 AI 应用范围扩大但工程责任未转移的案例证据。
 - id: C-021
   kind: conclusion
   statement: Spec Coding 的价值在于把从 Intent 到 Code 的路径收敛结果固化成可复用、可审计、可传递的团队资产；Vibe Coding 依赖反复沟通完成收敛，其过程不可沉淀、结果不可复用、出问题难以审计。
@@ -1546,6 +1557,13 @@ claims:
     published_at: '2026-12-05T06:50:00+08:00'
     role: origin
     added_at: '2026-12-16T00:20:59+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-19:683c0300
+    article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    published_at: '2026-12-19T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-19T17:21:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1554,6 +1572,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-05-dolphin07-企业级-coding-harness-如何落地-从核心工程机制到架构决策-bd992dd5.md
     note: ''
+  - at: '2026-12-19T17:21:37+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    note: 补充了成本、评审和缺陷维度，强化“过程记录不能直接当作提效结论”的边界。
 - id: C-066
   kind: conclusion
   statement: 多开几个 AI 做交叉验收不能替代独立标准答案：三 AI 投票在 277 次运行中只抓出约 5% 的代码错误且约一半误报，需求清单裁判只抓出 26 个计划错误中的 1 个；串行 AI 审查还存在不对称放行级联，首位批准后第二位推翻比例为 0%。
@@ -1899,6 +1921,75 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
     note: ''
+- id: C-081
+  kind: data
+  statement: CodeLink 的 7 条开发工作流在 2026 年 6 月和 8 月累计实际 762 小时、计划 980 小时，少 218 小时约 22%，但基准是混合了 AI 使用预期的计划估算而非无 AI 对照组。
+  evidence: 文章列出 7 条工作流明细：支付 400/280、报表 240/160、产值逻辑 120/80、测试套件 80/64、安全修复 8/2、Jest 搭建 12/16、保险流程 120/160；并说明早期估算预期 AI 帮不上忙、后期估算已包含部分 AI 使用，AI 搭建和学习时间未单独统计。
+  confidence: medium
+  scope: 2 名工程师、单一生产项目、7 条工作流，2026 年 6 月与 8 月
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-19:683c0300
+    article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    published_at: '2026-12-19T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-19T17:21:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T17:21:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    note: 按原文口径报告计划与实际差异，不将其解释为 AI 带来的净生产力提升。
+- id: C-082
+  kind: practice
+  statement: 团队可按任务阶段选择模型成本：在细致技术规划阶段使用输出质量更高但更贵的模型，方案确定后的实现阶段改用成本更低且质量足够的模型。
+  evidence: 文章说明 Anthropic 模型输出质量更高但成本明显更贵，因此更适合细致技术规划；方案确定后团队在实现阶段尝试低成本模型，并认为输出质量已经足够。
+  confidence: medium
+  scope: 使用 Claude Code、可按任务阶段切换模型的工程团队
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-19:683c0300
+    article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    published_at: '2026-12-19T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-19T17:21:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T17:21:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    note: 属于单项目选型经验，未给出分阶段质量评测数据。
+- id: C-083
+  kind: data
+  statement: 在 CodeLink 案例中，AI 辅助生成并人工评审的测试使覆盖率从 0% 提升到 67.1%，但前端生成界面与 Figma 设计稿吻合度约 80%，仍需工程师手动完善。
+  evidence: 文章第 4 节给出覆盖率 0% 到 67.1%，并说明 Jest 搭建后由 AI 为现有组件生成测试、每个测试经工程师评审；第 4.2 节给出前端吻合度约 80% 及返工事实。
+  confidence: medium
+  scope: 单一牙科预约平台项目，测试主要为既有组件补测
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-19:683c0300
+    article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    published_at: '2026-12-19T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-19T17:21:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-19T17:21:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+    note: 同时呈现质量收益与返工限制，避免只引用正向指标。
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -2437,3 +2528,33 @@ changelog:
     claim_id: C-080
     targets: []
   analysis_hash: sha256:a52c3103df5171e53f9fad87e3c4c8d865ca561b849c8afecbffe9eb1a3a41a9
+- at: '2026-12-19T17:21:37+08:00'
+  article_uid: beautyarch:2026-12-19:683c0300
+  account: beautyarch
+  title: AI 辅助开发架构设计与实战：CodeLink 案例
+  article: accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-081
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-065
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-020
+  - key: c4
+    relation: new
+    claim_id: C-082
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-083
+    targets: []
+  analysis_hash: sha256:4e21e37f8806bd6d0a51f78744fc9ac90e847bcb6241fedb5ef79369c77e09e6

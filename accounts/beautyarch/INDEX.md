@@ -5,13 +5,14 @@
 - **微信号**：beautyArch
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发
-- **归档统计**：共 4 篇 ｜ 已分析 4 篇 ｜ 待分析 0 篇
+- **归档统计**：共 5 篇 ｜ 已分析 5 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | 微信 | [AI 辅助开发架构设计与实战：CodeLink 案例](articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | 已分析 | 2026-12-19 17:17 |
 | 2026-12-16 | 微信 | [智能客服 Agent 的 RSI 架构实战](articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md) | 已分析 | 2026-12-18 06:44 |
 | 2026-12-15 | 微信 | [Agent 架构设计与落地实践](articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md) | 已分析 | 2026-12-18 06:44 |
 | 2026-10-28 | 镜像 | [Personal Agent 架构设计剖析](articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md) | 已分析 | 2026-12-15 20:32 |
