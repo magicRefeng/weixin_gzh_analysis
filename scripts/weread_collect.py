@@ -78,10 +78,15 @@ AUTH_ERRORS = {
     -2014: "人机校验（滑块）未通过",
 }
 
+# renewal 在会话过期后会返回 -12013，同时下发新的 wr_skey/wr_rt；
+# 网页版在非购买页将其视为续期成功，不能按普通错误码中止。
+RENEWAL_SUCCESS_CODES = {-12013}
+
 # 已知公众号 __biz（仅用于 --slug 自动推导 bookId；未知号请显式传 --biz/--book-id）
 KNOWN_BIZ: dict[str, str] = {
     "jiagoux": "MzAwNjQwNzU2NQ==",   # 架构师 JiaGouX
     "dolphin07": "Mzg3NjgyODE2MQ==",  # dolphin07
+    "beautyarch": "MzIzODIzNzE0NQ==",  # 玄姐聊 AGI
 }
 
 MIN_BODY_CHARS = 120
@@ -158,17 +163,20 @@ def api_payload(text: str) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-def check_api_error(data: dict[str, Any]) -> None:
-    """检查 errCode/errcode/statusCode；命中即抛 AuthError。"""
-    code = None
+def api_error_code(data: dict[str, Any]) -> int | None:
+    """提取微信读书响应中的错误码；没有错误码返回 None。"""
     for key in ("errCode", "errcode", "errcodeNo", "statusCode", "code"):
         value = data.get(key)
         if isinstance(value, int):
-            code = value
-            break
+            return value
         if isinstance(value, str) and re.fullmatch(r"-?\d+", value):
-            code = int(value)
-            break
+            return int(value)
+    return None
+
+
+def check_api_error(data: dict[str, Any]) -> None:
+    """检查 errCode/errcode/statusCode；命中即抛 AuthError。"""
+    code = api_error_code(data)
     if code in AUTH_ERRORS:
         raise AuthError(f"微信读书返回 {code}：{AUTH_ERRORS[code]}")
     if code is not None and code != 0 and code not in (200,):
@@ -405,7 +413,7 @@ def persist_cookie_file(path: Path, cookie: str) -> None:
 
 
 def renew_cookie(cookie: str, timeout: int = 25) -> tuple[str, dict[str, Any]]:
-    """调用微信读书 renewal，仅在 succ=1 且收到新 wr_skey 时返回新 Cookie。"""
+    """调用 renewal；succ=1 或 -12013 且收到新 wr_skey 时返回新 Cookie。"""
     payload = json.dumps(RENEW_PAYLOAD, separators=(",", ":")).encode("utf-8")
     headers = {
         **HEADERS,
@@ -431,9 +439,15 @@ def renew_cookie(cookie: str, timeout: int = 25) -> tuple[str, dict[str, Any]]:
     data = api_payload(raw)
     if not data:
         raise CollectError("会话续期返回非 JSON 响应")
-    check_api_error(data)
-    if data.get("succ") not in (1, "1", True):
-        raise AuthError("会话续期未返回 succ=1，保留原 Cookie")
+    renew_code = api_error_code(data)
+    if renew_code not in RENEWAL_SUCCESS_CODES:
+        check_api_error(data)
+    renewed = (
+        data.get("succ") in (1, "1", True)
+        or renew_code in RENEWAL_SUCCESS_CODES
+    )
+    if not renewed:
+        raise AuthError("会话续期未返回 succ=1 或可接受的 -12013，保留原 Cookie")
 
     refreshed, updated = merge_set_cookie(cookie, set_cookie_headers)
     before = parse_cookie_header(cookie)
@@ -446,6 +460,7 @@ def renew_cookie(cookie: str, timeout: int = 25) -> tuple[str, dict[str, Any]]:
     return refreshed, {
         "attempted": True,
         "renewed": True,
+        "renewal_code": renew_code,
         "updated_cookies": updated,
         "wr_skey_changed": after.get("wr_skey") != before.get("wr_skey"),
         "ticket_present": ticket_present,

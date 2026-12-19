@@ -256,9 +256,9 @@ REPO="$PWD/weixin_gzh_analysis"
 | `GET /web/mp/articles?bookId=&offset=0` | 文章列表 | 可选 `--use-list`；部分 Cookie 返回 `-2041`，脚本自动回退 cover |
 | `GET /web/mp/content?reviewId=` | 正文 HTML | 提取 `#js_content`（回退 `rich_media_content`），转 Markdown；`cover` 不含发布时间时从页面 `var ct` 兜底解析 |
 | `GET /web/shelf/bookIds` | 检查登录态 | 排查用，不在采集路径 |
-| `POST /web/login/renewal` | 续期并获取新 `wr_skey` | 采集前默认调用；请求体 `{"rq":"%2Fweb%2Fbook%2Fread","ql":false}`；仅 `succ=1` 且 `Set-Cookie` 含新 `wr_skey` 时采用 |
+| `POST /web/login/renewal` | 续期并获取新 `wr_skey` | 采集前默认调用；请求体 `{"rq":"%2Fweb%2Fbook%2Fread","ql":false}`；`succ=1` 或 `errCode=-12013`（网页版视为续期成功），且 `Set-Cookie` 含新 `wr_skey` 时采用 |
 
-- `bookId = MP_WXS_<__biz 的 base64 解码>`（如 `MzAwNjQwNzU2NQ==` → `MP_WXS_3006407565`）；脚本从 `KNOWN_BIZ` 按 slug 推导，或由 `--biz` / `--book-id` 显式指定。
+- `bookId = MP_WXS_<__biz 的 base64 解码>`（如 `MzAwNjQwNzU2NQ==` → `MP_WXS_3006407565`）；脚本从 `KNOWN_BIZ` 按 slug 推导，或由 `--biz` / `--book-id` 显式指定。已登记 `jiagoux`、`dolphin07`、`beautyarch`（玄姐聊 AGI，`MzIzODIzNzE0NQ==` → `MP_WXS_3238237145`）。
 - 原文直链：从 `reviewId`（形如 `<bookId>_<token>`）剥离 bookId 前缀得到 token，并把微信读书写成 `~` 的字符还原为 `_`，拼成 `https://mp.weixin.qq.com/s/<token>`；`mpInfo.originalId` 可作兜底。
 - 依赖仅标准库 + 仓库内 `wxrepo.utils`；`requirements.txt` 无需新增。
 
@@ -304,7 +304,7 @@ WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug beautyarch \
 - **广告过滤**：正式写入前按 §2 的广告判定规则检查；广告、软文、课程/商品售卖、优惠码/扫码引流等内容直接跳过并记录，不进入 `ingest` 和分析流程。技术文章中的举例提及不视为广告，无法确定时保守跳过。
 - **不编造**：正文不足 120 字、无 `#js_content`、缺标题或缺有效发布时间即跳过并记录原因；疑似“环境异常/需验证”不入库。
 - **限频**：默认每次请求间隔 `--interval 2.0` 秒；命中风控错误码立即停止，不重试、不换号硬闯。
-- **Cookie 生命周期**：默认每次采集前调用 `/web/login/renewal` 续期，只有 `succ=1`、`Set-Cookie` 含新 `wr_skey` 且 `wr_vid` 不变时才使用新值；失败保留原凭据并结束该通道，不重试、不绕过。长期 `wr_rt` 失效或服务端要求重新登录时，报告并等待人工注入。Cookie 含个人登录态，按敏感凭据管理。
+- **Cookie 生命周期**：默认每次采集前调用 `/web/login/renewal` 续期；返回 `succ=1` 或 `errCode=-12013`（网页版视为续期成功），且 `Set-Cookie` 含新 `wr_skey`、`wr_vid` 未变化时才使用新值；失败保留原凭据并结束该通道，不重试、不绕过。长期 `wr_rt` 失效或服务端要求重新登录时，报告并等待人工注入。Cookie 含个人登录态，按敏感凭据管理。
 - **续期结果保存**：环境变量来源只在本次进程内使用新 Cookie，不落盘；`WEREAD_COOKIE_FILE` 来源且续期成功时原子写回仓库外文件（权限 600）。WorkBuddy 空沙盒不保证文件跨运行保留，因此云端标准注入仍以自动任务中的长期 Cookie 为准。
 - **与仓库边界一致**：脚本只产出 `inbox/` 原文（`source_kind: wechat`），不碰账本/汇总/治理文档；关联分析仍按 `prompts/analyze-article.md` 生成。
 

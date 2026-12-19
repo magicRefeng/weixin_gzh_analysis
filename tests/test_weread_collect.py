@@ -37,6 +37,7 @@ class BookIdTests(unittest.TestCase):
     def test_biz_to_book_id(self) -> None:
         self.assertEqual(biz_to_book_id("MzAwNjQwNzU2NQ=="), "MP_WXS_3006407565")
         self.assertEqual(biz_to_book_id("Mzg3NjgyODE2MQ=="), "MP_WXS_3876828161")
+        self.assertEqual(biz_to_book_id("MzIzODIzNzE0NQ=="), "MP_WXS_3238237145")
 
     def test_biz_invalid(self) -> None:
         with self.assertRaises(CollectError):
@@ -201,6 +202,19 @@ class CookieRenewalTests(unittest.TestCase):
         self.assertTrue(meta["renewed"])
         self.assertTrue(meta["wr_skey_changed"])
         self.assertEqual(meta["updated_cookies"], ["wr_skey"])
+
+    def test_renewal_accepts_minus_12013_with_new_skey(self) -> None:
+        response = self._response(
+            '{"errCode":-12013}',
+            ["wr_skey=new; Path=/", "wr_rt=long2; Path=/"],
+        )
+        with patch("weread_collect.urllib.request.urlopen", return_value=response):
+            refreshed, meta = renew_cookie("wr_vid=123; wr_skey=old; wr_rt=long")
+        parsed = parse_cookie_header(refreshed)
+        self.assertEqual(parsed["wr_skey"], "new")
+        self.assertEqual(parsed["wr_rt"], "long2")
+        self.assertEqual(meta["renewal_code"], -12013)
+        self.assertTrue(meta["renewed"])
 
     def test_renewal_requires_success_and_new_skey(self) -> None:
         cases = [
