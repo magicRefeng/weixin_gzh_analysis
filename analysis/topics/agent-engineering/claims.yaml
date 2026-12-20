@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 70
-updated_at: '2026-12-19T06:45:37+08:00'
+next_claim_number: 75
+updated_at: '2026-12-20T14:02:56+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -712,6 +712,13 @@ claims:
     role: origin
     added_at: '2026-12-15T20:32:45+08:00'
     source_kind: mirror
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-20T14:02:56+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -720,6 +727,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-10/2026-10-06-jiagoux-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md
     note: 文章基于特定版本源码分析，作者提示版本变动快。
+  - at: '2026-12-20T14:02:56+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: 为“模型只提议、Harness 负责流程编排”补充时间轴三段责任与机器人场景新增的完成条件维度。
 - id: C-028
   kind: practice
   statement: Codex 用 Thread、Turn、Step、Item 表达不同时间尺度，并以 StepContext 在一次模型采样时冻结上下文、工具计划、环境与权限视图，使模型看到的工具说明和运行时实际分派来自同一份计划；run_turn 还需汇合输入队列、打断、自动压缩、工具结果与取消。
@@ -1826,6 +1837,121 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
     note: ''
+- id: C-070
+  kind: conclusion
+  statement: Robot-Use Agent 的价值不是在模型里重建机器人控制，而是把关节命令、末端位姿目标、完整技能三个层次的既有能力当作工具，按任务目标重新组合；接口每升高一层，调用方要管的执行细节少一层，可自由改变的行为也少一层。
+  evidence: 文章以 SkyRUA 让 Skydive 在网页中写代码操作仿真机械臂为例，指出 Computer-Use Agent 复用的是桌面已铺好的窗口/焦点/控件语义，同理机器人把能力通过代码、服务接口或控制面板暴露，模型不必每次重新求解整个机械系统；并说明技能若不暴露必要参数与反馈，模型即便知道出错原因也无手段修正。
+  confidence: medium
+  scope: 以 SkyRUA、OpenRUA、Auriga、OpenSauce 等公开项目与论文为主线的架构分析
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-20T14:02:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-20T14:02:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: ''
+- id: C-071
+  kind: conclusion
+  statement: 机器人场景不能把请求当已完成状态变化，原因可归为四个约束：行动只能依据带误差的状态估计（信息）；观测到生效存在延迟，判断会过期，可写成 e + v×Δt ≤ ε 的保守不等式（时间）；坐标依附参考系而可行性依附机械本体边界（空间）；作用不可逆且终点相同不代表路径合规（过程）。
+  evidence: 文章逐条推演：不同状态可产生相同观测、须结合动作历史估计；实时性可由任务允许总误差 ε、其他误差上界 e 与相对速率上界 v 倒推 Δt ≤ (ε−e)/v；改描述不会扩大关节/接触/负载决定的机械可达范围；命令与外部效果无唯一反推关系，整条路径受约束时只能事前证明或事中监测。
+  confidence: medium
+  scope: 物理世界执行的 Agent 系统；软件工具不完全适用同一强度
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-20T14:02:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-20T14:02:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: ''
+- id: C-072
+  kind: practice
+  statement: 机器人 Agent 的反馈应按“改变什么”拆成控制环（改变正在发生的运动）、任务环（改变当前计划）、改进环（改变以后可用能力），而不是按时长分层；当慢决定的等待代价超过快环时间预算时，单串行循环会来不及，三环按证据改变的对象划分且可共享同一设备。
+  evidence: 文章指出局部控制器只对给定参考优化偏差，参考是否合理归任务环；改进环需有对照证据证明变化改善了表现而非仅存日志；并强调三环不是按时间长短划分，也不是对所有机器人软件的强制分层，物理约束决定哪些责任不能省、产品目标决定哪些必须在线。
+  confidence: medium
+  scope: 同时涉及物理执行与持续改进的 Agent 运行时设计
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-20T14:02:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-20T14:02:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: ''
+- id: C-073
+  kind: practice
+  statement: RUA 工程落地可按四组职责（时间管理、一致性管理、物理作用管理、证据管理）与四种信息载体（状态快照、动作提案、执行事件、验收记录）组织；常见错误是把待执行的计划、已执行的事实和对事实的判断存成同一个值。
+  evidence: 文章列出第一组管异步并发与观测时效、第二组管控制权仲裁/部分可观测/本体能力边界、第三组管误差与接触反馈/过程约束/可中断恢复、第四组管可验证与可追溯；并定义四种载体分别回答“知道什么、何时可执行、设备做了什么、凭什么结束任务”，提醒验证不能与执行共享同一份错误标定。
+  confidence: medium
+  scope: 第一版可用单进程加共享存储实现，划分目的是防止计划、事实、判断混存
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-20T14:02:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-20T14:02:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: ''
+- id: C-074
+  kind: data
+  statement: 同一模型下系统设计会显著改变结果：RoboDojo 上 Auriga 报告成功率 57.7%、参考接口 22.5%，移除机械臂执行负担的诊断条件为 76.2%；OpenSauce 报告真机到真机设置下无技能平均测试成功率 30.0%、有技能 94.4%。但因多机制同时变化，这些增益不能单独归因于某一项设计。
+  evidence: 文章第八节给出 Auriga 三组对照数字并注明最后一是改条件后的诊断而非原任务成绩；OpenSauce 数据注明源平台 ARX LIFT3、目标平台 AgileX NERO、适配置由研究团队成员完成，作者同时提醒跨项目任务与接口不同，不能仅凭演示判断架构优劣。
+  confidence: medium
+  scope: 论文与公开项目的作者自报数字，配置由原作者团队完成
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-20:ee608917
+    article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    published_at: '2026-12-20T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-20T14:02:56+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-20T14:02:56+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -2384,3 +2510,36 @@ changelog:
     claim_id: C-069
     targets: []
   analysis_hash: sha256:ed88b51ee5ada85b7a1ea0b0217ddebef90af1d7d74f13b798725f3ef3fad723
+- at: '2026-12-20T14:02:56+08:00'
+  article_uid: beautyarch:2026-12-20:ee608917
+  account: beautyarch
+  title: 从 Skydive 到 Robot Harness 架构设计拆解
+  article: accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-070
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-027
+  - key: c3
+    relation: new
+    claim_id: C-071
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-072
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-073
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-074
+    targets: []
+  analysis_hash: sha256:34113c493daed2f2798fa002ca0e7d8ae29f0b6b9ab3b6756fbad1aa1170e762

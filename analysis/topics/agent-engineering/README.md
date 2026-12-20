@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-19 06:45 ｜ 分析文章：22 篇 ｜ 来源公众号：7 个 ｜ 有效条目：69 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-20 14:02 ｜ 分析文章：23 篇 ｜ 来源公众号：7 个 ｜ 有效条目：74 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -34,7 +34,7 @@
 | C-023 | 实践 | 评测必须工程化为可测、可信、可优化的闭环：通过评测器校准、错误根因分析、可信评测流程和从单次评测到持续回归，同时推动 Agent 能力迭代与模型选型。 | 中 | 商家广告助手评测项目 | [美团技术团队 2026-11-17（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-17-agent评测白皮书-系列02-商家-ai-助手的评测与优化闭环实践-25f15d1f.md)<br>[玄姐聊 AGI 2026-12-15·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md)<br>[玄姐聊 AGI 2026-12-16·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) |
 | C-025 | 结论 | RSI 的关键在于“判”：先通过巡检证据确认失败，再做归因定责，把工具调用或 SOP 问题剔除，只让模型学习自己的错；修复构造按事发时 SOP 并混合多个 SOP 版本训练，OPSD 特权信息来自巡检归因。 | 中 | 生产客服 Agent 自进化 | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md)<br>[玄姐聊 AGI 2026-12-16·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) |
 | C-026 | 结论 | 仅看模拟测试通过率会误判模型质量：冷启动后模型模拟通过率从 79.0% 升至 93.0%，但巡检 Bad Case 率 6.42% 反而高于未训练基座 5.59% 和线上强模型 4.60%，线上满意度低 4.57 个百分点；因此上线需离线巡检综合分与真实缺陷分布共同把关。 | 中 | 客服 Agent 上线评估 | [美团技术团队 2026-11-26（官网）](../../../accounts/meituantech/articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md)<br>[玄姐聊 AGI 2026-12-16·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md)<br>[架构师 2026-12-18·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
-| C-027 | 结论 | Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。 | 高 | Codex Harness 平台架构 | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) |
+| C-027 | 结论 | Codex Harness 的核心不是“再调一次模型”，而是把模型输出放进受控工作流程：Model 在当前上下文提议下一步，Harness 负责上下文、工具路由、审批、沙箱、事件和恢复，Host 把整个过程放进 CLI/IDE/业务面板。 | 高 | Codex Harness 平台架构 | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)<br>[玄姐聊 AGI 2026-12-20·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 | C-028 | 实践 | Codex 用 Thread、Turn、Step、Item 表达不同时间尺度，并以 StepContext 在一次模型采样时冻结上下文、工具计划、环境与权限视图，使模型看到的工具说明和运行时实际分派来自同一份计划；run_turn 还需汇合输入队列、打断、自动压缩、工具结果与取消。 | 中 | Codex Harness 源码样本（2026-10 基线） | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md) |
 | C-029 | 结论 | 业务状态与运行状态必须分开：Thread/Turn/Item 保存运行过程，订单、退款、发布等事实仍归业务后端；turn/completed 只表示本轮 Agent 工作结束，不代表业务事务提交，工具 schema 也不能替代后端权限、幂等、审计与回滚。 | 高 | Agent 接入业务系统 | [架构师 2026-10-06（镜像）](../../../accounts/jiagoux/articles/2026-10/2026-10-06-codex-harness-源码拆解-agent-控制面如何嵌进业务系统-256e73e9.md)<br>[架构师 2026-12-14·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md) |
 | C-030 | 结论 | 生产级 Agent Protocol 的最小稳定表达集包括 Thread/Session、Run/Task、Step、Event、Artifact、Checkpoint 六类对象，配合 stream/interrupt/resume/cancel/retry 等生命周期操作；它们比任何具体框架 API 更稳定，分别回答长期任务、执行、步骤、进展、产物和恢复问题。 | 高 | Agent Runtime 协议抽象 | [玄姐聊 AGI 2026-08-17（镜像）](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md) |
@@ -66,6 +66,10 @@
 | C-066 | 结论 | 多版本 SOP 混合训练的目标是让模型学会“遵循输入里的那版策略”而非背住最新规则，但旧版 SOP 下是否仍照做尚未验证，训练混合多版本的收益目前只是推断。 | 中 | CARE 训练数据构造与作者自述局限 | [玄姐聊 AGI 2026-12-16](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) |
 | C-068 | 结论 | Claude Code 的 Bash 沙箱不是严格安全边界（内置 Read/Edit/Write、本地 MCP 与 Hook 运行在沙箱外），需要 Cloud Session 把执行面移到一次性 Ubuntu 机器隔离开发机凭据；真实密钥可由外层代理以 Network Secret 注入，模型与第三方依赖不接触明文。 | 高 | Claude Code Bash 沙箱与 Cloud Session 官方文档（2026-12） | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
 | C-069 | 结论 | 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。 | 高 | Claude Code Projects/云端会话与 GitHub PR 门禁（2026-12 官方文档与作者核查） | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
+| C-070 | 结论 | Robot-Use Agent 的价值不是在模型里重建机器人控制，而是把关节命令、末端位姿目标、完整技能三个层次的既有能力当作工具，按任务目标重新组合；接口每升高一层，调用方要管的执行细节少一层，可自由改变的行为也少一层。 | 中 | 以 SkyRUA、OpenRUA、Auriga、OpenSauce 等公开项目与论文为主线的架构分析 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
+| C-071 | 结论 | 机器人场景不能把请求当已完成状态变化，原因可归为四个约束：行动只能依据带误差的状态估计（信息）；观测到生效存在延迟，判断会过期，可写成 e + v×Δt ≤ ε 的保守不等式（时间）；坐标依附参考系而可行性依附机械本体边界（空间）；作用不可逆且终点相同不代表路径合规（过程）。 | 中 | 物理世界执行的 Agent 系统；软件工具不完全适用同一强度 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
+| C-072 | 实践 | 机器人 Agent 的反馈应按“改变什么”拆成控制环（改变正在发生的运动）、任务环（改变当前计划）、改进环（改变以后可用能力），而不是按时长分层；当慢决定的等待代价超过快环时间预算时，单串行循环会来不及，三环按证据改变的对象划分且可共享同一设备。 | 中 | 同时涉及物理执行与持续改进的 Agent 运行时设计 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
+| C-073 | 实践 | RUA 工程落地可按四组职责（时间管理、一致性管理、物理作用管理、证据管理）与四种信息载体（状态快照、动作提案、执行事件、验收记录）组织；常见错误是把待执行的计划、已执行的事实和对事实的判断存成同一个值。 | 中 | 第一版可用单进程加共享存储实现，划分目的是防止计划、事实、判断混存 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 
 ## 2. 重要事实与数据
 
@@ -86,6 +90,7 @@
 | C-056 | 数据 | 截至 2026 年 11 月 4 日的官方 API 口径，DeepSeek Harness 日活 154 万、日消耗约 92 万亿 Token、第三方插件约 3.5 万个，约 60% 的活跃用户装过或自己写过插件；团队公开目标是成为“Agent 时代的操作系统”。 | 低 | DeepSeek 团队自报的官方 API 口径，未经第三方审计 | [架构师 2026-12-14](../../../accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md) |
 | C-065 | 数据 | 小增量训练下把学习信号定义在模型自身输出上的在线自蒸馏（OPSD）比模仿固定文本的 SFT/DPO 更稳定：同等修复样本与预算下 SFT 训练中崩溃，DPO 模拟通过率仅 15.1%，OPSD 达 94.1%、Bad Case 1.97%、综合分 96.07。 | 中 | CARE 的消融实验与 OPSD 配置对比；仅尝试两个 K 值，不能推断 K 越小越好 | [玄姐聊 AGI 2026-12-16](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) |
 | C-067 | 数据 | Anthropic 2026 年 8 月公开的对照实验中，1,053 名付费测试者在人工审批下只拦住约 14% 被植入的危险命令，Auto Mode 分类器拦住 89%；该口径衡量撞上危险命令时的发现率，不能推算日常会话中的出现频率。 | 中 | Anthropic 2026-08 公开的厂商自述对照实验，测试环境、1,053 名付费测试者 | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
+| C-074 | 数据 | 同一模型下系统设计会显著改变结果：RoboDojo 上 Auriga 报告成功率 57.7%、参考接口 22.5%，移除机械臂执行负担的诊断条件为 76.2%；OpenSauce 报告真机到真机设置下无技能平均测试成功率 30.0%、有技能 94.4%。但因多机制同时变化，这些增益不能单独归因于某一项设计。 | 中 | 论文与公开项目的作者自报数字，配置由原作者团队完成 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -99,6 +104,7 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | 玄姐聊 AGI | 微信 | [从 Skydive 到 Robot Harness 架构设计拆解](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | 新增 C-070；支持 C-027；新增 C-071；新增 C-072；新增 C-073；新增 C-074 |
 | 2026-12-18 | 架构师 | 微信 | [Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | [分析 · workbuddy-daily-agent](analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | 支持 C-038；新增 C-067；支持 C-034；支持 C-039；新增 C-068；支持 C-026；新增 C-069 |
 | 2026-12-17 | 架构师 | 微信 | [Hermes Agent 上手机了，如何让你的个人 Agent 24 小时在线？](../../../accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | 支持 C-034；新增 C-058；新增 C-059；支持 C-020；新增 C-060；新增 C-061 |
 | 2026-12-16 | 字节跳动技术团队 | 微信 | [工作交给 Agent，如何保护敏感数据？](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md) | 新增 C-045；新增 C-046；新增 C-047 |
@@ -128,6 +134,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-20 14:02 | [从 Skydive 到 Robot Harness 架构设计拆解](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md)（[分析](analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md)） | 新增 C-070；支持 C-027；新增 C-071；新增 C-072；新增 C-073；新增 C-074 |
 | 2026-12-19 06:45 | [Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)（[分析](analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)） | 支持 C-038；新增 C-067；支持 C-034；支持 C-039；新增 C-068；支持 C-026；新增 C-069 |
 | 2026-12-18 06:46 | [智能客服 Agent 的 RSI 架构实战](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md)（[分析](analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md)） | 支持 C-024；支持 C-025；支持 C-026；新增 C-065；支持 C-023；新增 C-066 |
 | 2026-12-18 06:46 | [Agent 架构设计与落地实践](../../../accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md)（[分析](analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md)） | 支持 C-038；新增 C-062；支持 C-039；新增 C-063；新增 C-064；支持 C-031；支持 C-023 |
@@ -139,4 +146,3 @@
 | 2026-12-17 06:36 | [拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)（[分析](analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)） | 新增 C-040；新增 C-041；新增 C-042；新增 C-043；新增 C-044 |
 | 2026-12-16 00:07 | [Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)（[分析](analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)） | 新增 C-036；新增 C-037；新增 C-038；新增 C-039 |
 | 2026-12-15 20:32 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md)（[分析](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md)） | 新增 C-033；新增 C-034；新增 C-035 |
-| 2026-12-15 20:32 | [Agent 运行时协议技术架构解构](../../../accounts/beautyarch/articles/2026-08/2026-08-17-agent-运行时协议技术架构解构-6c9b202b.md)（[分析](analyses/2026-08/2026-08-17-beautyarch-agent-运行时协议技术架构解构-6c9b202b.md)） | 新增 C-030；新增 C-031；新增 C-032 |
