@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: foundation-models
-next_claim_number: 15
-updated_at: '2026-12-17T06:36:41+08:00'
+next_claim_number: 21
+updated_at: '2026-12-21T10:32:48+08:00'
 claims:
 - id: C-001
   kind: data
@@ -336,6 +336,144 @@ claims:
     event: created
     analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-16-alitech-qwen-svg-统一代码表征-码出万形万声-ba55d49d.md
     note: ''
+- id: C-015
+  kind: fact
+  statement: Anthropic 2026-12-18 公告称，从下一代 Claude Opus 起，公开模型将拦截与大语言模型预训练相关的研究请求，拦截涵盖所有模型规模，涉及预训练数据、分词器、模型架构、优化器、扩展规律等研究；同时内部研究模型不受这些限制，且自 2026 年 11 月 Fable 5.2 起已在训练阶段放慢公开模型在 LLM 研发上的能力增长。
+  evidence: 文章引述 12 月 18 日联合创始人 Sam McCandlish 的公告：下一代 Opus 起拦截 LLM 预训练研究请求，API 侧由开发者决定是否开启回退，官方 App 自动转给较早模型；11 月 Fable 5.2 发布说明已披露训练阶段压低 AI 研发相关能力，目标是不让公开模型在该领域明显超过 Claude Opus 5.5；公告明确“涵盖所有模型规模”并写明“我们的内部研究模型没有这些限制”。
+  confidence: high
+  scope: Anthropic 2026-12-18 公告与 2026-11 Fable 5.2 发布说明（截至文章发布）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
+- id: C-016
+  kind: data
+  statement: Anthropic Institute 2026-12-15 报告披露：截至 2026 年 10 月公司约 5,300 名员工，主力内部平台同时运行约 43,000 个 Agent，主代码仓库超过 90% 的合并变更由 Agent 编写；与 2025 年秋季相比 Agent 总干活时长增长约 500 倍，2026 年 3 至 10 月人工耗时超过一周的长任务占 Agent 输出 Token 比例从 4% 升至约 70%。
+  evidence: 文章第一段与第一章引述 12 月 15 日 Anthropic Institute 报告中的上述数字，并注明 43,000 个 Agent 是整个主力内部平台的并发规模，公开材料不能证明它们全部运行在不受限制的研究模型上。
+  confidence: medium
+  scope: Anthropic 内部平台自报数据，截至 2026 年 10 月；不能推断 Agent 使用的模型是否受限制
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
+- id: C-017
+  kind: conclusion
+  statement: Anthropic 的限制分为运行期拦截/回退与训练阶段能力调整两类：运行期拒答可在 App 中看到回退结果，而训练阶段的能力压低很难从单次 API 调用判断；官方对照评测中 Fable 5.2 在四项编程/机器学习指标上与未调整版本的差异 95% 置信区间均跨零，既不能证明无影响也不能排除能力下降。
+  evidence: 文章第一章对比表区分运行期拦截与训练阶段调整，并列出官方内部对照：Fable 5.2 编程 75.9 对 77.3（差 -1.4）、内部 PR 82.9 对 85.0（差 -2.1）、应用机器学习 73.1 对 72.1（差 +1.0）、机器学习方法 61.4 对 61.0（差 +0.4），四项 95% 置信区间均跨零；作者同时指出训练调整手法未公开无法复现，并引 Tejas Kumar 的 PreTrainBench 结果 Fable 5.2 26.5 低于 Opus 5.5 31.8，但两模型差异牵涉多变量不能单独归因于限制。
+  confidence: medium
+  scope: Anthropic 自报内部对照评测与单一外部基准，缺少训练细节与独立复现
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
+- id: C-018
+  kind: viewpoint
+  statement: Anthropic 以“算力倍增器”式算法效率难以管控、递归研发可能加速失控为核心理由限制公开模型，但公告同时豁免内部研究模型并呼吁立法设置等待期与叫停权；文章认为这使安全收益与商业护城河绑定，形成既当选手又当裁判的制衡缺口。
+  evidence: 文章第二、三章引述公告将算法改进类比为算力倍增器、称其传播难控，并引 Sam McCandlish 称今年多数 Claude 训练算力低于 1e26 FLOPs、12 月 10 日风险报告称内部模型 Model 7 已跨过关键领域研发自动化门槛；同时列出内部预训练仍可开展（大规模预训练推迟至少六周、14 天等待期仅试行且未覆盖报告模型、小规模研发与后训练未暂停）与公开用户的限制对照；文章指出公告呼吁立法给前沿厂商 60 到 90 天等待期和政府叫停权，并引用 Hacker News 的反方与正方争议，结论是结构失衡需要可验证的制衡。
+  confidence: medium
+  scope: 基于 Anthropic 公告、12 月 10 日风险报告与公开社区讨论的评论性分析
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
+- id: C-019
+  kind: practice
+  statement: 接入 Claude API 需处理三个拒答/回退工程盲点：安全拒答可能返回 HTTP 200 且 stop_reason 为 refusal（批量接口结果也可能是 succeeded 中套 refusal）；服务端回退需显式开启，命中约 1 小时的粘性路由时后续请求可能直接由旧模型回答且无回退提示，应核对 response.model、stop_reason、stop_details.category 与 usage.iterations 中的 fallback_message；命中 bio、frontier_llm、reasoning_extraction 的拒答即使零输出也会按运行模型计费并扣配额，顶层 usage 不汇总各跳明细。
+  evidence: 文章第四章对照 Claude 官方《Refusals and fallback》文档：触发分类器时返回标准 HTTP 200、stop_reason 变成 refusal、stop_details.category 标出分类；Message Batches 被拒条目返回 result.type 为 succeeded，内部才是 refusal；服务端回退为 Beta 且需开发者显式启用，Sticky Routing 按对话前缀哈希尽力而为记忆约 1 小时，命中时模型 A 不再运行并可能没有 fallback 内容块；建议记录 response.model、stop_reason、stop_details.category、usage.iterations 的 fallback_message，且工具内部拉起的子 Agent 需单独配置回退；官方文档称 bio/frontier_llm/reasoning_extraction 拒答零输出也照常计费并扣速率配额，顶层 usage 只记最终返回的那次调用，不汇总各跳。
+  confidence: high
+  scope: Claude Messages API/Batches 文档（2026-12-20 采集）；服务端回退处于 Beta，不同云平台支持有差异
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
+- id: C-020
+  kind: viewpoint
+  statement: 文章建议把开放权重与自托管纳入模型风险账本，重点核对三件事：模型版本能否锁死、升级节奏与回归测试归谁管、许可证内的使用边界由谁定；但自托管不会自动消除训练阶段带有的限制，也不等于能力立刻追平闭源旗舰。
+  evidence: 文章第五章列出重新审视开放权重模型时的三个工程问题（版本能否锁死、升级节奏归谁管、使用边界谁来定），并提醒自托管既不自动抹掉训练阶段限制，也不意味能力能立刻追平闭源旗舰，显卡和运维都是实打实成本；同时称盘清业务离厂商安全红线距离、预留评估基准和切换余地更从容。
+  confidence: medium
+  scope: 依赖闭源前沿模型的研发团队（作者建议）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-20:f6522129
+    article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    published_at: '2026-12-20T22:40:29+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:48+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:48+08:00'
+    event: created
+    analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+    note: ''
 changelog:
 - at: '2026-12-15T20:31:00+08:00'
   article_uid: meituantech:2026-11-02:8ed6b05d
@@ -428,3 +566,35 @@ changelog:
     claim_id: C-014
     targets: []
   analysis_hash: sha256:351b7c924f44cbc6c3f2805f98ec5a6fdb0ed50392b905fff6930c0afc030707
+- at: '2026-12-21T10:32:48+08:00'
+  article_uid: jiagoux:2026-12-20:f6522129
+  account: jiagoux
+  title: Anthropic 开始限制 Claude 研发下一代 AI，自家研究模型除外
+  article: accounts/jiagoux/articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+  analysis: analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-015
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-016
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-017
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-018
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-019
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-020
+    targets: []
+  analysis_hash: sha256:09bf6a6d9af1d72a9317e6fbc8542fe39ff6cee8999379faaea67ebef4030541

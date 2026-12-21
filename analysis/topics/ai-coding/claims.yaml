@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 84
-updated_at: '2026-12-19T17:21:37+08:00'
+next_claim_number: 88
+updated_at: '2026-12-21T10:32:43+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -852,6 +852,13 @@ claims:
     published_at: '2026-12-18T18:40:15+08:00'
     role: support
     added_at: '2026-12-19T06:45:42+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: support
+    added_at: '2026-12-21T10:32:43+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -864,6 +871,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
     note: 补充将验证过的工程规约与交付流程跨业务线复用的组织案例，对应 Harness 的 Reuse 机制。
+  - at: '2026-12-21T10:32:43+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: 补充“组织能力复用与持续演进”作为 Harness 评价维度，呼应 C-035 的 Exploration/Reuse 与反对只看覆盖率的评价口径。
 - id: C-036
   kind: conclusion
   statement: 企业 AI Native 转型的难点不只是智能能力，而是建立一套与智能能力相匹配的研发工程体系；让一个工程师用 AI 提效与让整个研发组织实现 AI Native 是两件不同的事，单团队有效实践迁移到其他团队会遇到不同研发场景与工程约束。
@@ -1224,6 +1235,13 @@ claims:
     published_at: '2026-05-31T17:21:00+08:00'
     role: origin
     added_at: '2026-12-16T00:20:51+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: support
+    added_at: '2026-12-21T10:32:43+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1232,6 +1250,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-05/2026-05-31-dolphin07-用-spec-驱动-ai-编程半年-我总结了四个大多数人踩的坑-d9300586.md
     note: 具体工具能力描述为当时版本，可能变化。
+  - at: '2026-12-21T10:32:43+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: 为“控制左移有经济学边界、不应所有需求上 SDD”补充 2026-12 年度回顾中的成本视角；叠加实测结论已见 C-058，不另立新结论。
 - id: C-052
   kind: data
   statement: 百人级前后端团队半年、30+ 中大型需求实测：Spec 驱动下编码提速可达约 10 倍（一天模块 20 分钟出初稿），但端到端交付只缩短约 13%；真正有正 ROI 的只有约 20% 需求（主要是多模块联动中大型需求），其余约 80% 不如直接写代码快；55% 小需求写 spec 的时间超过直接写代码。
@@ -1564,6 +1586,13 @@ claims:
     published_at: '2026-12-19T08:00:00+08:00'
     role: support
     added_at: '2026-12-19T17:21:37+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: support
+    added_at: '2026-12-21T10:32:43+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1576,6 +1605,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
     note: 补充了成本、评审和缺陷维度，强化“过程记录不能直接当作提效结论”的边界。
+  - at: '2026-12-21T10:32:43+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: 补充有对照意识与边界声明的练习数据，佐证“记录与结果不能脱离样本边界和对照直接当提效结论”。
 - id: C-066
   kind: conclusion
   statement: 多开几个 AI 做交叉验收不能替代独立标准答案：三 AI 投票在 277 次运行中只抓出约 5% 的代码错误且约一半误报，需求清单裁判只抓出 26 个计划错误中的 1 个；串行 AI 审查还存在不对称放行级联，首位批准后第二位推翻比例为 0%。
@@ -1990,6 +2023,98 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
     note: 同时呈现质量收益与返工限制，避免只引用正向指标。
+- id: C-084
+  kind: conclusion
+  statement: 企业级 Spec Coding 的本质，是把原本依附于人的技术管理能力（业务理解、架构原则与质量意识）转译为智能可以消费、执行和验证的工程契约；AI 同时放大生产力与工程价值的长期差距，今天的代码质量决定明天的智能生产效率。
+  evidence: 文章 01 节指出代码既是本次智能生产的结果，也是下一次智能生产的输入，清晰的架构、正确的抽象与可靠的测试会降低后续 Agent 的理解与验证成本，反之混乱代码会污染未来上下文；并称过去企业通过培养人传递业务知识、架构原则与质量意识，当人从执行者变为任务委托者，这条管理传导链路出现断层，因此广义 Spec 的本质不是生成更完整的需求文档，而是将技术管理能力转化为工程契约。
+  confidence: medium
+  scope: 企业级 AI Coding 与研发组织治理（作者 2026 年实践总结）
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:43+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: ''
+- id: C-085
+  kind: practice
+  statement: 企业级 Spec Coding 依靠四项机制落地：规约转译（把专家决策过程重构为可执行工程语义与可检验约束，而非文档转换）、规约管理（统一资产协议、版本治理与消费机制，团队用 Git 自主维护并按任务装配，而非统一所有研发规范）、规约执行（沉淀企业独有 Context、保持 Harness 开放并复用原生 Agent 的持续进化）、规约验证（测试、评审和门禁各自承担独立验证责任，并保留版本、过程与证据）。
+  evidence: 文章 02 节提出“治理边界，开放过程”，并分述四项机制：以通用支付“接口必须幂等”为例说明幂等键选择、并发处理、例外边界才是可执行工程语义；规约管理称应统一资产协议/版本治理/消费机制而非所有研发规范；规约执行提出不要把长期竞争力建立在弥补模型短期能力缺陷上，应投入独有 Context 并复用原生 Agent（水涨船高模型）；规约验证称可靠性取决于善于验证而非相信智能，测试、评审、门禁分工并保留证据。
+  confidence: medium
+  scope: 采用 Spec Coding / Coding Harness 的企业研发组织
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:43+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: 文章对 C-033“统一工程契约而非统一研发路径”的扩展，给出规约转译/管理/执行/验证四项机制框架。
+- id: C-086
+  kind: conclusion
+  statement: 同一套工程机制对不同能力成员的边际收益不同；评估组织提效必须把骨干工程师的效率损失计入成本、把普通成员交付能力的提升计入收益，看整体交付收益而非明星工程师的单次执行速度。
+  evidence: 误区四明确同一套工程机制对不同能力的人有不同边际收益，骨干的效率损失需要计入成本，普通成员交付能力的提升也应计入收益；并称让少数人的经验变成多数人的能力才是组织工程能力建设的价值，组织提效看整体交付收益。
+  confidence: medium
+  scope: 团队级 AI Coding 工程机制评价
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:43+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: ''
+- id: C-087
+  kind: conclusion
+  statement: Context、Verification 与 Gate 三者不可相互替代：Context 提高正确执行的概率，Verification 发现实际偏差，Gate 守住工程底线；一条正确的规则仍可能未加载、被误解或在执行中被遗漏。
+  evidence: 误区五指出一条正确规则仍可能未加载、被误解或在执行中被遗漏；Context 提高正确执行的概率，Verification 发现实际偏差，Gate 守住工程底线，三者不可相互替代。
+  confidence: medium
+  scope: AI Coding 工程治理机制设计
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-20:c86eeb06
+    article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    published_at: '2026-12-20T18:15:23+08:00'
+    role: origin
+    added_at: '2026-12-21T10:32:43+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-21T10:32:43+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -2558,3 +2683,42 @@ changelog:
     claim_id: C-083
     targets: []
   analysis_hash: sha256:4e21e37f8806bd6d0a51f78744fc9ac90e847bcb6241fedb5ef79369c77e09e6
+- at: '2026-12-21T10:32:43+08:00'
+  article_uid: dolphin07:2026-12-20:c86eeb06
+  account: dolphin07
+  title: 企业级 Spec Coding：从个体 AI 提效到组织工程能力
+  article: accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-084
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-085
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-051
+  - key: c4
+    relation: new
+    claim_id: C-086
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-087
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-065
+  - key: c7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-035
+  analysis_hash: sha256:7ef7148c65dec9b4204af3df29284c230a1817790c59825f3408f3844f125c63

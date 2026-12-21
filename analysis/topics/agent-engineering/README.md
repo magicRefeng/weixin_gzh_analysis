@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-20 14:02 ｜ 分析文章：23 篇 ｜ 来源公众号：7 个 ｜ 有效条目：74 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-21 10:32 ｜ 分析文章：24 篇 ｜ 来源公众号：7 个 ｜ 有效条目：78 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -70,6 +70,10 @@
 | C-071 | 结论 | 机器人场景不能把请求当已完成状态变化，原因可归为四个约束：行动只能依据带误差的状态估计（信息）；观测到生效存在延迟，判断会过期，可写成 e + v×Δt ≤ ε 的保守不等式（时间）；坐标依附参考系而可行性依附机械本体边界（空间）；作用不可逆且终点相同不代表路径合规（过程）。 | 中 | 物理世界执行的 Agent 系统；软件工具不完全适用同一强度 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 | C-072 | 实践 | 机器人 Agent 的反馈应按“改变什么”拆成控制环（改变正在发生的运动）、任务环（改变当前计划）、改进环（改变以后可用能力），而不是按时长分层；当慢决定的等待代价超过快环时间预算时，单串行循环会来不及，三环按证据改变的对象划分且可共享同一设备。 | 中 | 同时涉及物理执行与持续改进的 Agent 运行时设计 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 | C-073 | 实践 | RUA 工程落地可按四组职责（时间管理、一致性管理、物理作用管理、证据管理）与四种信息载体（状态快照、动作提案、执行事件、验收记录）组织；常见错误是把待执行的计划、已执行的事实和对事实的判断存成同一个值。 | 中 | 第一版可用单进程加共享存储实现，划分目的是防止计划、事实、判断混存 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
+| C-075 | 实践 | Auto Mode 不是“全部允许”且不依赖仓库内配置：其配置只从个人设置、企业托管、--settings 或 SDK 读取，应按 environment/allow/soft_deny/hard_deny 声明信任边界并保留 $defaults，清理可能绕过分类器的旧 allow 规则，并用 /auto-mode-setup 与 claude auto-mode critique 检查歧义。 | 中 | Claude Code Auto Mode 配置（2026-12 官方实践） | [玄姐聊 AGI 2026-12-21](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) |
+| C-076 | 实践 | 完成标准必须由不可跳过的机制强制执行：改代码前先写并提交验收测试，把测试目录加入拒绝规则避免 Agent 修改测试制造“全绿”；verify Skill 真正启动应用走用户流程但只是指令；Stop Hook 以退出码 2 把失败回传让 Claude 继续修复（0 才能停止），最终每个 PR 由同一 scripts/check.sh 在 CI 复验，并以 CODEOWNERS 与分支保护保护测试和检查文件。 | 高 | Claude Code Hooks/CI/分支保护（2026-12 官方实践） | [玄姐聊 AGI 2026-12-21](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) |
+| C-077 | 实践 | 人工审查投入应与修改风险匹配且风险等级不能由生成代码的 Agent 自行判断：文档/文案等小改自动审查通过后可免人工，普通产品修改 1 人，高风险修改 2 人；可用最近 10 个已合并 PR 找高风险目录并加入 CODEOWNERS，由未参与编写、上下文全新的独立 Claude 会话先审查 PR，并限制 Nit 数量避免风格问题引发无限修复循环。 | 中 | Claude Code/Code Review 与人工审查流程（作者归纳的官方实践） | [玄姐聊 AGI 2026-12-21](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) |
+| C-078 | 实践 | 验证机制就位后，可用主会话作为编排者接收整体目标、拆分任务、为不同任务启动子会话，并检查回报是否附测试输出、继续跟进 PR；但每个线程都是完整会话并消耗用量，“最多三个线程”只是提示词要求而非系统硬限制，云端 Project 线程不继承仓库拒绝规则与 Hook。 | 中 | Claude Code Projects 多会话编排（2026-12 官方文档） | [玄姐聊 AGI 2026-12-21](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) |
 
 ## 2. 重要事实与数据
 
@@ -104,6 +108,7 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | 玄姐聊 AGI | 微信 | [Anthropic 官方：重新思考 Claude Code 最佳实践](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | 重复并入 C-038；重复并入 C-068；新增 C-075；新增 C-076；新增 C-077；新增 C-078 |
 | 2026-12-20 | 玄姐聊 AGI | 微信 | [从 Skydive 到 Robot Harness 架构设计拆解](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | 新增 C-070；支持 C-027；新增 C-071；新增 C-072；新增 C-073；新增 C-074 |
 | 2026-12-18 | 架构师 | 微信 | [Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | [分析 · workbuddy-daily-agent](analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | 支持 C-038；新增 C-067；支持 C-034；支持 C-039；新增 C-068；支持 C-026；新增 C-069 |
 | 2026-12-17 | 架构师 | 微信 | [Hermes Agent 上手机了，如何让你的个人 Agent 24 小时在线？](../../../accounts/jiagoux/articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | 支持 C-034；新增 C-058；新增 C-059；支持 C-020；新增 C-060；新增 C-061 |
@@ -134,6 +139,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-21 10:32 | [Anthropic 官方：重新思考 Claude Code 最佳实践](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md)（[分析](analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md)） | 重复并入 C-038；重复并入 C-068；新增 C-075；新增 C-076；新增 C-077；新增 C-078 |
 | 2026-12-20 14:02 | [从 Skydive 到 Robot Harness 架构设计拆解](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md)（[分析](analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md)） | 新增 C-070；支持 C-027；新增 C-071；新增 C-072；新增 C-073；新增 C-074 |
 | 2026-12-19 06:45 | [Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)（[分析](analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)） | 支持 C-038；新增 C-067；支持 C-034；支持 C-039；新增 C-068；支持 C-026；新增 C-069 |
 | 2026-12-18 06:46 | [智能客服 Agent 的 RSI 架构实战](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md)（[分析](analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md)） | 支持 C-024；支持 C-025；支持 C-026；新增 C-065；支持 C-023；新增 C-066 |
@@ -145,4 +151,3 @@
 | 2026-12-17 06:36 | [工作交给 Agent，如何保护敏感数据？](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md)（[分析](analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md)） | 新增 C-045；新增 C-046；新增 C-047 |
 | 2026-12-17 06:36 | [拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践](../../../accounts/tencenttech/articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)（[分析](analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md)） | 新增 C-040；新增 C-041；新增 C-042；新增 C-043；新增 C-044 |
 | 2026-12-16 00:07 | [Claude Code 删掉 80% 系统提示词：AI Agent 的治理正在从文字迁移到系统](../../../accounts/dolphin07/articles/2026-07/2026-07-26-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)（[分析](analyses/2026-07/2026-07-26-dolphin07-claude-code-删掉-80-系统提示词-ai-agent-的治理正在从文字迁移到系统-139884e0.md)） | 新增 C-036；新增 C-037；新增 C-038；新增 C-039 |
-| 2026-12-15 20:32 | [Personal Agent 架构设计剖析](../../../accounts/beautyarch/articles/2026-10/2026-10-28-personal-agent-架构设计剖析-3ced0bd3.md)（[分析](analyses/2026-10/2026-10-28-beautyarch-personal-agent-架构设计剖析-3ced0bd3.md)） | 新增 C-033；新增 C-034；新增 C-035 |

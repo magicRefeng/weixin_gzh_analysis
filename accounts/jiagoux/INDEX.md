@@ -5,13 +5,14 @@
 - **微信号**：JiaGouX
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构
-- **归档统计**：共 225 篇 ｜ 已分析 225 篇 ｜ 待分析 0 篇
+- **归档统计**：共 226 篇 ｜ 已分析 226 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | 微信 | [Anthropic 开始限制 Claude 研发下一代 AI，自家研究模型除外](articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md) | [基础大模型与前沿研究](../../analysis/topics/foundation-models/README.md)<br>[分析文件](../../analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md) | 已分析 | 2026-12-21 10:28 |
 | 2026-12-18 | 微信 | [Claude Code 官方重新思考最佳实践：模型变强了，开发方式也该变了](articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) | 已分析 | 2026-12-19 06:42 |
 | 2026-12-17 | 微信 | [Hermes Agent 上手机了，如何让你的个人 Agent 24 小时在线？](articles/2026-12/2026-12-17-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-17-jiagoux-hermes-agent-上手机了-如何让你的个人-agent-24-小时在线-e8c10557.md) | 已分析 | 2026-12-18 06:44 |
 | 2026-12-15 | 微信 | [模型升级了，你的 AGENTS.md 可能也该改了](articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md) | 已分析 | 2026-12-17 12:59 |

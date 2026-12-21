@@ -5,13 +5,14 @@
 - **微信号**：beautyArch
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发
-- **归档统计**：共 6 篇 ｜ 已分析 6 篇 ｜ 待分析 0 篇
+- **归档统计**：共 7 篇 ｜ 已分析 7 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | 微信 | [Anthropic 官方：重新思考 Claude Code 最佳实践](articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | 已分析 | 2026-12-21 10:28 |
 | 2026-12-20 | 微信 | [从 Skydive 到 Robot Harness 架构设计拆解](articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | 已分析 | 2026-12-20 14:02 |
 | 2026-12-19 | 微信 | [AI 辅助开发架构设计与实战：CodeLink 案例](articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | 已分析 | 2026-12-19 17:17 |
 | 2026-12-16 | 微信 | [智能客服 Agent 的 RSI 架构实战](articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-beautyarch-智能客服-agent-的-rsi-架构实战-a215f597.md) | 已分析 | 2026-12-18 06:44 |
