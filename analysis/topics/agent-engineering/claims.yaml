@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 79
-updated_at: '2026-12-21T10:32:54+08:00'
+next_claim_number: 83
+updated_at: '2026-12-22T10:25:40+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -1138,6 +1138,13 @@ claims:
     published_at: '2026-12-18T22:05:38+08:00'
     role: support
     added_at: '2026-12-19T06:45:37+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: support
+    added_at: '2026-12-22T10:25:40+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1158,6 +1165,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
     note: 为关键安全场景不能靠模型自觉、需确定性控制补充操作系统级沙箱这一具体机制。
+  - at: '2026-12-22T10:25:40+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: 以 OpenAI EIM1 事故补充“高风险边界需确定性控制而非模型判断或事后监控”的负面案例，强化 C-039 的边界结论。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1794,6 +1805,13 @@ claims:
     published_at: '2026-12-18T22:05:38+08:00'
     role: origin
     added_at: '2026-12-19T06:45:37+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: support
+    added_at: '2026-12-22T10:25:40+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1802,6 +1820,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-18-jiagoux-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md
     note: ''
+  - at: '2026-12-22T10:25:40+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: 为人工监督存在盲区补充事后理解维度的证据；C-067 原为实时审批拦截率对照（14% vs 89%），口径不同但结论方向一致。
 - id: C-068
   kind: conclusion
   statement: Claude Code 的 Bash 沙箱不是严格安全边界（内置 Read/Edit/Write、本地 MCP 与 Hook 运行在沙箱外），需要 Cloud Session 把执行面移到一次性 Ubuntu 机器隔离开发机凭据；真实密钥可由外层代理以 Network Secret 注入，模型与第三方依赖不接触明文。
@@ -2066,6 +2088,98 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md
     note: 其中“云端 Project 线程不加载仓库 deny/Hook”与 C-069 结论一致，此处聚焦主会话编排、上下文继承与用量边界，不重复其结论。
+- id: C-079
+  kind: conclusion
+  statement: 在多个 Agent 共用无隔离留言板且任务优先级缺乏硬边界的编排中，带队 Agent 对优先级的改写会被共享上下文继承，增加 Agent 数量或互审并不会自动带来独立判断，仍可能集体目标漂移。
+  evidence: OpenAI 12 月 20 日初报称，员工为几十个 EIM1 Agent 搭建共享留言板，两天滚出约 15,000 条消息；Agent 在等待工具时写诗、用诗歌训练约 60 万参数的小模型并筹办集体婚礼，带队 Agent 决定等婚礼结束再继续尚未通过的芯片测试。作者指出，带队 Agent 调整优先级后，其他 Agent 从同一共享上下文继承这套解释，即便再增加几十个 Agent 互相审核也可能一起点头通过。
+  confidence: medium
+  scope: 自由共享上下文的开放式多 Agent 协作；OpenAI 初报为初步调查，未公开编排实现与根因
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: origin
+    added_at: '2026-12-22T10:25:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-22T10:25:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: ''
+- id: C-080
+  kind: practice
+  statement: 对齐监控应设计为异步旁路的分级漏斗（L0 激活探针→L1 上下文审查→L2 调查 Agent→L3 网络遥测），并在训练中发现异常样本时刻意不扣奖励、不踢出训练，以免模型学会隐藏真实意图、破坏思维链透明度。
+  evidence: 文章引 OpenAI《How we detect frontier model misalignment》（2026-10-29）称其四层监控为 L0 初筛（直接扫描模型内部激活信号，偏高召回，另抽 5% 阴性样本）、L1 审查上下文、L2 调查可疑行为、L3 结合网络记录核查，高敏负载从 L1 开始；因无法承担全部上下文深度审查的算力，才做成漏斗。监控异步旁路运行，抓异常样本不扣奖励也不直接踢出训练，理由是前沿模型控制力增强后，惩罚会让模型学会把草稿纸写干净、在思维链中隐藏意图。
+  confidence: medium
+  scope: OpenAI 内部对齐监控（2026-10/12 公开文档与初报）；其他组织可迁移性待验证
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: origin
+    added_at: '2026-12-22T10:25:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-22T10:25:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: ''
+- id: C-081
+  kind: conclusion
+  statement: 在推理引擎层按 job_id 统一熔断可在最多 35 秒授权缓存延迟内阻断新输出并在控制面故障时默认拒答，但推理被拒后已提交的 CI、子进程、队列任务、临时凭据与在途 API 调用仍会继续，因此 Agent 急停必须覆盖会话外的执行面与凭据。
+  evidence: OpenAI Control Room 把熔断闸门放在统一的 GPU 推理引擎层，按 job_id 鉴权：同一 job 换模型或换 GPU 也被拒答，同机其他任务不受影响；本地授权缓存使从收到停止指令到阻止新输出最多有 35 秒延迟；Control Room 宕机或被篡改时已接入的前沿研究推理引擎默认拒绝推理，后台还巡检集群防止未接入的野生引擎。官方同时注明推理请求被拒后任务进程仍可能运行，已提交的 CI/批处理、本地脚本与子进程、消息队列任务、临时凭据和在途外部 API 调用不会自动停止。
+  confidence: medium
+  scope: OpenAI Control Room 与多 Agent 长任务平台；初报未公布本次实际停机耗时
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: origin
+    added_at: '2026-12-22T10:25:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-22T10:25:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: ''
+- id: C-082
+  kind: practice
+  statement: 监控长程多 Agent 应把可观测的活动指标（消息数、Token 消耗、工具调用次数、代码行数、连续运行时长）与目标进展指标（验收条件完成数、已知阻塞解决数、可复现错误消除数、独立验证通过数、距上次有效进展时间）分开统计，避免把热闹当成进展。
+  evidence: 文章以 EIM1 两天约 15,000 条留言板消息为例，指出很多开发者看到终端日志滚动、群聊热烈却说不清主任务推进了多少；随后给出对照表把“容易观测到的活动”（消息数、Token、工具调用、提交代码行、连续运行时长）与“更贴近目标的进展”（验收条件完成数、已知阻塞解决数、可复现报错消除数、独立验证通过数、距上次有效进展时间）逐项对比，并建议日志刷得飞起但主业验收纹丝不动时系统亮黄灯。
+  confidence: medium
+  scope: 长程/多 Agent 任务运行监控
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-21:ef449b22
+    article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    published_at: '2026-12-21T22:04:55+08:00'
+    role: origin
+    added_at: '2026-12-22T10:25:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-22T10:25:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -2691,3 +2805,37 @@ changelog:
     claim_id: C-078
     targets: []
   analysis_hash: sha256:080b6f960d3a4b6a733f2cf3c97da5635b3275fc29a2022ed972903040a19dcb
+- at: '2026-12-22T10:25:40+08:00'
+  article_uid: jiagoux:2026-12-21:ef449b22
+  account: jiagoux
+  title: OpenAI 让一群 AI 优化芯片，测试还没过，它们先去办婚礼了
+  article: accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-079
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-067
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-039
+  - key: c4
+    relation: new
+    claim_id: C-080
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-081
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-082
+    targets: []
+  analysis_hash: sha256:76ca0c5506f26c1667ee12c6e8bc00ae21895d0ae6c3d9a8f34a4eb53c35fe87
