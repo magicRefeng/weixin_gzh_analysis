@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 83
-updated_at: '2026-12-22T10:25:40+08:00'
+next_claim_number: 89
+updated_at: '2026-12-23T10:25:34+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -118,6 +118,13 @@ claims:
     published_at: '2026-12-14T22:45:52+08:00'
     role: support
     added_at: '2026-12-17T13:00:15+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-23T10:25:34+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -130,6 +137,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
     note: 补充了工具定义与工具指南同样受上下文规模约束的证据，按需加载不仅适用于项目文档，也适用于外部工具目录。
+  - at: '2026-12-23T10:25:34+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: 补充了企业业务 Agent 用渐进式技能加载与动态工具注册控制上下文规模的具体实现证据。
 - id: C-006
   kind: conclusion
   statement: 只靠开放协议不足以支撑企业协作：Agent Plugins 1.0 目前未包含 hooks，自动记忆流转存在规范空白；团队场景还需要多租户隔离、个人记忆隔离和目录级权限管理。
@@ -1736,6 +1747,13 @@ claims:
     published_at: '2026-12-15T08:00:00+08:00'
     role: origin
     added_at: '2026-12-18T06:46:22+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-23T10:25:34+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1744,6 +1762,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
     note: ''
+  - at: '2026-12-23T10:25:34+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: 补充了“需要并行/上下文隔离才拆子 Agent”之后的生产实现证据：拆分带来的限流、超时、取消与异常隔离必须整体设计。
 - id: C-065
   kind: data
   statement: 小增量训练下把学习信号定义在模型自身输出上的在线自蒸馏（OPSD）比模仿固定文本的 SFT/DPO 更稳定：同等修复样本与预算下 SFT 训练中崩溃，DPO 模拟通过率仅 15.1%，OPSD 达 94.1%、Bad Case 1.97%、综合分 96.07。
@@ -2180,6 +2202,144 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
     note: ''
+- id: C-083
+  kind: practice
+  statement: 业务中台 Agent 把能力拆成工具与技能两层：工具是可被运行时校验的标准化能力（权限在工具内判断、结果统一截断与外置、失败也作为结果回传），技能是写给模型看的业务操作手册（强制规则、可用工具、处理流程），接口调整只改工具、规则调整只改文档。
+  evidence: 文章给出具体实现：工具用 @Tool/@ToolParam 注解声明名称与说明，数据权限在工具内按 user 过滤，长结果截断、大结果落对象存储只回引用，失败必须作为结果返回模型；技能是带 name/description 元信息的 Markdown（如 business_data_query 的强制规则：日期粒度优先、未指定部类不传参、同比环比先对齐窗口数）；据此划分边界：离开业务判断还有意义的能力进公共工具池，必须依附业务判断的写成技能规则，团队已沉淀 280 个业务工具、65 个业务技能。
+  confidence: medium
+  scope: 某业务中台团队基于 AgentScope Java 的生产实践（单一企业案例）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: ''
+- id: C-084
+  kind: practice
+  statement: 工具结果应作为上下文外的数据资产治理：超过约 5 万字符、20 个 List 元素、100 个 Map key 的结果转 Parquet 存对象存储，只返回截断预览、toolCallId 与回查提示，且截断必须统一发生在结果进入 Memory 与 Tracer 之前。
+  evidence: 文章描述链路：原始 JSON→结构规范化（复杂 Map 打平为 K/V 再转 DuckDB STRUCT）→DuckDB 转 Parquet→上传对象存储→返回截断预览+toolCallId+回查提示；回查分三段：先 probe 了解字段结构，再用条件 SQL 或聚合缩小范围，用户要全部明细时由工具内部写 Excel 作为交付物；之所以只在框架外置结果可用回查，是避免误认普通分页提示；此前只截断 ToolResultBlock 会导致 Memory 仍存原文、Tracer 提前拿到大对象，所以处理点放在进入 Memory 和 Tracer 之前。
+  confidence: medium
+  scope: 业务中台 Agent 工具结果治理；阈值为该团队当前通用配置（约 5 万字符/20 List 元素/100 Map key）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: ''
+- id: C-085
+  kind: conclusion
+  statement: 上下文压缩需要从“执行一次动作”改为“迭代收敛到阈值”：首个成功策略即返回会出现压缩成功但上下文仍超窗口，应循环完整策略链直到低于阈值或达到最大迭代次数（默认 3 次）。
+  evidence: 文章记录原实现按序执行 S1~S6、第一个成功即返回，日志显示压缩成功但下一次模型调用仍报 context length exceeded；示例为 120K tokens 被 S1 压到 100K 即 return，而阈值 96K；改为迭代后同一链跑两轮 120K→100K→70K 达标，最大迭代次数用于防止反复调 LLM 不收敛。
+  confidence: medium
+  scope: 该中台 Agent 基于 AgentScope Java AutoContextMemory 的生产化改造
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: ''
+- id: C-086
+  kind: conclusion
+  statement: 当前轮的上下文压缩必须由 token 压力门控决定，而不是与历史压缩一样只看消息条数：仅按消息数触发会在 token 未超时压掉当前轮工具结果，使 Agent 反复重调同一批工具形成死循环。
+  evidence: 文章举出现象：多轮历史会话中 Agent 刚调完取数工具就被 S5/S6 压掉当前轮消息，信息不够便重新调工具、又被压，循环往复；根因是 S5/S6 与 S1~S4 一样只看消息条数，例子为 msgCount=102≥100 但 tokenCount=50K<76K 并不需要压当前轮；改法是 token 也超阈值才允许压当前轮，否则只走 S1~S4 处理历史。文章同时给出阈值口径：maxToken×tokenRatio=96K 再扣除 compressionTokenReserve（示例 20K）得 76K，并把 ThinkingBlock、ToolUseBlock metadata 与非记忆部分开销纳入估算。
+  confidence: medium
+  scope: 该中台 Agent 的上下文压缩触发条件（ReAct 多轮工具调用场景）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: ''
+- id: C-087
+  kind: data
+  statement: 该业务中台 Agent 上下文治理上线后，上下文超限错误率由 8.0% 降至 0.22%；复杂分析任务端到端时长由 84.6 分钟降至 26.8 分钟。
+  evidence: 文章给出两个统计窗口：上下文超限错误率 8.0%→0.22%，窗口 2026-05-20 至 06-20、日均模型调用约 7,885 次、模型 Qwen3.5-397B（128K 窗口）；复杂分析任务端到端时长 84.6→26.8 分钟，窗口 2026-09-21 至 10-16，优化前后各取 10 个运行最慢的同类复杂任务（排除失败与人工接管），模型 GLM-5.2（200K 窗口），典型任务用到近 300 个指标。
+  confidence: medium
+  scope: 该团队自述的两个统计窗口，模型版本与时间窗不同，非随机对照，排除项口径未知
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: ''
+- id: C-088
+  kind: conclusion
+  statement: 多租户 Agent 的用户文件资产可用对象存储 Key 前缀同时表达隔离与查询边界：路径为 agent/{user}/{sessionId}/{folder}/{fileName}，工具只接收相对路径，user 与 sessionId 由运行时注入，模型无法构造跨用户路径、无需额外 RBAC。
+  evidence: 文章说明多机房多实例部署下本地磁盘不可依赖，选择内部 S3 兼容对象存储而非框架的 AbstractFilesystem/WorkspaceManager（1.x 只面向运行时目录与会话状态，2.x Shared store 面向运行时状态、Sandbox 面向不可信代码执行）；隔离与 prefix 查询用同一套编码：列某用户某会话用 agent/{user}/{sessionId}/，列某用户全部会话用 agent/{user}/；工具层封装成语义工具，前端只浏览预览不暴露原始 Key；相对路径加运行时拼接同时解决越权、审计与免维护 ACL。
+  confidence: medium
+  scope: 该中台多租户报告/Excel/图片等用户文件资产（不针对代码沙箱工作区）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-22:3fe2d496
+    article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    published_at: '2026-12-22T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:34+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:34+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+    note: 与 C-001（EFS 面向 Agent 沙箱工作区需要 POSIX 语义）适用对象不同，不构成冲突。
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -2839,3 +2999,45 @@ changelog:
     claim_id: C-082
     targets: []
   analysis_hash: sha256:76ca0c5506f26c1667ee12c6e8bc00ae21895d0ae6c3d9a8f34a4eb53c35fe87
+- at: '2026-12-23T10:25:34+08:00'
+  article_uid: beautyarch:2026-12-22:3fe2d496
+  account: beautyarch
+  title: 业务中台 Agent 架构设计与落地实践
+  article: accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
+  effects:
+  - key: b1
+    relation: new
+    claim_id: C-083
+    targets: []
+  - key: b2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-005
+  - key: b3
+    relation: new
+    claim_id: C-084
+    targets: []
+  - key: b4
+    relation: new
+    claim_id: C-085
+    targets: []
+  - key: b5
+    relation: new
+    claim_id: C-086
+    targets: []
+  - key: b6
+    relation: new
+    claim_id: C-087
+    targets: []
+  - key: b7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-064
+  - key: b8
+    relation: new
+    claim_id: C-088
+    targets: []
+  analysis_hash: sha256:1571cd878b4f4d82ebd1e14b963f12db5fa3d4b46afc4ef91857c811c485ab4a

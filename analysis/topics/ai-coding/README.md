@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # AI Coding 工程化与度量 · 专题学习汇总
 
-> 最后更新：2026-12-21 10:32 ｜ 分析文章：26 篇 ｜ 来源公众号：5 个 ｜ 有效条目：87 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-23 10:25 ｜ 分析文章：27 篇 ｜ 来源公众号：5 个 ｜ 有效条目：93 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：AI 辅助编程、Coding Agent、研发效能度量、组织落地与交付模式变革。
 > 检索关键词：Claude Code、Codex、Cursor、Copilot、CodeBuddy、OpenCode、SDD、Harness、CLAUDE.md、研发效能、提效度量、人天、交付
@@ -24,7 +24,7 @@
 | C-012 | 观点 | SDD 工具应按需求选择而非强强联合：Plan Mode 适合轻量确认，Superpowers 以“没有失败测试就没有代码”换取纪律，OpenSpec 的活基线维护成本随需求线性增长，Kiro 将 Spec 绑定到 IDE/Amazon，GStack 是个人七阶段流水线；拼接多套哲学不自洽的流程会先产生协调成本。 | 中 | 2026 年上半年 SDD 工具生态 | [dolphin07 2026-06-16](../../../accounts/dolphin07/articles/2026-06/2026-06-16-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md) |
 | C-013 | 结论 | Spec 流程落地不等于 Agent 能稳定交付，中间差三类工程供给：Agent 开始前足够的 Context、交付后独立的 Eval、写代码时即时的 Runtime Feedback；三缺一时质量可能更稳但速度不同步提升，复杂场景甚至更慢。 | 中 | 已落地 Spec 流程的研发团队 | [dolphin07 2026-06-21](../../../accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md) |
 | C-014 | 结论 | Context 不是知识库而是本次任务的燃料：注入越多未必越好，无关信息会通过 Attention 稀释把关键约束挤出有效区域；知识条目应带出处、owner、失效条件，并让项目知识与中心知识分层联动，冲突时项目层可覆盖但必须留下原因与 owner。 | 高 | Coding Agent 项目上下文治理 | [dolphin07 2026-06-21](../../../accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md) |
-| C-015 | 结论 | 交付后的 Eval 必须是独立闸门：不能让生成代码的同一个 Agent 批改自己的答案，闸门判定逻辑不能由被检查 Agent 修改；否则 Agent 容易出现“命名对齐”——测试名为 test_idempotency 却只断言 HTTP 200，必须用语义比对检查断言是否验证了验收标准描述的行为。 | 高 | AI Coding 验收与测试生成 | [dolphin07 2026-06-21](../../../accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md)<br>[架构师 2026-12-13·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md) |
+| C-015 | 结论 | 交付后的 Eval 必须是独立闸门：不能让生成代码的同一个 Agent 批改自己的答案，闸门判定逻辑不能由被检查 Agent 修改；否则 Agent 容易出现“命名对齐”——测试名为 test_idempotency 却只断言 HTTP 200，必须用语义比对检查断言是否验证了验收标准描述的行为。 | 高 | AI Coding 验收与测试生成 | [dolphin07 2026-06-21](../../../accounts/dolphin07/articles/2026-06/2026-06-21-sdd-实战手记-08-10-落地-superpowers-后-为什么效率没有同步提升-6c20bbfb.md)<br>[架构师 2026-12-13·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md)<br>[架构师 2026-12-22·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
 | C-016 | 观点 | Prompt、Context、Harness、Loop 是不同层次：Prompt 是本次怎么说，Context 是开始前知道什么，Harness 是运行边界，Loop 是失败后如何看见反馈、修复、再验证以及何时停止；Loop Engineering 不等于让 Agent 多跑几轮。 | 高 | Coding Agent 工程概念划分 | [dolphin07 2026-06-23](../../../accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md) |
 | C-017 | 结论 | Loop 能拿多少分由评测器决定：第一段仅有静态约束（类型、Lint、Spec 自检）上限约 80 分；第二段引入沙箱可重放测试，用具体 AC 失败信息驱动 Repair Agent 做最小改动，可从 80 到 90；第三段需真实环境信号加人工兜底才能完成交付。 | 中 | Coding Agent 评测与修复循环设计 | [dolphin07 2026-06-23](../../../accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md) |
 | C-018 | 结论 | 多数团队资源错配：把 70–90% 投入第一段（Prompt/Spec/SDD 工具/编码），第二段（测试套件/沙箱/Repair Loop）和第三段（真实环境评测/人工机制）各不足 5%，但第一段没有 Loop 的天花板约 80 分。 | 中 | 作者所接触团队的资源投入诊断 | [dolphin07 2026-06-23](../../../accounts/dolphin07/articles/2026-06/2026-06-23-sdd-实战手记-09-10-loop-engineering-为什么你的-agent-跑不起循-4b0b6f64.md) |
@@ -87,6 +87,10 @@
 | C-085 | 实践 | 企业级 Spec Coding 依靠四项机制落地：规约转译（把专家决策过程重构为可执行工程语义与可检验约束，而非文档转换）、规约管理（统一资产协议、版本治理与消费机制，团队用 Git 自主维护并按任务装配，而非统一所有研发规范）、规约执行（沉淀企业独有 Context、保持 Harness 开放并复用原生 Agent 的持续进化）、规约验证（测试、评审和门禁各自承担独立验证责任，并保留版本、过程与证据）。 | 中 | 采用 Spec Coding / Coding Harness 的企业研发组织 | [dolphin07 2026-12-20](../../../accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) |
 | C-086 | 结论 | 同一套工程机制对不同能力成员的边际收益不同；评估组织提效必须把骨干工程师的效率损失计入成本、把普通成员交付能力的提升计入收益，看整体交付收益而非明星工程师的单次执行速度。 | 中 | 团队级 AI Coding 工程机制评价 | [dolphin07 2026-12-20](../../../accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) |
 | C-087 | 结论 | Context、Verification 与 Gate 三者不可相互替代：Context 提高正确执行的概率，Verification 发现实际偏差，Gate 守住工程底线；一条正确的规则仍可能未加载、被误解或在执行中被遗漏。 | 中 | AI Coding 工程治理机制设计 | [dolphin07 2026-12-20](../../../accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) |
+| C-089 | 实践 | 大规模多 Agent 写代码的可控性主要取决于人类在前期把硬约束与验收基准定死，而不是逐行编码：jillclimb 前期只写 889 行代码却投入了首版前 61.5% 的人类输入词数。 | 中 | OpenAI jillclimb 单一项目案例（官方开发记录为第一人称叙述，不同模型与任务条件不可简单归因） | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
+| C-090 | 结论 | 规范一致性测试全部通过并不能证明 AI 生成的实现可用：jillclimb 第 97 站 99,162 个必测模式 100% 通过，但开源首日社区实测 40,000 键对象 Object.keys 耗时 20.9 秒（Object.values 0.36 秒）、for-in 40.7 秒，呈平方复杂度。 | 中 | jillclimb 提交 0ebfe1c 的社区实测（未本地复现）；规范一致性测试面向小输入语义，不覆盖复杂度与极端边界 | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
+| C-091 | 结论 | 长程 Agent 脚本的运行状态只能在归还独占租约后的安全点保存快照：挂起在宿主异步调用中的状态无法序列化，快照返回 Busy；中途取消或未安全提交的环境会被直接标废、拒绝再执行。 | 高 | jillclimb 提交 0ebfe1c 的 Rust 运行时与测试（源码静态核对，未本地编译运行完整引擎） | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
+| C-092 | 结论 | 执行现场快照无法判断外部副作用是否已发生：同一份快照可能对应请求尚未发出或远端已建单，可恢复 Agent 必须由宿主依赖幂等键、持久任务编号或人工核对来避免重复提交。 | 高 | 带外部有副作用调用且可中断恢复的 Agent 脚本；结论为设计推理与源码行为结合，非线上故障统计 | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
 
 ## 2. 重要事实与数据
 
@@ -104,6 +108,8 @@
 | C-069 | 数据 | 单纯增加同质 Worker 不能提升多 Agent 交付可靠性，只有分工、独立审查、变异测试与落盘外部记忆逐层补上，才把 12 类注入故障的拦截率从 0/12 提升到 12/12。 | 中 | Google Cloud Swarm Coordinator 150 次受控构建；S2a/S2b 样本较小，多层变量同步变化，不能归因单一组件 | [架构师 2026-12-13](../../../accounts/jiagoux/articles/2026-12/2026-12-13-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md) |
 | C-081 | 数据 | CodeLink 的 7 条开发工作流在 2026 年 6 月和 8 月累计实际 762 小时、计划 980 小时，少 218 小时约 22%，但基准是混合了 AI 使用预期的计划估算而非无 AI 对照组。 | 中 | 2 名工程师、单一生产项目、7 条工作流，2026 年 6 月与 8 月 | [玄姐聊 AGI 2026-12-19](../../../accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) |
 | C-083 | 数据 | 在 CodeLink 案例中，AI 辅助生成并人工评审的测试使覆盖率从 0% 提升到 67.1%，但前端生成界面与 Figma 设计稿吻合度约 80%，仍需工程师手动完善。 | 中 | 单一牙科预约平台项目，测试主要为既有组件补测 | [玄姐聊 AGI 2026-12-19](../../../accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) |
+| C-088 | 数据 | OpenAI 的 jillclimb 项目由 1 位工程师带领约 70 个 GPT-Ada Agent 完成：前 48 小时产出约 33.5 万行 Rust 代码与测试，最终全仓 377,512 行、2,021 次提交。 | 高 | OpenAI jillclimb 项目（2026-12-21 开源），官方开发记录统计口径 | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
+| C-093 | 数据 | OpenAI 披露其基础设施中每有 1 个 JS 程序在执行，就有约 100 个在等待，这是其为 Code Mode 脚本自研可快照运行时的直接动因。 | 中 | OpenAI 自有基础设施（发布文披露，未给出统计口径；官方未声称这 100 个等待任务都能直接快照） | [架构师 2026-12-22](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -117,6 +123,7 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | 架构师 | 微信 | [OpenAI 用约 70 个 Agent，两天写出一个 JavaScript 引擎](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) | 新增 C-088；新增 C-089；新增 C-090；支持 C-015；新增 C-091；新增 C-092；新增 C-093 |
 | 2026-12-20 | dolphin07 | 微信 | [企业级 Spec Coding：从个体 AI 提效到组织工程能力](../../../accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) | 新增 C-084；新增 C-085；支持 C-051；新增 C-086；新增 C-087；支持 C-065；支持 C-035 |
 | 2026-12-19 | 玄姐聊 AGI | 微信 | [AI 辅助开发架构设计与实战：CodeLink 案例](../../../accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | [分析 · WorkBuddy](analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md) | 新增 C-081；支持 C-065；支持 C-020；新增 C-082；新增 C-083 |
 | 2026-12-18 | dolphin07 | 微信 | [技术管理｜2026 AI Coding研发范式升级与 2027 AI Native 规划](../../../accounts/dolphin07/articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | [分析 · workbuddy-daily-agent](analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | 支持 C-035；支持 C-061；新增 C-071；新增 C-072；新增 C-073；新增 C-074 |
@@ -150,6 +157,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-23 10:25 | [OpenAI 用约 70 个 Agent，两天写出一个 JavaScript 引擎](../../../accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md)（[分析](analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md)） | 新增 C-088；新增 C-089；新增 C-090；支持 C-015；新增 C-091；新增 C-092；新增 C-093 |
 | 2026-12-21 10:32 | [企业级 Spec Coding：从个体 AI 提效到组织工程能力](../../../accounts/dolphin07/articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md)（[分析](analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md)） | 新增 C-084；新增 C-085；支持 C-051；新增 C-086；新增 C-087；支持 C-065；支持 C-035 |
 | 2026-12-19 17:21 | [AI 辅助开发架构设计与实战：CodeLink 案例](../../../accounts/beautyarch/articles/2026-12/2026-12-19-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md)（[分析](analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md)） | 新增 C-081；支持 C-065；支持 C-020；新增 C-082；新增 C-083 |
 | 2026-12-19 06:45 | [一个需求，多个仓库：AI Coding 如何实现前后端融合？](../../../accounts/dolphin07/articles/2026-12/2026-12-17-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md)（[分析](analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md)） | 新增 C-075；新增 C-076；新增 C-077；新增 C-078；新增 C-079；新增 C-080 |
@@ -161,4 +169,3 @@
 | 2026-12-16 00:20 | [万字长文 \| Spec 驱动开发实战：半年踩坑，我们如何让 AI 编码的交付真正闭环](../../../accounts/dolphin07/articles/2026-06/2026-06-04-万字长文-spec-驱动开发实战-半年踩坑-我们如何让-ai-编码的交付真正闭环-b4007353.md)（[分析](analyses/2026-06/2026-06-04-dolphin07-万字长文-spec-驱动开发实战-半年踩坑-我们如何让-ai-编码的交付真正闭环-b4007353.md)） | 新增 C-055；新增 C-056；新增 C-057 |
 | 2026-12-16 00:20 | [编码提速 10 倍，交付只快了 13%——Spec 驱动半年，我们踩了七个深坑](../../../accounts/dolphin07/articles/2026-06/2026-06-03-编码提速-10-倍-交付只快了-13-spec-驱动半年-我们踩了七个深坑-905a60a8.md)（[分析](analyses/2026-06/2026-06-03-dolphin07-编码提速-10-倍-交付只快了-13-spec-驱动半年-我们踩了七个深坑-905a60a8.md)） | 新增 C-052；新增 C-053；新增 C-054 |
 | 2026-12-16 00:20 | [用 Spec 驱动 AI 编程半年，我总结了四个大多数人踩的坑](../../../accounts/dolphin07/articles/2026-05/2026-05-31-用-spec-驱动-ai-编程半年-我总结了四个大多数人踩的坑-d9300586.md)（[分析](analyses/2026-05/2026-05-31-dolphin07-用-spec-驱动-ai-编程半年-我总结了四个大多数人踩的坑-d9300586.md)） | 新增 C-048；新增 C-049；新增 C-050；新增 C-051 |
-| 2026-12-16 00:20 | [团队推了一个月 Spec Driven，85% 的人说没用](../../../accounts/dolphin07/articles/2026-05/2026-05-26-团队推了一个月-spec-driven-85-的人说没用-67e2eb5f.md)（[分析](analyses/2026-05/2026-05-26-dolphin07-团队推了一个月-spec-driven-85-的人说没用-67e2eb5f.md)） | 新增 C-045；新增 C-046；新增 C-047 |

@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 88
-updated_at: '2026-12-21T10:32:43+08:00'
+next_claim_number: 94
+updated_at: '2026-12-23T10:25:28+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -348,6 +348,13 @@ claims:
     published_at: '2026-12-13T22:21:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:18+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: support
+    added_at: '2026-12-23T10:25:28+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -360,6 +367,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
     note: 补充了“生成者自写测试无法自证”的量化证据与 holdout 验收实践，支持独立 Eval 闸门结论。
+  - at: '2026-12-23T10:25:28+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: 补充了 AI 批量写代码场景下的独立闸门样本：闸门由外部规范套件与 Oracle 决定，且不允许被检查的 Agent 修改测试。
 - id: C-016
   kind: viewpoint
   statement: Prompt、Context、Harness、Loop 是不同层次：Prompt 是本次怎么说，Context 是开始前知道什么，Harness 是运行边界，Loop 是失败后如何看见反馈、修复、再验证以及何时停止；Loop Engineering 不等于让 Agent 多跑几轮。
@@ -2115,6 +2126,144 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md
     note: ''
+- id: C-088
+  kind: data
+  statement: OpenAI 的 jillclimb 项目由 1 位工程师带领约 70 个 GPT-Ada Agent 完成：前 48 小时产出约 33.5 万行 Rust 代码与测试，最终全仓 377,512 行、2,021 次提交。
+  evidence: 文章综合 OpenAI 官方发布与 97 站交互式开发记录：前期准备 889 行代码、主构建期 1,936 次提交新增 33.4 万行 Rust、首版累计约 33.5 万行；后续兼容性阶段新增 42,042 行（占最终总量 11.1%），全仓 377,512 行、2,021 次提交；主构建期约 70 个 Agent 累计 3,276 工时（平均约 270 CPU、超 1 TiB 内存）。
+  confidence: high
+  scope: OpenAI jillclimb 项目（2026-12-21 开源），官方开发记录统计口径
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
+- id: C-089
+  kind: practice
+  statement: 大规模多 Agent 写代码的可控性主要取决于人类在前期把硬约束与验收基准定死，而不是逐行编码：jillclimb 前期只写 889 行代码却投入了首版前 61.5% 的人类输入词数。
+  evidence: 开发记录显示前期准备阶段代码仅 889 行、工程师输入 1,310 词（占首版完工前人类输入总词数 61.5%），前 48 小时主构建期只输入 820 词；约束包括禁止 unsafe、解释器库 no_std 仅依赖 core 与自家 crate、不引入外部依赖、宿主托管存储与时钟/随机数/IO、链接脚本检查无 panic handler、拉全集 Clippy 规则；另要求接入 5–10 套一致性测试套件、拆成极小单模块库、专派一批 Agent 只做抽公共抽象与清理重复（cleaning slop），并在第 60 站撤掉跨版本迁移系统专注单版本快照。
+  confidence: medium
+  scope: OpenAI jillclimb 单一项目案例（官方开发记录为第一人称叙述，不同模型与任务条件不可简单归因）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
+- id: C-090
+  kind: conclusion
+  statement: 规范一致性测试全部通过并不能证明 AI 生成的实现可用：jillclimb 第 97 站 99,162 个必测模式 100% 通过，但开源首日社区实测 40,000 键对象 Object.keys 耗时 20.9 秒（Object.values 0.36 秒）、for-in 40.7 秒，呈平方复杂度。
+  evidence: '第 97 站计分 99,162 个必测模式 100%（口径排除 4 个原始未通过项），非必测分类 staging 2,779/2,791、other 861/1,462；GitHub Issue #12 在提交 0ebfe1c 命令行实测 40,000 属性对象：仅构建 0.24 秒、Object.values 0.36 秒、Object.keys 20.9 秒、JSON.stringify 20.6 秒、for-in 40.7 秒，属性 20,000→40,000 时 Object.keys 从 5.2 秒涨到 20.9 秒；根因同一 heap/lib.rs 已有 O(n log n) 的 snapshot_keys 快路径但三处走逐键重扫慢路径。文章注明社区性能报告未在本地独立复现。'
+  confidence: medium
+  scope: jillclimb 提交 0ebfe1c 的社区实测（未本地复现）；规范一致性测试面向小输入语义，不覆盖复杂度与极端边界
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
+- id: C-091
+  kind: conclusion
+  statement: 长程 Agent 脚本的运行状态只能在归还独占租约后的安全点保存快照：挂起在宿主异步调用中的状态无法序列化，快照返回 Busy；中途取消或未安全提交的环境会被直接标废、拒绝再执行。
+  evidence: 源码静态核对：每环境一把 WriteLease，工作线程退出但挂起的 Rust Future 仍持租约且状态在宿主 Future 状态机中，线程测试调用 realm.snapshot 返回 Busy 且不写输出；未安全提交的取消/Drop 会让引擎收回钥匙时把环境标为报废，后续执行返回 InvalidState；12 月 9 日补 wait_snapshot 排队等安全点，同一环境只能挂一个等待请求、且唤醒不等于独占下一次执行；另一条 activation_snapshot 用例因外层脚本结束已归还租约而成功落盘。
+  confidence: high
+  scope: jillclimb 提交 0ebfe1c 的 Rust 运行时与测试（源码静态核对，未本地编译运行完整引擎）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
+- id: C-092
+  kind: conclusion
+  statement: 执行现场快照无法判断外部副作用是否已发生：同一份快照可能对应请求尚未发出或远端已建单，可恢复 Agent 必须由宿主依赖幂等键、持久任务编号或人工核对来避免重复提交。
+  evidence: 文章以建三张工单为例指出『请求没发出去』和『工单已建好、回包丢在半路』在 JS 快照里完全相同；据此列出下游三种能力：支持幂等键时把请求号随快照绑定并落盘、支持持久任务编号时先提交再轮询、只支持普通查询时重启后查不到不能认定未创建，应停下交人核对；建议测试专门造『第三张工单刚落库、响应回传中杀进程』的故障点再核对单数。
+  confidence: high
+  scope: 带外部有副作用调用且可中断恢复的 Agent 脚本；结论为设计推理与源码行为结合，非线上故障统计
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
+- id: C-093
+  kind: data
+  statement: OpenAI 披露其基础设施中每有 1 个 JS 程序在执行，就有约 100 个在等待，这是其为 Code Mode 脚本自研可快照运行时的直接动因。
+  evidence: 文章引 OpenAI 发布文：此前让模型查几十份构建日志再批量建工单会把上下文撑爆，改为模型写 JS 串工具调用的 Code Mode（自 GPT-5.6 起为默认方式）；OpenAI 披露每 1 个 JS 程序执行对应约 100 个等待（等接口、编译、外部工具），而 V8 自定义启动快照解决的是冷启动公共库预加载，不是单任务中途续跑，且 V8 即使关 JIT 仍能被红队挖出漏洞，隔离成本重。
+  confidence: medium
+  scope: OpenAI 自有基础设施（发布文披露，未给出统计口径；官方未声称这 100 个等待任务都能直接快照）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-22:128c2790
+    article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    published_at: '2026-12-22T22:16:13+08:00'
+    role: origin
+    added_at: '2026-12-23T10:25:28+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-23T10:25:28+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -2722,3 +2871,40 @@ changelog:
     targets:
     - C-035
   analysis_hash: sha256:7ef7148c65dec9b4204af3df29284c230a1817790c59825f3408f3844f125c63
+- at: '2026-12-23T10:25:28+08:00'
+  article_uid: jiagoux:2026-12-22:128c2790
+  account: jiagoux
+  title: OpenAI 用约 70 个 Agent，两天写出一个 JavaScript 引擎
+  article: accounts/jiagoux/articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-088
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-089
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-090
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-015
+  - key: c5
+    relation: new
+    claim_id: C-091
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-092
+    targets: []
+  - key: c7
+    relation: new
+    claim_id: C-093
+    targets: []
+  analysis_hash: sha256:87319540d243a1d963f354a792d14abc04b6aa2935e68f8fa4038da033ab3b3a
