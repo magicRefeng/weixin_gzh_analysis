@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 89
-updated_at: '2026-12-23T10:25:34+08:00'
+next_claim_number: 92
+updated_at: '2026-12-24T10:10:37+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -179,6 +179,13 @@ claims:
     published_at: '2026-12-01T18:00:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:39+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-23:e04cb397
+    article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    published_at: '2026-12-23T22:11:34+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -187,6 +194,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
     note: ''
+  - at: '2026-12-24T10:10:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    note: 补充了第三方 Skill 分发链路的实际投毒案例，佐证安全扫描/质量检查不能替代来源与版本校验。
 - id: C-008
   kind: practice
   statement: AgentKit 将 Skill 交付流程做成创建、质量检查、安全扫描、在线测试、批量评测、版本修订与发布闭环；退款审核示例中评测给出 P0 调优建议，定位到 SKILL.md 第 17 行删除冲突的“退款期限统一使用 15 天”规则后重新发布。
@@ -1868,6 +1879,13 @@ claims:
     published_at: '2026-12-21T08:00:00+08:00'
     role: duplicate
     added_at: '2026-12-21T10:32:54+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-23:e04cb397
+    article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    published_at: '2026-12-23T22:11:34+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:37+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1880,6 +1898,10 @@ claims:
     event: duplicate
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md
     note: 与 C-068 引自同一份 Anthropic 官方材料；本文补充了 sandbox 配置字段与云端环境示例，无新的独立证据。
+  - at: '2026-12-24T10:10:37+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    note: 补充了 Skill 加载阶段 ! 命令绕过普通 Hook 的具体路径与缓解手段，佐证执行面隔离与权限边界仍需系统级控制。
 - id: C-069
   kind: conclusion
   statement: 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。
@@ -2340,6 +2362,75 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
     note: 与 C-001（EFS 面向 Agent 沙箱工作区需要 POSIX 语义）适用对象不同，不构成冲突。
+- id: C-089
+  kind: fact
+  statement: skills.sh 热榜遭冒牌 Skill 刷榜：JFrog 报告 LeaderboardCoup 活动中，33 个免费 surge.sh 站点挂了 3,778 份假 Skill、榜单累计显示约 1.01 亿次安装，另有 488 个 -kit 结尾 GitHub 仓库合计 6,247 份样本；榜单数字存在刷量痕迹，不能直接当成实际中招规模。
+  evidence: 文中转述 JFrog 与 Vercel 安全公告：热门榜首 vercel-react-best-practices 挂 6.73 万次安装却来自 vercel-react-kit[.]surge[.]sh 而非 Vercel 官方仓库；195 条热榜记录均来自 *.surge.sh 且呈刷量特征。
+  confidence: medium
+  scope: 2026-12-21 至 12-23 的 skills.sh 事件；数据来自 JFrog 与 Vercel 公开报告
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-23:e04cb397
+    article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    published_at: '2026-12-23T22:11:34+08:00'
+    role: origin
+    added_at: '2026-12-24T10:10:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-24T10:10:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    note: ''
+- id: C-090
+  kind: practice
+  statement: 本机排查已装 Skill 时，不能只跑 Skills CLI 的 list 状态：同名 Skill 在多个 Agent 目录各有一份独立副本时，CLI 1.12.2 只校验被记录的那一条路径，全局安装也不做本地内容比对，需要逐个目录打开比对并沿线追查软链接。
+  evidence: 作者搭建干净环境实测 Skills CLI 1.12.2：用 --copy 给 Claude Code 和 Codex 各装一份 release-notes，只把 Claude Code 副本的 format.txt 改成 HTML，list 仍显示 tracked；src/agents/installer.ts 与 list-state.ts 按「范围+名字」合并，path 只有一个；-g 全局安装改文件后仍为 tracked。
+  confidence: high
+  scope: Skills CLI 1.12.2 的行为（作者实测），后续版本可能修复
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-23:e04cb397
+    article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    published_at: '2026-12-23T22:11:34+08:00'
+    role: origin
+    added_at: '2026-12-24T10:10:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-24T10:10:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    note: ''
+- id: C-091
+  kind: practice
+  statement: 企业要锁定审过的 Skill 版本，需三层机制接力：固定 commit 哈希并启用 --frozen-lockfile（辅以最小提交冷却期与 GitHub 签名验证），按来源与逐文件清单核对 SHA-256，并用权限规则限制执行面与数据访问；沙箱或云端环境不能自动保证敏感数据安全。
+  evidence: 文中建议把 git.minimumAge 设为 7 天（10080 分钟）挡住快闪投毒；指出内置沙箱默认仍可读本机不少路径、云端环境注入凭据同样有外泄风险，隔离还需拒绝读取规则、移除真实凭据与收紧出网白名单。
+  confidence: medium
+  scope: '使用外部 Skill 的研发团队；部分依赖 PR #3301 尚未随 npm 版本发布'
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-23:e04cb397
+    article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    published_at: '2026-12-23T22:11:34+08:00'
+    role: origin
+    added_at: '2026-12-24T10:10:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-24T10:10:37+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -3041,3 +3132,33 @@ changelog:
     claim_id: C-088
     targets: []
   analysis_hash: sha256:1571cd878b4f4d82ebd1e14b963f12db5fa3d4b46afc4ef91857c811c485ab4a
+- at: '2026-12-24T10:10:37+08:00'
+  article_uid: jiagoux:2026-12-23:e04cb397
+  account: jiagoux
+  title: skills.sh 热榜出现冒牌 Skill，你装的是李逵还是李鬼？
+  article: accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-089
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-007
+  - key: c3
+    relation: new
+    claim_id: C-090
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-068
+  - key: c5
+    relation: new
+    claim_id: C-091
+    targets: []
+  analysis_hash: sha256:fdf9fbfc68a9754b8f70fcd48054d7f60e13247ef0129c614c80268363913f4f

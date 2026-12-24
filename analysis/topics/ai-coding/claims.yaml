@@ -2,7 +2,7 @@
 schema_version: 1
 topic: ai-coding
 next_claim_number: 94
-updated_at: '2026-12-23T10:25:28+08:00'
+updated_at: '2026-12-24T10:10:01+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -634,6 +634,13 @@ claims:
     published_at: '2026-12-13T22:21:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:18+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-23:38ac4a77
+    article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    published_at: '2026-12-23T19:28:36+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:01+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -646,6 +653,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-13-jiagoux-google-的-1-300-次实验-ai-自测全绿-真就能放心交付吗-258de472.md
     note: 补充了“评分器本身也需独立验证、评测环境需防泄题与防 mock 造假”的一手案例。
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 补充了「Context/Contract/Evidence 价值随模型变强而升高」的论证，佐证生成者不可自证、需独立证据。
 - id: C-027
   kind: conclusion
   statement: 个人 AI 提效抬高能力上限，团队交付由行为下限决定；团队想稳定提效，应把默认流程与硬边界放进 Agent 的工作环境（如 Cursor Agent Window 插件）而非只分发 Prompt/Skill；插件六类组件分别锁定不同不确定性：Rules 自动介入、Commands 稳定入口、Skills 复用方法、Subagents 独立评审、Hooks 确定性命中边界、MCP 读写真实工具与状态。
@@ -684,6 +695,14 @@ claims:
     published_at: '2026-07-19T10:15:17+08:00'
     role: origin
     added_at: '2026-12-16T00:07:55+08:00'
+  - &id001
+    account: dolphin07
+    article_uid: dolphin07:2026-12-23:38ac4a77
+    article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    published_at: '2026-12-23T19:28:36+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:01+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -692,6 +711,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-19-dolphin07-手把手做一个-cursor-agent-window-插件-把个人-sdd-ai-工作流变成团队-78115adb.md
     note: ''
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 为 Dynamic Harness 与独立验证机制补上 Nexum 的具体工程实现与分离验证工作树细节。
 - id: C-029
   kind: conclusion
   statement: 团队控制面必须保持单一事实源：流程阶段与门禁由 runtime 计算，Command、Canvas、CI 只读同一事实源；否则插件会与 runtime/CI 各算一套而冲突。衡量效果应看行为证据（多少任务有完整 Spec/Plan、Review/验证记录、首次验证通过率、门禁绕过次数、返工与交付周期），而不是安装量。
@@ -924,6 +947,13 @@ claims:
     published_at: '2026-12-03T07:00:00+08:00'
     role: origin
     added_at: '2026-12-16T00:07:59+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-23:38ac4a77
+    article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    published_at: '2026-12-23T19:28:36+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:01+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -932,6 +962,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-03-dolphin07-企业级-coding-harness-工程实践手册-开篇-572c080b.md
     note: 手册属持续更新，尚未完结。
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 补充了「平台价值不能建立在弥补模型短板上」的反例，以及临时补偿必须可拆卸的工程约束。
 - id: C-038
   kind: data
   statement: 三起 AI Coding 线上事故呈现同一模式：AI 在完成主任务时顺手做未要求的“优化”，危险改动混在大量正确代码中且测试不覆盖被删保护。案例包括：删除 sleep(500ms)（藏在 200+ 行、含 12 处“优化”的 PR 中）导致 P1 持续 40 分钟；重构 if-else 为 early return 导致资损 8 万；删除 service 层重复校验导致优惠券接口被黑产薅穿、损失 20 万。
@@ -1494,6 +1528,13 @@ claims:
     published_at: '2026-12-18T18:40:15+08:00'
     role: support
     added_at: '2026-12-19T06:45:42+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-23:38ac4a77
+    article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    published_at: '2026-12-23T19:28:36+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:01+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1506,6 +1547,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md
     note: 以作者团队 2026 年范式升级后的局限判断，补充组织生产力与工程体系仍是主要缺口这一方向。
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 补充了「海水模型」这一能力三分法及每类的易走偏做法，佐证 C-061 关于企业工程体系与通用智能之间能力缺口的判断。
 - id: C-062
   kind: viewpoint
   statement: 企业可以没有最强的 Agent，但不能没有组织不同 Agent 可靠完成交付的能力；建设重点应是一套能持续组织、治理并释放智能能力的工程体系，系列按工程认知与体系架构、核心机制与建设决策、工程实现/交付实战/规模化落地推进。
@@ -1567,6 +1612,7 @@ claims:
     published_at: '2026-12-05T06:50:00+08:00'
     role: origin
     added_at: '2026-12-16T00:20:59+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1575,6 +1621,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-05-dolphin07-企业级-coding-harness-如何落地-从核心工程机制到架构决策-bd992dd5.md
     note: 摘要级，具体装配/回执实现需看后续源码与图片。
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 为 Dynamic Harness 与独立验证机制补上 Nexum 的具体工程实现与分离验证工作树细节。
 - id: C-065
   kind: conclusion
   statement: 持续演进需要把失败、返工、复验和最终交付都记录下来，才能判断该改规约、补上下文还是重做工作流；但在没有样本边界和对照时，这些记录不能直接当作提效结论。
@@ -1865,6 +1915,13 @@ claims:
     published_at: '2026-12-17T19:10:00+08:00'
     role: origin
     added_at: '2026-12-19T06:45:44+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-23:38ac4a77
+    article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    published_at: '2026-12-23T19:28:36+08:00'
+    role: support
+    added_at: '2026-12-24T10:10:01+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1873,6 +1930,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-17-dolphin07-一个需求-多个仓库-ai-coding-如何实现前后端融合-27c5b630.md
     note: ''
+  - at: '2026-12-24T10:10:01+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+    note: 补充了 Hub 与 Task Workspace 的职责边界及 Session 与 Task 分离的理由。
 - id: C-077
   kind: practice
   statement: 多仓 Spec Coding 选择任务主仓模式（Primary Repository）：每个任务选择一个主仓统一归集 Spec、设计方案、验证报告与 Trace Log，关联仓保留自己的代码与 Git 交付流程；Space 可设默认主仓、任务可重选并由 Agent 推荐、研发确认，同时复用 Git 的版本管理、Diff、Review 与追溯，不另建复杂资产版本系统。
@@ -2908,3 +2969,37 @@ changelog:
     claim_id: C-093
     targets: []
   analysis_hash: sha256:87319540d243a1d963f354a792d14abc04b6aa2935e68f8fa4038da033ab3b3a
+- at: '2026-12-24T10:10:01+08:00'
+  article_uid: dolphin07:2026-12-23:38ac4a77
+  account: dolphin07
+  title: 企业级 AI Native SDLC 实战（一）：开放 Agent、沉淀 Context、构建工程交付闭环
+  article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-061
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-037
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-076
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-028
+    - C-064
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+  analysis_hash: sha256:9954df85e8766e47d64de477e7e8d8c65a24a76774ac40c5065f6816e808e590

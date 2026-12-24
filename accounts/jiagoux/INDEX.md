@@ -5,13 +5,14 @@
 - **微信号**：JiaGouX
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构
-- **归档统计**：共 228 篇 ｜ 已分析 228 篇 ｜ 待分析 0 篇
+- **归档统计**：共 229 篇 ｜ 已分析 229 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | 微信 | [skills.sh 热榜出现冒牌 Skill，你装的是李逵还是李鬼？](articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) | 已分析 | 2026-12-24 10:09 |
 | 2026-12-22 | 微信 | [OpenAI 用约 70 个 Agent，两天写出一个 JavaScript 引擎](articles/2026-12/2026-12-22-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md) | 已分析 | 2026-12-23 10:23 |
 | 2026-12-21 | 微信 | [OpenAI 让一群 AI 优化芯片，测试还没过，它们先去办婚礼了](articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md) | 已分析 | 2026-12-22 10:24 |
 | 2026-12-20 | 微信 | [Anthropic 开始限制 Claude 研发下一代 AI，自家研究模型除外](articles/2026-12/2026-12-20-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md) | [基础大模型与前沿研究](../../analysis/topics/foundation-models/README.md)<br>[分析文件](../../analysis/topics/foundation-models/analyses/2026-12/2026-12-20-jiagoux-anthropic-开始限制-claude-研发下一代-ai-自家研究模型除外-f6522129.md) | 已分析 | 2026-12-21 10:28 |

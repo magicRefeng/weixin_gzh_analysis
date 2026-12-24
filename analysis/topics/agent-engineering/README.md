@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2026-12-23 10:25 ｜ 分析文章：26 篇 ｜ 来源公众号：7 个 ｜ 有效条目：88 条 ｜ 已替代：0 条 ｜ 争议：0 组
+> 最后更新：2026-12-24 10:10 ｜ 分析文章：27 篇 ｜ 来源公众号：7 个 ｜ 有效条目：91 条 ｜ 已替代：0 条 ｜ 争议：0 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -17,7 +17,7 @@
 | C-003 | 实践 | 双链路访问（沙箱走 FSX 客户端、用户与应用走 S3 API）使数据不依赖沙箱在线即可读写，为缩短冷启动和跨环境交付提供基础。 | 中 | EFS Agentic Workspace 产品能力 | [字节跳动技术团队 2026-12-10](../../../accounts/bytedancetech/articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) |
 | C-005 | 结论 | 跨 Agent 上下文落地的首要工程约束是规模：项目文档与历史会话积累到数百份后，全量拼入窗口会推高 Token 消耗、稀释关键信息并降低推理准确率，必须转为分层按需读取。 | 高 | 多 Agent 协作中的项目知识、历史会话与经验记录 | [字节跳动技术团队 2026-12-08](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md)<br>[架构师 2026-12-14·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md)<br>[玄姐聊 AGI 2026-12-22·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
 | C-006 | 结论 | 只靠开放协议不足以支撑企业协作：Agent Plugins 1.0 目前未包含 hooks，自动记忆流转存在规范空白；团队场景还需要多租户隔离、个人记忆隔离和目录级权限管理。 | 中 | OpenViking 工程实践与当前 Agent 插件生态 | [字节跳动技术团队 2026-12-08](../../../accounts/bytedancetech/articles/2026-12/2026-12-08-从-interoperable-context-看-ai-agent-演进-跨工具上下文底座该如-8e2cd12c.md) |
-| C-007 | 结论 | Skill 的质量检查与安全扫描只能验证元数据规范和静态风险，无法判断业务规则是否符合预期，必须再通过在线测试和批量评测验证。 | 高 | AgentKit 技能中心 | [字节跳动技术团队 2026-12-01](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) |
+| C-007 | 结论 | Skill 的质量检查与安全扫描只能验证元数据规范和静态风险，无法判断业务规则是否符合预期，必须再通过在线测试和批量评测验证。 | 高 | AgentKit 技能中心 | [字节跳动技术团队 2026-12-01](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md)<br>[架构师 2026-12-23·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) |
 | C-008 | 实践 | AgentKit 将 Skill 交付流程做成创建、质量检查、安全扫描、在线测试、批量评测、版本修订与发布闭环；退款审核示例中评测给出 P0 调优建议，定位到 SKILL.md 第 17 行删除冲突的“退款期限统一使用 15 天”规则后重新发布。 | 中 | AgentKit 产品演示案例 | [字节跳动技术团队 2026-12-01](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) |
 | C-009 | 观点 | 企业级 Skill 进入生产前应与代码一样做版本化验证与发布，而不是创建后直接交给业务 Agent 使用。 | 高 | 企业级 Skill 资产管理 | [字节跳动技术团队 2026-12-01](../../../accounts/bytedancetech/articles/2026-12/2026-12-01-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md) |
 | C-010 | 结论 | Coding Agent 熟悉项目需要同时解决“如何表达项目语义”和“如何用执行反馈改进后续任务”两个问题：本体负责共同语义模型，RSI 负责以执行反馈改进研发流程，Memory 负责知识保存与复用。 | 高 | AI Coding / 项目级 Agent | [腾讯技术工程 2026-11-13](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) |
@@ -64,7 +64,7 @@
 | C-063 | 观点 | 能力层工具选型应按复用范围而非概念新旧：单个 Agent 使用的成熟 API 直接接入即可，多个 Agent 需要统一发现/描述/授权时才值得上 MCP；Skill 私有脚本在多个 Skill 复用时再沉淀为共享 CLI。 | 中 | 企业 Agent 工具与 MCP 选型 | [玄姐聊 AGI 2026-12-15](../../../accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md) |
 | C-064 | 结论 | Multi-Agent 不应作为架构先进性的默认目标：只有需要上下文隔离、真正并行或独立角色/不同模型三类信号出现时才拆分，且 Sub-Agent 必须返回结论、证据、状态与失败原因的结果契约，而不是把完整执行过程倒回主上下文。 | 中 | 企业 Agent 协同架构设计 | [玄姐聊 AGI 2026-12-15](../../../accounts/beautyarch/articles/2026-12/2026-12-15-agent-架构设计与落地实践-c191bf58.md)<br>[玄姐聊 AGI 2026-12-22·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
 | C-066 | 结论 | 多版本 SOP 混合训练的目标是让模型学会“遵循输入里的那版策略”而非背住最新规则，但旧版 SOP 下是否仍照做尚未验证，训练混合多版本的收益目前只是推断。 | 中 | CARE 训练数据构造与作者自述局限 | [玄姐聊 AGI 2026-12-16](../../../accounts/beautyarch/articles/2026-12/2026-12-16-智能客服-agent-的-rsi-架构实战-a215f597.md) |
-| C-068 | 结论 | Claude Code 的 Bash 沙箱不是严格安全边界（内置 Read/Edit/Write、本地 MCP 与 Hook 运行在沙箱外），需要 Cloud Session 把执行面移到一次性 Ubuntu 机器隔离开发机凭据；真实密钥可由外层代理以 Network Secret 注入，模型与第三方依赖不接触明文。 | 高 | Claude Code Bash 沙箱与 Cloud Session 官方文档（2026-12） | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
+| C-068 | 结论 | Claude Code 的 Bash 沙箱不是严格安全边界（内置 Read/Edit/Write、本地 MCP 与 Hook 运行在沙箱外），需要 Cloud Session 把执行面移到一次性 Ubuntu 机器隔离开发机凭据；真实密钥可由外层代理以 Network Secret 注入，模型与第三方依赖不接触明文。 | 高 | Claude Code Bash 沙箱与 Cloud Session 官方文档（2026-12） | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)<br>[架构师 2026-12-23·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) |
 | C-069 | 结论 | 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。 | 高 | Claude Code Projects/云端会话与 GitHub PR 门禁（2026-12 官方文档与作者核查） | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md) |
 | C-070 | 结论 | Robot-Use Agent 的价值不是在模型里重建机器人控制，而是把关节命令、末端位姿目标、完整技能三个层次的既有能力当作工具，按任务目标重新组合；接口每升高一层，调用方要管的执行细节少一层，可自由改变的行为也少一层。 | 中 | 以 SkyRUA、OpenRUA、Auriga、OpenSauce 等公开项目与论文为主线的架构分析 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 | C-071 | 结论 | 机器人场景不能把请求当已完成状态变化，原因可归为四个约束：行动只能依据带误差的状态估计（信息）；观测到生效存在延迟，判断会过期，可写成 e + v×Δt ≤ ε 的保守不等式（时间）；坐标依附参考系而可行性依附机械本体边界（空间）；作用不可逆且终点相同不代表路径合规（过程）。 | 中 | 物理世界执行的 Agent 系统；软件工具不完全适用同一强度 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
@@ -83,6 +83,8 @@
 | C-085 | 结论 | 上下文压缩需要从“执行一次动作”改为“迭代收敛到阈值”：首个成功策略即返回会出现压缩成功但上下文仍超窗口，应循环完整策略链直到低于阈值或达到最大迭代次数（默认 3 次）。 | 中 | 该中台 Agent 基于 AgentScope Java AutoContextMemory 的生产化改造 | [玄姐聊 AGI 2026-12-22](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
 | C-086 | 结论 | 当前轮的上下文压缩必须由 token 压力门控决定，而不是与历史压缩一样只看消息条数：仅按消息数触发会在 token 未超时压掉当前轮工具结果，使 Agent 反复重调同一批工具形成死循环。 | 中 | 该中台 Agent 的上下文压缩触发条件（ReAct 多轮工具调用场景） | [玄姐聊 AGI 2026-12-22](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
 | C-088 | 结论 | 多租户 Agent 的用户文件资产可用对象存储 Key 前缀同时表达隔离与查询边界：路径为 agent/{user}/{sessionId}/{folder}/{fileName}，工具只接收相对路径，user 与 sessionId 由运行时注入，模型无法构造跨用户路径、无需额外 RBAC。 | 中 | 该中台多租户报告/Excel/图片等用户文件资产（不针对代码沙箱工作区） | [玄姐聊 AGI 2026-12-22](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
+| C-090 | 实践 | 本机排查已装 Skill 时，不能只跑 Skills CLI 的 list 状态：同名 Skill 在多个 Agent 目录各有一份独立副本时，CLI 1.12.2 只校验被记录的那一条路径，全局安装也不做本地内容比对，需要逐个目录打开比对并沿线追查软链接。 | 高 | Skills CLI 1.12.2 的行为（作者实测），后续版本可能修复 | [架构师 2026-12-23](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) |
+| C-091 | 实践 | 企业要锁定审过的 Skill 版本，需三层机制接力：固定 commit 哈希并启用 --frozen-lockfile（辅以最小提交冷却期与 GitHub 签名验证），按来源与逐文件清单核对 SHA-256，并用权限规则限制执行面与数据访问；沙箱或云端环境不能自动保证敏感数据安全。 | 中 | 使用外部 Skill 的研发团队；部分依赖 PR #3301 尚未随 npm 版本发布 | [架构师 2026-12-23](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) |
 
 ## 2. 重要事实与数据
 
@@ -105,6 +107,7 @@
 | C-067 | 数据 | Anthropic 2026 年 8 月公开的对照实验中，1,053 名付费测试者在人工审批下只拦住约 14% 被植入的危险命令，Auto Mode 分类器拦住 89%；该口径衡量撞上危险命令时的发现率，不能推算日常会话中的出现频率。 | 中 | Anthropic 2026-08 公开的厂商自述对照实验，测试环境、1,053 名付费测试者 | [架构师 2026-12-18](../../../accounts/jiagoux/articles/2026-12/2026-12-18-claude-code-官方重新思考最佳实践-模型变强了-开发方式也该变了-2c96725d.md)<br>[架构师 2026-12-21·佐证](../../../accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md) |
 | C-074 | 数据 | 同一模型下系统设计会显著改变结果：RoboDojo 上 Auriga 报告成功率 57.7%、参考接口 22.5%，移除机械臂执行负担的诊断条件为 76.2%；OpenSauce 报告真机到真机设置下无技能平均测试成功率 30.0%、有技能 94.4%。但因多机制同时变化，这些增益不能单独归因于某一项设计。 | 中 | 论文与公开项目的作者自报数字，配置由原作者团队完成 | [玄姐聊 AGI 2026-12-20](../../../accounts/beautyarch/articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) |
 | C-087 | 数据 | 该业务中台 Agent 上下文治理上线后，上下文超限错误率由 8.0% 降至 0.22%；复杂分析任务端到端时长由 84.6 分钟降至 26.8 分钟。 | 中 | 该团队自述的两个统计窗口，模型版本与时间窗不同，非随机对照，排除项口径未知 | [玄姐聊 AGI 2026-12-22](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) |
+| C-089 | 事实 | skills.sh 热榜遭冒牌 Skill 刷榜：JFrog 报告 LeaderboardCoup 活动中，33 个免费 surge.sh 站点挂了 3,778 份假 Skill、榜单累计显示约 1.01 亿次安装，另有 488 个 -kit 结尾 GitHub 仓库合计 6,247 份样本；榜单数字存在刷量痕迹，不能直接当成实际中招规模。 | 中 | 2026-12-21 至 12-23 的 skills.sh 事件；数据来自 JFrog 与 Vercel 公开报告 | [架构师 2026-12-23](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -118,6 +121,7 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | 架构师 | 微信 | [skills.sh 热榜出现冒牌 Skill，你装的是李逵还是李鬼？](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md) | 新增 C-089；支持 C-007；新增 C-090；支持 C-068；新增 C-091 |
 | 2026-12-22 | 玄姐聊 AGI | 微信 | [业务中台 Agent 架构设计与落地实践](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md) | 新增 C-083；支持 C-005；新增 C-084；新增 C-085；新增 C-086；新增 C-087；支持 C-064；新增 C-088 |
 | 2026-12-21 | 架构师 | 微信 | [OpenAI 让一群 AI 优化芯片，测试还没过，它们先去办婚礼了](../../../accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md) | 新增 C-079；支持 C-067；支持 C-039；新增 C-080；新增 C-081；新增 C-082 |
 | 2026-12-21 | 玄姐聊 AGI | 微信 | [Anthropic 官方：重新思考 Claude Code 最佳实践](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | [分析 · workbuddy-daily-auto](analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | 重复并入 C-038；重复并入 C-068；新增 C-075；新增 C-076；新增 C-077；新增 C-078 |
@@ -151,6 +155,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2026-12-24 10:10 | [skills.sh 热榜出现冒牌 Skill，你装的是李逵还是李鬼？](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md)（[分析](analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md)） | 新增 C-089；支持 C-007；新增 C-090；支持 C-068；新增 C-091 |
 | 2026-12-23 10:25 | [业务中台 Agent 架构设计与落地实践](../../../accounts/beautyarch/articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md)（[分析](analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md)） | 新增 C-083；支持 C-005；新增 C-084；新增 C-085；新增 C-086；新增 C-087；支持 C-064；新增 C-088 |
 | 2026-12-22 10:25 | [OpenAI 让一群 AI 优化芯片，测试还没过，它们先去办婚礼了](../../../accounts/jiagoux/articles/2026-12/2026-12-21-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md)（[分析](analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md)） | 新增 C-079；支持 C-067；支持 C-039；新增 C-080；新增 C-081；新增 C-082 |
 | 2026-12-21 10:32 | [Anthropic 官方：重新思考 Claude Code 最佳实践](../../../accounts/beautyarch/articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md)（[分析](analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md)） | 重复并入 C-038；重复并入 C-068；新增 C-075；新增 C-076；新增 C-077；新增 C-078 |
@@ -162,4 +167,3 @@
 | 2026-12-17 13:00 | [DeepSeek 不只是做 AI Coding，它正在造自己的 Agent 工作台](../../../accounts/jiagoux/articles/2026-12/2026-12-14-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md)（[分析](analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md)） | 新增 C-055；支持 C-038；支持 C-029；新增 C-056；新增 C-057；支持 C-005 |
 | 2026-12-17 13:00 | [模型升级了，你的 AGENTS.md 可能也该改了](../../../accounts/jiagoux/articles/2026-12/2026-12-15-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md)（[分析](analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md)） | 新增 C-051；支持 C-037；新增 C-052；支持 C-039；新增 C-053；支持 C-038；新增 C-054 |
 | 2026-12-17 06:36 | [用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松](../../../accounts/bytedancetech/articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md)（[分析](analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md)） | 新增 C-048；新增 C-049；新增 C-050 |
-| 2026-12-17 06:36 | [工作交给 Agent，如何保护敏感数据？](../../../accounts/bytedancetech/articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md)（[分析](analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md)） | 新增 C-045；新增 C-046；新增 C-047 |
