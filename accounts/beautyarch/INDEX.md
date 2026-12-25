@@ -5,13 +5,14 @@
 - **微信号**：beautyArch
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发
-- **归档统计**：共 8 篇 ｜ 已分析 8 篇 ｜ 待分析 0 篇
+- **归档统计**：共 9 篇 ｜ 已分析 9 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | 微信 | [腾讯微信团队提出 Skills 进化架构，让 Agent Skills 越用越强](articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md) | 已分析 | 2026-12-25 10:16 |
 | 2026-12-22 | 微信 | [业务中台 Agent 架构设计与落地实践](articles/2026-12/2026-12-22-业务中台-agent-架构设计与落地实践-3fe2d496.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md) | 已分析 | 2026-12-23 10:23 |
 | 2026-12-21 | 微信 | [Anthropic 官方：重新思考 Claude Code 最佳实践](articles/2026-12/2026-12-21-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md) | 已分析 | 2026-12-21 10:28 |
 | 2026-12-20 | 微信 | [从 Skydive 到 Robot Harness 架构设计拆解](articles/2026-12/2026-12-20-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md) | 已分析 | 2026-12-20 14:02 |

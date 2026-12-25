@@ -5,13 +5,14 @@
 - **微信号**：待核实
 - **跟踪状态**：`active` ｜ **建议频率**：weekly
 - **跟踪重点**：后台架构、AI 工程化、研发效能与工程文化
-- **归档统计**：共 5 篇 ｜ 已分析 5 篇 ｜ 待分析 0 篇
+- **归档统计**：共 6 篇 ｜ 已分析 6 篇 ｜ 待分析 0 篇
 - **备注**：首批建议清单，按需调整
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | 微信 | [从0到1手搓一个 Agent Harness](articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md) | 已分析 | 2026-12-25 10:16 |
 | 2026-12-16 | 微信 | [模型够聪明了，Agent 为什么还在答错数？](articles/2026-12/2026-12-16-模型够聪明了-agent-为什么还在答错数-49eff725.md) | [大模型应用与企业落地](../../analysis/topics/llm-applications/README.md)<br>[分析文件](../../analysis/topics/llm-applications/analyses/2026-12/2026-12-16-tencenttech-模型够聪明了-agent-为什么还在答错数-49eff725.md) | 已分析 | 2026-12-17 06:35 |
 | 2026-12-15 | 微信 | [拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践](articles/2026-12/2026-12-15-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-tencenttech-拆解腾讯workbuddy-ai-agent-背后的企业级aicc可信机密计算推理实践-0b496abf.md) | 已分析 | 2026-12-17 06:35 |
 | 2026-12-14 | 微信 | [大家都在用AI写代码，我们却用AI删掉了30万行代码](articles/2026-12/2026-12-14-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-14-tencenttech-大家都在用ai写代码-我们却用ai删掉了30万行代码-43611195.md) | 已分析 | 2026-12-15 19:52 |

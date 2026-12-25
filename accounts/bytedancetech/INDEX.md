@@ -5,13 +5,14 @@
 - **微信号**：待核实
 - **跟踪状态**：`active` ｜ **建议频率**：weekly
 - **跟踪重点**：基础架构、算法工程、AI 应用与工程实践
-- **归档统计**：共 5 篇 ｜ 已分析 5 篇 ｜ 待分析 0 篇
+- **归档统计**：共 6 篇 ｜ 已分析 6 篇 ｜ 待分析 0 篇
 - **备注**：首批建议清单，按需调整
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | 微信 | [模型之上：拆解视频 AI 落地的三重技术跃迁](articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md) | 已分析 | 2026-12-25 10:16 |
 | 2026-12-16 | 微信 | [工作交给 Agent，如何保护敏感数据？](articles/2026-12/2026-12-16-工作交给-agent-如何保护敏感数据-b8ade61b.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-16-bytedancetech-工作交给-agent-如何保护敏感数据-b8ade61b.md) | 已分析 | 2026-12-17 06:35 |
 | 2026-12-15 | 微信 | [用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松](articles/2026-12/2026-12-15-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-bytedancetech-用豆包工作剪视频-火山引擎-ai-mediakit-skill-让剪辑更轻松-f8e8cf66.md) | 已分析 | 2026-12-17 06:35 |
 | 2026-12-10 | 微信 | [EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区](articles/2026-12/2026-12-10-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md) | 已分析 | 2026-12-15 19:52 |

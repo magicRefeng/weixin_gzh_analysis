@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: llm-applications
-next_claim_number: 12
-updated_at: '2026-12-17T06:36:35+08:00'
+next_claim_number: 14
+updated_at: '2026-12-25T10:20:27+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -19,6 +19,13 @@ claims:
     published_at: '2026-12-10T10:24:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:43+08:00'
+  - account: meituantech
+    article_uid: meituantech:2026-12-24:a4c9ef81
+    article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    published_at: '2026-12-24T10:24:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:27+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -27,6 +34,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
     note: 单业务案例；分钟级为作者报告值，未给样本量。
+  - at: '2026-12-25T10:20:27+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    note: 为“领域知识供给不足是瓶颈、需要把知识供给与结果校验分开治理”补充了评测环节的具体方法。
 - id: C-002
   kind: conclusion
   statement: 领域知识供给解决“Agent 知不知道怎么做”，幻觉治理解决“结果可不可信”，两者是不同问题；算错指标、混淆口径、查询失败仍输出完整结论等错误必须由确定性校验与独立复核兜底，无法靠提示词消除。
@@ -42,6 +53,13 @@ claims:
     published_at: '2026-12-10T10:24:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:43+08:00'
+  - account: meituantech
+    article_uid: meituantech:2026-12-24:a4c9ef81
+    article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    published_at: '2026-12-24T10:24:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:27+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -50,6 +68,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
     note: ''
+  - at: '2026-12-25T10:20:27+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    note: 为“领域知识供给与结果可信度是不同问题、需确定性校验兜底”补充了“业务可用性四维评分”的评测标准案例。
 - id: C-003
   kind: practice
   statement: 针对长流程任务需要搭建分层评测体系与语义层消融实验，用评测驱动本体与 Agent 持续优化，而非只看单次演示。
@@ -249,6 +271,13 @@ claims:
     published_at: '2026-12-16T17:47:31+08:00'
     role: origin
     added_at: '2026-12-17T06:36:35+08:00'
+  - account: meituantech
+    article_uid: meituantech:2026-12-24:a4c9ef81
+    article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    published_at: '2026-12-24T10:24:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:27+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -257,6 +286,56 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-16-tencenttech-模型够聪明了-agent-为什么还在答错数-49eff725.md
     note: 团队自报数据，缺少样本量与统计口径。
+  - at: '2026-12-25T10:20:27+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    note: 为“评测驱动知识库持续优化”补充了规模化的业务闭环与前后对比数据。
+- id: C-012
+  kind: data
+  statement: 在同一批 3000 条样本上，RAG+LLM Wiki 相较纯 RAG 提升了回答质量（信息充分性达标率 75%→90%、整体问答可用率 70%→85%），但问答耗时中位数从 11.7 秒增至 34.3 秒，因此建议只在复杂规则场景验证使用、简单查询沿用 RAG。
+  evidence: 文章 6.2 节固定知识库与生成模型，对同一批问题做离线人评 3000 条样本对比：加入 LLM Wiki 后四项达标率均有提高，信息充分性达标率从 75% 升至 90%；但问答耗时中位数从 11.7 秒增至 34.3 秒，作者据此建议简单查询沿用 RAG。
+  confidence: medium
+  scope: 美团闪购商家的离线人评 3000 条样本；具体 RAG 与 Wiki 实现未完全公开
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-24:a4c9ef81
+    article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    published_at: '2026-12-24T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:27+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:27+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    note: 知识组织方式变化带来的延迟权衡，需结合具体场景验证。
+- id: C-013
+  kind: practice
+  statement: 小团队建设知识库评测应坚持“重能力、强流程、轻系统”：先跑通评测标准与质量改善闭环（发现—归因—修复—复测），再针对效率瓶颈引入工具，避免过早投入复杂系统。
+  evidence: 文章 5.4 节提出三原则：重能力（能力交付与质量是核心目标）、强流程（打通方案验证、问题发现、归因、修复与回归验证闭环）、轻系统（优先复用已有能力、按需建设）；并与闪购团队从人工抽查起步、逐步沉淀标准再引入图灵的实践相符。
+  confidence: medium
+  scope: 美团闪购商家 AI 助理团队的自述经验；小资源团队
+  status: active
+  sources:
+  - account: meituantech
+    article_uid: meituantech:2026-12-24:a4c9ef81
+    article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    published_at: '2026-12-24T10:24:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:27+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:27+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+    note: 为资源有限团队的建设节奏提供参考。
 changelog:
 - at: '2026-12-15T19:55:43+08:00'
   article_uid: meituantech:2026-12-10:21743452
@@ -326,3 +405,34 @@ changelog:
     claim_id: C-011
     targets: []
   analysis_hash: sha256:cc8adab57278cb4ed37d7bd05ec3d2f5541a2b3c7cabb6b88dc646d5a8cac3bf
+- at: '2026-12-25T10:20:27+08:00'
+  article_uid: meituantech:2026-12-24:a4c9ef81
+  account: meituantech
+  title: 《Agent评测白皮书》业务实践篇：美团闪购商家知识库的评测闭环与演进
+  article: accounts/meituantech/articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+  analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-011
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-002
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-001
+  - key: c4
+    relation: new
+    claim_id: C-012
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-013
+    targets: []
+  analysis_hash: sha256:2d4ad9e81a604013c8a34cf13b5f71cb2aa5232656b7e819ec495c758bdc8c7c

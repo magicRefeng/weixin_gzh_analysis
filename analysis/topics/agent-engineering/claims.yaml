@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 92
-updated_at: '2026-12-24T10:10:37+08:00'
+next_claim_number: 99
+updated_at: '2026-12-25T10:20:25+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -186,6 +186,13 @@ claims:
     published_at: '2026-12-23T22:11:34+08:00'
     role: support
     added_at: '2026-12-24T10:10:37+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-24:4f3cbe90
+    article: accounts/beautyarch/articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    published_at: '2026-12-24T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:17+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -198,6 +205,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
     note: 补充了第三方 Skill 分发链路的实际投毒案例，佐证安全扫描/质量检查不能替代来源与版本校验。
+  - at: '2026-12-25T10:20:17+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    note: 补充了“仅做静态检查/优化新工件不足，需保存决策历史”的机制证据，佐证质量检查与评测不能只看一次性结果。
 - id: C-008
   kind: practice
   statement: AgentKit 将 Skill 交付流程做成创建、质量检查、安全扫描、在线测试、批量评测、版本修订与发布闭环；退款审核示例中评测给出 P0 调优建议，定位到 SKILL.md 第 17 行删除冲突的“退款期限统一使用 15 天”规则后重新发布。
@@ -236,6 +247,13 @@ claims:
     published_at: '2026-12-01T18:00:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:39+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-24:4f3cbe90
+    article: accounts/beautyarch/articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    published_at: '2026-12-24T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:17+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -244,6 +262,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-bytedancetech-agentkit-实战-从-能跑-到-可信-让-skill-经得起生产检验-dc661125.md
     note: 与仓库中 AI Coding 的验收门禁思路一致。
+  - at: '2026-12-25T10:20:17+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    note: 为“Skill 进入生产前应版本化验证与发布”补充了决策历史与本地 Git 工作流的落地路径，以及隔离边界的现实限制。
 - id: C-010
   kind: conclusion
   statement: Coding Agent 熟悉项目需要同时解决“如何表达项目语义”和“如何用执行反馈改进后续任务”两个问题：本体负责共同语义模型，RSI 负责以执行反馈改进研发流程，Memory 负责知识保存与复用。
@@ -741,6 +763,20 @@ claims:
     published_at: '2026-12-20T08:00:00+08:00'
     role: support
     added_at: '2026-12-20T14:02:56+08:00'
+  - account: alitech
+    article_uid: alitech:2026-12-24:19e47cfc
+    article: accounts/alitech/articles/2026-12/2026-12-24-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    published_at: '2026-12-24T18:01:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:20+08:00'
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-24:174236b6
+    article: accounts/bytedancetech/articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    published_at: '2026-12-24T11:30:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:25+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -753,6 +789,14 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
     note: 为“模型只提议、Harness 负责流程编排”补充时间轴三段责任与机器人场景新增的完成条件维度。
+  - at: '2026-12-25T10:20:20+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    note: 为“Agent 需 Harness 提供工具、沙箱与流程控制”补充了视频剪辑领域的实践案例。
+  - at: '2026-12-25T10:20:25+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    note: 补充了“系统级能力优于单点模型”的行业演讲佐证，属观点层引用。
 - id: C-028
   kind: practice
   statement: Codex 用 Thread、Turn、Step、Item 表达不同时间尺度，并以 StepContext 在一次模型采样时冻结上下文、工具计划、环境与权限视图，使模型看到的工具说明和运行时实际分派来自同一份计划；run_turn 还需汇合输入队列、打断、自动压缩、工具结果与取消。
@@ -859,6 +903,13 @@ claims:
     published_at: '2026-12-15T08:00:00+08:00'
     role: support
     added_at: '2026-12-18T06:46:22+08:00'
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-24:32e1e870
+    article: accounts/tencenttech/articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    published_at: '2026-12-24T17:31:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:22+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -871,6 +922,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-beautyarch-agent-架构设计与落地实践-c191bf58.md
     note: 补充了治理层三条底线的具体清单，支持 Agent Runtime 核心是任务生命周期管理的结论。
+  - at: '2026-12-25T10:20:22+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    note: 以最小可运行代码佐证“Agent Runtime 核心不是模型调用而是任务生命周期与状态管理”。
 - id: C-032
   kind: practice
   statement: 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。
@@ -2032,6 +2087,13 @@ claims:
     published_at: '2026-12-20T08:00:00+08:00'
     role: origin
     added_at: '2026-12-20T14:02:56+08:00'
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-24:174236b6
+    article: accounts/bytedancetech/articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    published_at: '2026-12-24T11:30:00+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:25+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2040,6 +2102,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-20-beautyarch-从-skydive-到-robot-harness-架构设计拆解-ee608917.md
     note: ''
+  - at: '2026-12-25T10:20:25+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    note: 为“系统设计会显著改变结果”补充了媒体处理后置/前置评估的行业陈述。
 - id: C-075
   kind: practice
   statement: Auto Mode 不是“全部允许”且不依赖仓库内配置：其配置只从个人设置、企业托管、--settings 或 SDK 读取，应按 environment/allow/soft_deny/hard_deny 声明信任边界并保留 $defaults，清理可能绕过分类器的旧 allow 规则，并用 /auto-mode-setup 与 claude auto-mode critique 检查歧义。
@@ -2431,6 +2497,167 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
     note: ''
+- id: C-092
+  kind: data
+  statement: SkillHone 的消融实验显示，决策历史对跨轮次优化效果的贡献大于角色分离：在 GAIA / WebWalkerQA-EN 上，去掉决策历史分别掉 13.4 和 10.9 个百分点，去掉角色分离分别掉 6.4 和 5.3 个百分点。
+  evidence: 文章给出 SkillHone 完整配置 GAIA 64.6%、WebWalkerQA-EN 66.4%；去掉决策历史保留角色分离为 51.2% / 55.5%；保留决策历史去掉角色分离为 58.2% / 61.1%。另报告 SkillHone 在 GAIA 上比商业检索 deep-research agent 高 15.8 个百分点，但 GAIA L3 同为 31.6%、WebWalker Easy 档 53.7% 低于商业参照 58.5%。
+  confidence: medium
+  scope: SkillHone 论文实验设置（公开基准、英文深度调研任务）；控制模型 Claude Opus 4.6、骨干模型 Qwen3.6-35B-A3B
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-24:4f3cbe90
+    article: accounts/beautyarch/articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    published_at: '2026-12-24T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:17+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:17+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+    note: 该数据为厂商/论文自报，需以论文原文复核实验设置。
+- id: C-093
+  kind: data
+  statement: 在 FrontierCutBench 的视频剪辑评测中，10 个编程/多模态命令行 Agent 的综合得分（32.69–56.79）高于两款专用剪辑应用（32.48 与 4.03），但所有系统均未超过 60 分，说明 Agent 剪视频已可行但远未达到稳定交付。
+  evidence: 文章给出评测设置：13 个系统、9 类场景、225 个真实任务（含 10 个编程与多模态命令行 Agent、2 款专用剪辑应用、Manus 2.0），覆盖人物抠像、动效复刻、访谈精剪、多机位导播；两款专用剪辑应用综合分为 32.48 和 4.03，命令行 Agent 在 32.69–56.79，榜首 56.82。
+  confidence: medium
+  scope: 2026-12 FrontierCutBench 评测；任务以剪辑工作流为主，未控制界面形态且无纯视频 API 对照组
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-24:19e47cfc
+    article: accounts/alitech/articles/2026-12/2026-12-24-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    published_at: '2026-12-24T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    note: 数据来自第三方评测，文中未列出全部样本细节，需回评测原文核对。
+- id: C-094
+  kind: practice
+  statement: 视频 Agent 不应指望一个模型包办全流程：按环节分工——文本模型做剧本与结构化输出、图像模型做角色/场景素材、视频模型做镜头生成与续写、旗舰代码/多模态模型直接操作沙箱做剪辑判断与抽帧检查，能把确定性与生成性任务切开。
+  evidence: 文章描述 QCA 把编排模型与执行层分开：Craft Studio 的 Screenwriter 用 Qwen4-Max、Visual Designer 用 DeepSeek-Flash 做视觉编排并调 ImageGen 出角色/场景/道具三视图，VideoGen 按镜头调用 HappyWan-Prime/HappyWan/Wan 3.0/Wan 3.0-Prime，剪辑判断与后期由旗舰代码/多模态模型执行；并说明数字人、视频翻译等能力可经 MCP/Skill 接入。
+  confidence: medium
+  scope: QCA/Craft Studio 的当前实现与作者自述的分工原则；具体模型名与版本随平台变化
+  status: active
+  sources:
+  - account: alitech
+    article_uid: alitech:2026-12-24:19e47cfc
+    article: accounts/alitech/articles/2026-12/2026-12-24-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    published_at: '2026-12-24T18:01:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:20+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:20+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+    note: 为 Agent 工具与模型选型的分层实践，含厂商自述成分。
+- id: C-095
+  kind: practice
+  statement: 解析模型响应与工具调用时要处理协议细节：显式设置 content-type 与 Authorization 的 Bearer 空格，流式请求开启 stream 与 include_usage 才能获得 token 用量；tool_calls 与 tool 消息必须成对出现，中途退出、恢复会话与上下文压缩三处都要处理。
+  evidence: 文章给出代码与踩坑：content-type 缺失可能被服务端按表单解析直接 400，Bearer 后少了空格则 401；stream_options.include_usage:true 不加则流最后一片无 usage，影响 token 统计与上下文压缩；并指出 tool_calls 与 tool 消息必须成对，三处处理少一处就是 400。
+  confidence: medium
+  scope: OpenAI 兼容协议下的最小实现经验（作者自述）
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-24:32e1e870
+    article: accounts/tencenttech/articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    published_at: '2026-12-24T17:31:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:22+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:22+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    note: 协议与消息配对的具体工程细节。
+- id: C-096
+  kind: practice
+  statement: 工具出错不应向上抛出，而应转成字符串结果回传给模型由其下一轮自纠；要求模型做总结时应明确禁止其顺手调用工具，否则可能干扰流程；思考过程无需回填进历史，只保留最终答案。
+  evidence: 文章结尾的“印象最深的几个点”直接列出：工具出错别往上抛，变成字符串还给模型，它下一轮自己会改；让模型做总结要明确说不许调工具，不然它真会顺手调；思考过程不用回填到历史里，只要最终答案。
+  confidence: medium
+  scope: 作者最小实现的实践心得；具体模型行为可能不同
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-24:32e1e870
+    article: accounts/tencenttech/articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    published_at: '2026-12-24T17:31:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:22+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:22+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+    note: 属于实践层经验，适用边界为原型/学习实现。
+- id: C-097
+  kind: practice
+  statement: 实时多模态交互不能只压短响应时间，需围绕全双工意图打断、全链路时空对齐与快慢任务解耦三方面设计，并让传输底座支撑实时多模态协同（如基于 MoQ 重构），而非在既有架构上做局部修补。
+  evidence: 文章以用户插话、镜头扫过两件物品再追问为例，说明低时延不足支撑自然对话；罗列全双工意图打断、全链路时空对齐、快慢任务解耦三个演进维度；并称火山引擎 AI 视频云团队选择基于 MoQ（Media over QUIC）重构新一代传输底座，支撑了豆包实时 AI 视频通话等场景。
+  confidence: medium
+  scope: 实时多模态交互场景；以火山引擎 AI 视频云的工程选择为样例
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-24:174236b6
+    article: accounts/bytedancetech/articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    published_at: '2026-12-24T11:30:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:25+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:25+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    note: 该实践同时隐含厂商技术选型立场。
+- id: C-098
+  kind: viewpoint
+  statement: 当交互延伸到世界模型与具身智能，传输角色将从承载音视频的“媒体流”演进为连接内容、行动与反馈的“生成式交互流”，需要异构信息协同、时序对应反馈与双向连接闭环三项能力。
+  evidence: 文章第三部分说明：世界模型支撑的虚拟环境画面随行动实时生成，具身智能需回传环境观测与行动指令；若行动与观测传入延迟或模型生成画面与状态反馈错位，会出现“操作跟不上画面”或执行失误；据此提出异构信息协同、时序对应反馈、连接双向闭环三类关键能力。
+  confidence: low
+  scope: 面向未来世界模型/具身智能的展望性判断；缺乏实证数据
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-24:174236b6
+    article: accounts/bytedancetech/articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    published_at: '2026-12-24T11:30:00+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:25+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:25+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+    note: 趋势判断，非已验证结论。
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -3162,3 +3389,103 @@ changelog:
     claim_id: C-091
     targets: []
   analysis_hash: sha256:fdf9fbfc68a9754b8f70fcd48054d7f60e13247ef0129c614c80268363913f4f
+- at: '2026-12-25T10:20:17+08:00'
+  article_uid: beautyarch:2026-12-24:4f3cbe90
+  account: beautyarch
+  title: 腾讯微信团队提出 Skills 进化架构，让 Agent Skills 越用越强
+  article: accounts/beautyarch/articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-007
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-007
+  - key: c3
+    relation: new
+    claim_id: C-092
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-009
+  analysis_hash: sha256:410dbb75139de87169005f084a5672d1a86c37037e34e22d1d484fe5ed26ca8c
+- at: '2026-12-25T10:20:20+08:00'
+  article_uid: alitech:2026-12-24:19e47cfc
+  account: alitech
+  title: Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口
+  article: accounts/alitech/articles/2026-12/2026-12-24-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-093
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-027
+  - key: c3
+    relation: new
+    claim_id: C-094
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-027
+  analysis_hash: sha256:30b5cd6a15f079065bb29347e503e0604abb4799b2799f9467d960b11af2625f
+- at: '2026-12-25T10:20:22+08:00'
+  article_uid: tencenttech:2026-12-24:32e1e870
+  account: tencenttech
+  title: 从0到1手搓一个 Agent Harness
+  article: accounts/tencenttech/articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-031
+  - key: c2
+    relation: new
+    claim_id: C-095
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-096
+    targets: []
+  analysis_hash: sha256:3b96b840b89e39b931df608ed57fc5140a1693c8458aa18eefddac92ce9f19d8
+- at: '2026-12-25T10:20:25+08:00'
+  article_uid: bytedancetech:2026-12-24:174236b6
+  account: bytedancetech
+  title: 模型之上：拆解视频 AI 落地的三重技术跃迁
+  article: accounts/bytedancetech/articles/2026-12/2026-12-24-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-027
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-074
+  - key: c3
+    relation: new
+    claim_id: C-097
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-098
+    targets: []
+  analysis_hash: sha256:e437d83bd6849e40f7757323fa1974ab80480969d6dbf5c26608b2ad437ff6d9

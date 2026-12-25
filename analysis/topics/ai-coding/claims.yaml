@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 94
-updated_at: '2026-12-24T10:10:01+08:00'
+next_claim_number: 95
+updated_at: '2026-12-25T10:20:14+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -88,6 +88,13 @@ claims:
     published_at: '2026-11-30T18:14:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:40+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-24:80149a17
+    article: accounts/jiagoux/articles/2026-12/2026-12-24-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    published_at: '2026-12-24T21:55:16+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:14+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -96,6 +103,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-11/2026-11-30-tencenttech-让ai-24小时维护自己的代码仓库-腾讯loopforge实战指南-0dc14bdf.md
     note: 工具方实践总结，含作者自述。
+  - at: '2026-12-25T10:20:14+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    note: 为“瓶颈从代码生成转为持续管理评审与合入”补充了审批成本与入口迁移的证据。
 - id: C-005
   kind: practice
   statement: LoopForge 将 AI 研发组织为对话探路、固化 SOP 流水线、挂定时任务三级演进，每个节点接入脚本硬校验、独立评审和人工验收，合入按钮保留给人。
@@ -203,6 +214,13 @@ claims:
     published_at: '2026-10-29T10:24:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:44+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-24:80149a17
+    article: accounts/jiagoux/articles/2026-12/2026-12-24-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    published_at: '2026-12-24T21:55:16+08:00'
+    role: support
+    added_at: '2026-12-25T10:20:14+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -211,6 +229,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-10/2026-10-29-meituantech-如何在-不能出错-的系统里使用-ai-coding-分布式存储实践与边界-c01387b9.md
     note: ''
+  - at: '2026-12-25T10:20:14+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    note: 为“AI 输出须经可执行验证与人工判断闭环”补充了偶发失败/CI 历史证据的案例。
 - id: C-010
   kind: conclusion
   statement: “Spec 是 Truth”“No Spec, No Code”等五条 SDD 常识在实践中不成立：Spec 与代码不一致时没有编译器或 CI 报错、缺少裁判机制；先写完整 Spec 再生成代码是在不确定性最高时做最完整承诺，流向应是 AI 出方案、人审关键决策、AI 执行。
@@ -2325,6 +2347,29 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
     note: ''
+- id: C-094
+  kind: conclusion
+  statement: 高效使用 Coding Agent 的重点正从“把步骤写细”转向“把调查、判断、修复与巡检整体委托”：给出目标与约束，让 Agent 用历史证据自主定位并持续执行，而不是让人逐步指定做法。
+  evidence: 文章对比 Boris 年初与年末的修不稳定测试提示词：第一段固定“tests/unit 下每个跑 5 遍、写 results.txt、再起 Agent 复核、交人确认”，被作者标为反例；第二段是“用 CI 里的数据找出所有不稳定测试、从根因修、每周做一次”，并逐维度列出任务范围/信息来源/方法选择/最终交付/决策责任/时间跨度的变化。
+  confidence: medium
+  scope: 以 Claude Code 作者 Boris 的工作流为样本的实践总结；不限定团队规模
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-24:80149a17
+    article: accounts/jiagoux/articles/2026-12/2026-12-24-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    published_at: '2026-12-24T21:55:16+08:00'
+    role: origin
+    added_at: '2026-12-25T10:20:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-25T10:20:14+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -3003,3 +3048,25 @@ changelog:
     targets:
     - C-026
   analysis_hash: sha256:9954df85e8766e47d64de477e7e8d8c65a24a76774ac40c5065f6816e808e590
+- at: '2026-12-25T10:20:14+08:00'
+  article_uid: jiagoux:2026-12-24:80149a17
+  account: jiagoux
+  title: Claude Code 作者 Boris 公开了新工作流，这一年到底变了什么？
+  article: accounts/jiagoux/articles/2026-12/2026-12-24-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-094
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-009
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-004
+  analysis_hash: sha256:9af02aae0e4f882c2e4174236291bcf88dc43e98f6671a5ed52bce293339b48a

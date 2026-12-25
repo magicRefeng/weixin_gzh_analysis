@@ -5,13 +5,14 @@
 - **微信号**：待核实
 - **跟踪状态**：`active` ｜ **建议频率**：weekly
 - **跟踪重点**：工程架构、算法、研发效能与 AI 实践
-- **归档统计**：共 11 篇 ｜ 已分析 11 篇 ｜ 待分析 0 篇
+- **归档统计**：共 12 篇 ｜ 已分析 12 篇 ｜ 待分析 0 篇
 - **备注**：首批建议清单，按需调整
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | 微信 | [《Agent评测白皮书》业务实践篇：美团闪购商家知识库的评测闭环与演进](articles/2026-12/2026-12-24-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md) | [大模型应用与企业落地](../../analysis/topics/llm-applications/README.md)<br>[分析文件](../../analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md) | 已分析 | 2026-12-25 10:16 |
 | 2026-12-10 | 微信 | [让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践](articles/2026-12/2026-12-10-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | [大模型应用与企业落地](../../analysis/topics/llm-applications/README.md)<br>[分析文件](../../analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md) | 已分析 | 2026-12-15 19:52 |
 | 2026-12-03 | 微信 | [从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践](articles/2026-12/2026-12-03-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | [大模型应用与企业落地](../../analysis/topics/llm-applications/README.md)<br>[分析文件](../../analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md) | 已分析 | 2026-12-15 19:52 |
 | 2026-11-26 | 官网 | [从模仿到自我纠错：Keeta客服模型的RSI实践](articles/2026-11/2026-11-26-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-11/2026-11-26-meituantech-从模仿到自我纠错-keeta客服模型的rsi实践-1b4473ac.md) | 已分析 | 2026-12-15 20:28 |
