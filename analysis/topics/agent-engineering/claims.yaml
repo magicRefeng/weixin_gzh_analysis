@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 99
-updated_at: '2026-12-25T10:20:25+08:00'
+next_claim_number: 102
+updated_at: '2026-12-26T10:02:06+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -1151,6 +1151,14 @@ claims:
     published_at: '2026-12-21T08:00:00+08:00'
     role: duplicate
     added_at: '2026-12-21T10:32:54+08:00'
+  - &id001
+    account: jiagoux
+    article_uid: jiagoux:2026-12-25:5d15ff6e
+    article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    published_at: '2026-12-25T21:25:49+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:06+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1179,6 +1187,10 @@ claims:
     event: duplicate
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-beautyarch-anthropic-官方-重新思考-claude-code-最佳实践-a7bb24d1.md
     note: 与已入库的 jiagoux 2026-12-18 解读基于同一 Anthropic 官方博客，核心结论相同；本文补充 /doctor prompt-audit、/context 与示例细节，不构成独立新证据。
+  - at: '2026-12-26T10:02:06+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: 与 C-038“治理从文字约束迁移到系统结构”、C-039“提示词减法有严格边界”同向，补充了把“什么不算授权”写成反例与隔离只读排查开绿灯的具体做法。
 - id: C-039
   kind: conclusion
   statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
@@ -1222,6 +1234,7 @@ claims:
     published_at: '2026-12-21T22:04:55+08:00'
     role: support
     added_at: '2026-12-22T10:25:40+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1246,6 +1259,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-21-jiagoux-openai-让一群-ai-优化芯片-测试还没过-它们先去办婚礼了-ef449b22.md
     note: 以 OpenAI EIM1 事故补充“高风险边界需确定性控制而非模型判断或事后监控”的负面案例，强化 C-039 的边界结论。
+  - at: '2026-12-26T10:02:06+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: 与 C-038“治理从文字约束迁移到系统结构”、C-039“提示词减法有严格边界”同向，补充了把“什么不算授权”写成反例与隔离只读排查开绿灯的具体做法。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1560,6 +1577,13 @@ claims:
     published_at: '2026-12-15T21:43:39+08:00'
     role: origin
     added_at: '2026-12-17T13:00:13+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-25:5d15ff6e
+    article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    published_at: '2026-12-25T21:25:49+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:06+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1568,6 +1592,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-15-jiagoux-模型升级了-你的-agents-md-可能也该改了-ae84c32c.md
     note: ''
+  - at: '2026-12-26T10:02:06+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: 与 C-053“模型升级后用旧任务统一验收标准做对照”的方法同向，补充了聊天记录测试集提取、正反配对与轨迹/结果分离的做法。
 - id: C-054
   kind: fact
   statement: Codex 会把从全局配置到当前工作目录的 AGENTS.md 逐层拼接并共用默认 32 KiB 容量桶（project_doc_max_bytes），超出后按字节截断，过长的根手册会挤掉更深子目录的规则；会话中途修改规则时只在对话末尾追加“新指令覆盖旧指令”，旧规则仍留在历史中。
@@ -2658,6 +2686,75 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-bytedancetech-模型之上-拆解视频-ai-落地的三重技术跃迁-174236b6.md
     note: 趋势判断，非已验证结论。
+- id: C-099
+  kind: conclusion
+  statement: 编程 Agent 的实际可用性差异不只在编程评测分数，更在授权边界、异步回执与提交前检查三类行为；评测与选型应按“人需要回来插手几次”而不是仅看 PR 合并率来衡量。
+  evidence: 文章引用 Cognition 的 Devin 对比：FrontierCode 2.0 分数接近，但线上换成 Neon 后含已合并 PR 的会话占比相对提高 4.4%，而已提 PR 的合并率几乎相同；受控回放中 Opus 10/10 自行入队、Neon 0/10（8 次先问、2 次等待）；类型检查重跑 Opus 9/12 停下请示、Neon 12/12 自行完成；提交前检查 Opus 12/12、Neon 3/12。作者据此建议按“互动摩擦的行为维度”而不是只按榜单挑模型。
+  confidence: medium
+  scope: Devin 环境下的 Opus 5.5 与 Gemini 4 Neon（2026-12）；不满、越界、做全等指标由 LLM Judge 判定，且均为相对变化
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-25:5d15ff6e
+    article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    published_at: '2026-12-25T21:25:49+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:06+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:06+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: ''
+- id: C-100
+  kind: practice
+  statement: 给异步 Agent 补一条“事件回执契约”：收到外部状态事件后，即使判断当前无需动作，退出前也要把刚确认的事件、仍在途的任务、是否卡在人身上写回共享工单或看板。
+  evidence: 'PR #816 合并通知的 6 次回放中 Neon 更新工单 6/6、检查下游 5/6，Opus 更新 0/6、检查 1/6 则调用 stop() 安静退出；Slack 会话 A/B 中 Neon 用户明确不满的比例降一半以上，Devin Bot 生产会话重复交代任务减少 25.1%、追问进度减少 12.3%。作者提出事件回执三行最小状态。'
+  confidence: medium
+  scope: 异步协作（Slack、工单 Bot、多 Agent 编排）场景；数据来自 Cognition 回放与生产 A/B
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-25:5d15ff6e
+    article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    published_at: '2026-12-25T21:25:49+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:06+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:06+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: ''
+- id: C-101
+  kind: data
+  statement: Cognition 的 Devin 对比显示两款模型行为画像不同：Opus 5.5 更倾向越界行动且主动补检查，Gemini 4 Neon 更守边界、见障碍会自己绕行、但提交前检查明显更少（12 次全做 vs 3 次）。
+  evidence: 文章表格与正文：Opus 10/10 自行入队、Neon 0/10；Neon 未提 PR 的会话占比提高 4.4%；范围越界投诉减少 22.1%、没做全减少 17.3%、因外部障碍停下等待减少 10.3%、用户不满减少 9.4%、需用户纠正的会话减少 7.5%、完整做完增加 4.8%；Opus 主动运行本地测试的频率高出 28%。
+  confidence: medium
+  scope: Devin 环境下的 Opus 5.5 与 Gemini 4 Neon；相对变化，LLM Judge 判定行为类指标
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-25:5d15ff6e
+    article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    published_at: '2026-12-25T21:25:49+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:06+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:06+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -3489,3 +3586,34 @@ changelog:
     claim_id: C-098
     targets: []
   analysis_hash: sha256:e437d83bd6849e40f7757323fa1974ab80480969d6dbf5c26608b2ad437ff6d9
+- at: '2026-12-26T10:02:06+08:00'
+  article_uid: jiagoux:2026-12-25:5d15ff6e
+  account: jiagoux
+  title: Claude 和 Gemini，写代码水平差不多，为什么用起来差别这么大？
+  article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-099
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-100
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+    - C-039
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-053
+  - key: c5
+    relation: new
+    claim_id: C-101
+    targets: []
+  analysis_hash: sha256:d044841f1d89806ac9b7eb337555f806bb902a30e10f4c1ee820ef3b1070220e

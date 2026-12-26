@@ -5,13 +5,14 @@
 - **微信号**：gh_0129e2e918c8
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业级 Coding Harness / Spec Coding、AI Native 研发管理与组织变革、Dynamic Harness、Context/Skills/Verification 工程、Nexum 实践
-- **归档统计**：共 23 篇 ｜ 已分析 23 篇 ｜ 待分析 0 篇
+- **归档统计**：共 24 篇 ｜ 已分析 24 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-17：以 Coding Harness / Spec Coding 长文与手册连载为主，按系列每日跟进
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | 微信 | [AI Native SDLC：Agent 应按组织边界拆分，还是按执行效能拆分？](articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md) | 已分析 | 2026-12-26 10:00 |
 | 2026-12-23 | 微信 | [企业级 AI Native SDLC 实战（一）：开放 Agent、沉淀 Context、构建工程交付闭环](articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md) | 已分析 | 2026-12-24 10:09 |
 | 2026-12-20 | 微信 | [企业级 Spec Coding：从个体 AI 提效到组织工程能力](articles/2026-12/2026-12-20-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-20-dolphin07-企业级-spec-coding-从个体-ai-提效到组织工程能力-c86eeb06.md) | 已分析 | 2026-12-21 10:28 |
 | 2026-12-18 | 微信 | [技术管理｜2026 AI Coding研发范式升级与 2027 AI Native 规划](articles/2026-12/2026-12-18-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-18-dolphin07-技术管理-2026-ai-coding研发范式升级与-2027-ai-native-规划-65025cd6.md) | 已分析 | 2026-12-19 06:43 |

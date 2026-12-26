@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 95
-updated_at: '2026-12-25T10:20:14+08:00'
+next_claim_number: 97
+updated_at: '2026-12-26T10:02:03+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -717,7 +717,7 @@ claims:
     published_at: '2026-07-19T10:15:17+08:00'
     role: origin
     added_at: '2026-12-16T00:07:55+08:00'
-  - &id001
+  - &id002
     account: dolphin07
     article_uid: dolphin07:2026-12-23:38ac4a77
     article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
@@ -844,6 +844,13 @@ claims:
     published_at: '2026-12-01T19:17:01+08:00'
     role: origin
     added_at: '2026-12-16T00:07:58+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-25:11c17097
+    article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    published_at: '2026-12-25T07:00:00+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:03+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -852,6 +859,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-01-dolphin07-企业-coding-harness-的规模化悖论与-nexum-的设计思考-737dc302.md
     note: 方案与原则，尚未看到规模化落地数据。
+  - at: '2026-12-26T10:02:03+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: 与 C-033“统一工程契约而非统一研发路径”和 C-064“按信号拆分”一致，补充了 Nexum 中责任域内不拆分的理由（技术方案/代码/接口/自测高度耦合）。
 - id: C-034
   kind: conclusion
   statement: 工程治理应按机制分三类：Guidance（提供指导、允许自主判断）、Constraint（由执行机制约束行为，如数据边界/修改范围/工具权限）、Gate（由独立 CI/专项测试/授权审批等可信证据决定交付资格）；成熟 Harness 不是简单减少管控，而是提高管控精度——验证可靠时可用工程能力替代部分过程管控，但敏感数据外发或生产权限仍需前置约束。
@@ -1557,6 +1568,14 @@ claims:
     published_at: '2026-12-23T19:28:36+08:00'
     role: support
     added_at: '2026-12-24T10:10:01+08:00'
+  - &id001
+    account: dolphin07
+    article_uid: dolphin07:2026-12-25:11c17097
+    article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    published_at: '2026-12-25T07:00:00+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:03+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1573,6 +1592,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
     note: 补充了「海水模型」这一能力三分法及每类的易走偏做法，佐证 C-061 关于企业工程体系与通用智能之间能力缺口的判断。
+  - at: '2026-12-26T10:02:03+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: 与 C-061/C-062 关于“企业需组织 Agent 完成交付的工程体系”的判断同向，补充了执行拓扑随任务调整的观点。
 - id: C-062
   kind: viewpoint
   statement: 企业可以没有最强的 Agent，但不能没有组织不同 Agent 可靠完成交付的能力；建设重点应是一套能持续组织、治理并释放智能能力的工程体系，系列按工程认知与体系架构、核心机制与建设决策、工程实现/交付实战/规模化落地推进。
@@ -1588,6 +1611,7 @@ claims:
     published_at: '2026-12-04T21:46:40+08:00'
     role: origin
     added_at: '2026-12-16T00:20:57+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1596,6 +1620,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-04-dolphin07-企业-ai-native-工程实战-认知与体系架构篇-b79cd7bf.md
     note: 观点性框架，效果待后续实战验证。
+  - at: '2026-12-26T10:02:03+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: 与 C-061/C-062 关于“企业需组织 Agent 完成交付的工程体系”的判断同向，补充了执行拓扑随任务调整的观点。
 - id: C-063
   kind: conclusion
   statement: 企业需要建设的不是功能更丰富的 AI Coding 平台，而是一套能持续组织、治理和释放智能能力的工程体系；企业建设 Coding Harness 也不意味着必须建设完整平台，应从反复出现的瓶颈切入，先把一个场景做到目标清晰、能执行、能验证、有回执，再决定是否平台化。
@@ -1634,7 +1662,14 @@ claims:
     published_at: '2026-12-05T06:50:00+08:00'
     role: origin
     added_at: '2026-12-16T00:20:59+08:00'
-  - *id001
+  - *id002
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-25:11c17097
+    article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    published_at: '2026-12-25T07:00:00+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:03+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1647,6 +1682,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
     note: 为 Dynamic Harness 与独立验证机制补上 Nexum 的具体工程实现与分离验证工作树细节。
+  - at: '2026-12-26T10:02:03+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: 补充了 Nexum 实践中的三维度决策方法与约束优先顺序，与 C-064 的 Multi-Agent 拆分条件方向一致。
 - id: C-065
   kind: conclusion
   statement: 持续演进需要把失败、返工、复验和最终交付都记录下来，才能判断该改规约、补上下文还是重做工作流；但在没有样本边界和对照时，这些记录不能直接当作提效结论。
@@ -2370,6 +2409,52 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
     note: ''
+- id: C-095
+  kind: conclusion
+  statement: 共享 Workspace 只能解决工程状态连续性，不能无损传递执行过程中形成的认知上下文；拆分 Multi Agent 本质是用上下文损失与协作成本换取独立执行收益，认知连续性也不总有利，错误假设会被连续沿用。
+  evidence: 文章第 01 节指出共享 Workspace 可让多个 Agent 读取同一份 PRD、设计方案、代码与测试报告，但不能传递“为什么选择某个方案、排除了哪些选项、有哪些尚未显式记录的约束”；即使传完整对话也需重新理解，且原 Agent 建立错误业务假设时会继续沿同一方向执行。
+  confidence: medium
+  scope: 多 Agent 协作与交接设计；一般性架构判断，非量化测量
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-25:11c17097
+    article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    published_at: '2026-12-25T07:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:03+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:03+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: ''
+- id: C-096
+  kind: practice
+  statement: 多 Agent 交付可采用双层 Loop 与 Stage Contract：节点内 Agent Loop 调用工具、自验证并修复，跨阶段 Workflow 依据 Input/Output/Verification/Transition 契约、Evidence 与人工 Gate 推进或回退；Agent 声明完成不等于节点通过，上游修改后下游产物与证据需重新验证。
+  evidence: 第 04 节第 1-3 点给出 Agent Loop（节点内自验证）与 Workflow Loop（跨节点推进/回退/暂停）的分工；Stage Contract 四要素 Input/Output/Verification/Transition；并强调“Agent 声明任务完成，不等于节点已经通过；存在产物，也不等于产物通过验收”，上游修改时依赖旧版本的下游产物应重新验证。
+  confidence: medium
+  scope: 企业级 Coding Agent 编排与工作流设计；最小契约示例为解释机制之用
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-25:11c17097
+    article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    published_at: '2026-12-25T07:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:03+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:03+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -3070,3 +3155,36 @@ changelog:
     targets:
     - C-004
   analysis_hash: sha256:9af02aae0e4f882c2e4174236291bcf88dc43e98f6671a5ed52bce293339b48a
+- at: '2026-12-26T10:02:03+08:00'
+  article_uid: dolphin07:2026-12-25:11c17097
+  account: dolphin07
+  title: AI Native SDLC：Agent 应按组织边界拆分，还是按执行效能拆分？
+  article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-064
+  - key: c2
+    relation: new
+    claim_id: C-095
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-033
+    - C-064
+  - key: c4
+    relation: new
+    claim_id: C-096
+    targets: []
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-061
+    - C-062
+  analysis_hash: sha256:54ed661c6fb8bfdf22bd132f1f7fd0b970ab57397439d5ae7a0fbd03f543f68f

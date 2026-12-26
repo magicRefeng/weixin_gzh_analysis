@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: llm-applications
-next_claim_number: 14
-updated_at: '2026-12-25T10:20:27+08:00'
+next_claim_number: 18
+updated_at: '2026-12-26T10:02:12+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -87,6 +87,14 @@ claims:
     published_at: '2026-12-10T10:24:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:43+08:00'
+  - &id001
+    account: beautyarch
+    article_uid: beautyarch:2026-12-26:aa754bde
+    article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    published_at: '2026-12-26T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-26T10:02:12+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -95,6 +103,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-10-meituantech-让-agent-看懂-业务数据-本体-ontology-在搜索运营中的探索与实践-21743452.md
     note: 未在可见内容中给出完整对照数值。
+  - at: '2026-12-26T10:02:12+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: 与 C-003（分层评测体系驱动优化）、C-006（知识飞轮先沉淀再更新）方向一致，补充了企业“自有智能三步路线”与评测门禁先行的边界条件。
 - id: C-004
   kind: fact
   statement: 传统数据生产一次研发通常涉及 6+ 个系统和 20+ 次操作；美团 AIDE 将其重构为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。
@@ -156,6 +168,7 @@ claims:
     published_at: '2026-12-03T10:31:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:44+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -164,6 +177,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
     note: 文章为大会分享整理，未详列全部量化结果。
+  - at: '2026-12-26T10:02:12+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: 与 C-003（分层评测体系驱动优化）、C-006（知识飞轮先沉淀再更新）方向一致，补充了企业“自有智能三步路线”与评测门禁先行的边界条件。
 - id: C-007
   kind: conclusion
   statement: 分析类 Agent 答错数的根因通常不在模型而在组织知识供给：知识记不全、口径对不齐、概念与数据连不上、召回找不准、更新跟不上，且 Agent 越自主越会放大这些缺口。
@@ -336,6 +353,98 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-24-meituantech-agent评测白皮书-业务实践篇-美团闪购商家知识库的评测闭环与演进-a4c9ef81.md
     note: 为资源有限团队的建设节奏提供参考。
+- id: C-014
+  kind: conclusion
+  statement: AI 原生公司的毛利优化不能只盯模型账单；把失败重试、评测、人工兜底与 FDE 持续交付全部计入后，单位经济可能远低于账面毛利，试点靠精英手工兜底会在放量时暴露亏损。
+  evidence: 文章以向客户收费 100 元为例：模型 Token 与工具调用 12 元、重试与评测 5 元、20% 异常单人工兜底分摊 18 元、FDE 持续集成与调优 25 元，单均成本 60 元、毛利率 40%；只看模型与工具 12 元会误以为毛利 88%。并指出试点靠精英团队手工兜底掩盖失败率，放量后重试、人工复核和定制运维会吃掉毛利。
+  confidence: medium
+  scope: AI 原生产品的单位经济测算；示例为作者简化计算，非实际项目数据
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-26:aa754bde
+    article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    published_at: '2026-12-26T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:12+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:12+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: ''
+- id: C-015
+  kind: conclusion
+  statement: 企业 AI 应用的瓶颈正从编码与生成能力转向 Outer Loop：版本控制之外的评审、测试、CI/CD、生产工程与安全，以及权限、审批、回滚、审计等治理能力；Agent 是否可上生产取决于异常时能否停下、退回并说清审批归属。
+  evidence: 文章第六节引报告第 45 页区分 Inner Loop（理解设计、写代码、运行、调试、提 PR）与 Outer Loop（代码评审、测试、CI/CD、生产工程、安全），并称报告第 44 页列出的沙盒运行时、工具认证、持久化执行、可观测性、安全护栏决定 Inner Loop 能否进入生产；作者总结“少看连续生成多少字，多看异常时能否停下、退回、说清谁批准了哪一步”。
+  confidence: medium
+  scope: 企业 AI Agent 生产化评估；数据来自 Battery Ventures 报告 2026-12 版本与作者判断
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-26:aa754bde
+    article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    published_at: '2026-12-26T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:12+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:12+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: ''
+- id: C-016
+  kind: data
+  statement: Vercel AI Gateway 2026 年 11 月活动数据显示，开放权重模型占总 Token 量 66%、Token 支出 27%，闭源模型占 Token 量 34%、支出 73%；Top 20 开放模型榜单中 17 个来自中国实验室，3 个为 NVIDIA Nemotron 系列。
+  evidence: 文章第三节引报告第 14 页：开放权重模型占总 Token 量 66% 但仅占支出 27%，闭源权重占 34% 却占支出 73%；文章自行折算“单位 Token 支出强度”约 5.3 倍并注明不能当同质量模型官方单价倍数；榜单含多款标“free”的模型，报告脚注只代表 Vercel 一个网关。
+  confidence: medium
+  scope: 单一网关（Vercel AI Gateway）2026-11 活动数据，混合模型档位、任务类型与免费额度
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-26:aa754bde
+    article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    published_at: '2026-12-26T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:12+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:12+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: ''
+- id: C-017
+  kind: practice
+  statement: 企业评估 AI 项目应做六项尽调检查：预算来源、上线前基线与真实成本、全口径单位经济模型、Outer Loop 的可回滚与可审计、数据与评测资产及后训练权重的归属与可迁移性、收入合同反映的是试点热情还是长期依赖。
+  evidence: 文章第八节列出六个检查问题，并附报告 PDF 链接；作者同时给出对企业决策的具体建议：先挑结果可验证、预算可归因、风险可控制的业务流程，把它从演示一路干到生产。
+  confidence: medium
+  scope: 企业 AI 项目尽调与立项评审；作者归纳的清单
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-26:aa754bde
+    article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    published_at: '2026-12-26T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-26T10:02:12+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-26T10:02:12+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:43+08:00'
   article_uid: meituantech:2026-12-10:21743452
@@ -436,3 +545,33 @@ changelog:
     claim_id: C-013
     targets: []
   analysis_hash: sha256:2d4ad9e81a604013c8a34cf13b5f71cb2aa5232656b7e819ec495c758bdc8c7c
+- at: '2026-12-26T10:02:12+08:00'
+  article_uid: beautyarch:2026-12-26:aa754bde
+  account: beautyarch
+  title: 模型架构只是入场券：硅谷风投 2026 AI 报告的 7 个硬核判断
+  article: accounts/beautyarch/articles/2026-12/2026-12-26-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+  analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-014
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-003
+    - C-006
+  - key: c3
+    relation: new
+    claim_id: C-015
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-016
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-017
+    targets: []
+  analysis_hash: sha256:0a6266178630d7fccb05d6a3a63e8c9bcc2728b0ce9b52b957ad758346d62767
