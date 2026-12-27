@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 102
-updated_at: '2026-12-26T10:02:06+08:00'
+next_claim_number: 110
+updated_at: '2026-12-27T10:21:49+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -465,6 +465,14 @@ claims:
     published_at: '2026-12-01T18:21:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:42+08:00'
+  - &id001
+    account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-27T10:21:49+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -473,6 +481,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-01-alitech-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md
     note: ''
+  - at: '2026-12-27T10:21:49+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: 与 C-018“把 Harness、会话状态和沙箱放在同一容器会把生命周期绑死”方向一致，补充了“状态在服务端、虚拟机只执行工具”的理想对照；也与 C-031“Runtime 核心是任务生命周期管理”同向。
 - id: C-019
   kind: data
   statement: Qoder Cloud Agents 日任务量三个月内从十万级增至 2000 多万；重构后会话启动耗时 P99 低于 500 毫秒、单用户支持 1 万并发、沙箱综合成本约为常驻模式的 1%，相同底座模型下端到端有效任务评分比同类平台高 15.7 分。
@@ -910,6 +922,7 @@ claims:
     published_at: '2026-12-24T17:31:00+08:00'
     role: support
     added_at: '2026-12-25T10:20:22+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -926,6 +939,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md
     note: 以最小可运行代码佐证“Agent Runtime 核心不是模型调用而是任务生命周期与状态管理”。
+  - at: '2026-12-27T10:21:49+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: 与 C-018“把 Harness、会话状态和沙箱放在同一容器会把生命周期绑死”方向一致，补充了“状态在服务端、虚拟机只执行工具”的理想对照；也与 C-031“Runtime 核心是任务生命周期管理”同向。
 - id: C-032
   kind: practice
   statement: 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。
@@ -1151,7 +1168,7 @@ claims:
     published_at: '2026-12-21T08:00:00+08:00'
     role: duplicate
     added_at: '2026-12-21T10:32:54+08:00'
-  - &id001
+  - &id002
     account: jiagoux
     article_uid: jiagoux:2026-12-25:5d15ff6e
     article: accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
@@ -1234,7 +1251,14 @@ claims:
     published_at: '2026-12-21T22:04:55+08:00'
     role: support
     added_at: '2026-12-22T10:25:40+08:00'
-  - *id001
+  - *id002
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-27T10:21:49+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1263,6 +1287,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
     note: 与 C-038“治理从文字约束迁移到系统结构”、C-039“提示词减法有严格边界”同向，补充了把“什么不算授权”写成反例与隔离只读排查开绿灯的具体做法。
+  - at: '2026-12-27T10:21:49+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: 与 C-039“一次错误代价高的任务不能用让模型自行判断替代确定性控制”同向，补充了独立模型审查、外部内容标记不可信与 Fail Closed 的具体做法。
 - id: C-040
   kind: conclusion
   statement: 企业 AI 处理敏感数据不能只靠不留存、不训练等制度承诺，需要把“看不到”做成可独立验证的技术证据：在可信执行环境（TEE）内解密推理、客户端字段级端到端加密、并以远程证明报告先验证环境再释放密钥。
@@ -1969,6 +1997,13 @@ claims:
     published_at: '2026-12-23T22:11:34+08:00'
     role: support
     added_at: '2026-12-24T10:10:37+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-26:40112b83
+    article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    published_at: '2026-12-26T22:38:02+08:00'
+    role: support
+    added_at: '2026-12-27T10:21:42+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1985,6 +2020,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md
     note: 补充了 Skill 加载阶段 ! 命令绕过普通 Hook 的具体路径与缓解手段，佐证执行面隔离与权限边界仍需系统级控制。
+  - at: '2026-12-27T10:21:42+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    note: 与 C-068“Bash 沙箱不是严格安全边界”方向一致，补充了同机多 Agent 场景下账号共享与免密 sudo 的具体越权路径。
 - id: C-069
   kind: conclusion
   statement: 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。
@@ -2754,6 +2793,190 @@ claims:
   - at: '2026-12-26T10:02:06+08:00'
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
+    note: ''
+- id: C-102
+  kind: conclusion
+  statement: 多 Agent 在同一台机器并行时，Chrome 等单实例应用会按用户数据目录把请求串到别的会话：所有启动入口都必须配同一套独立用户数据目录与首跑参数，否则窗口可能开在别的屏幕上。
+  evidence: 文章以 t3os 0.0.4 为例：`open_url` 按屏号配了独立的 `--user-data-dir`，但 `launch` 直接跑 `/usr/local/bin/google-chrome`，包装脚本只补了 `--maximized`（提交 dcbf156），两个会话共用默认 `~/.config/google-chrome`，日志出现 `Opening in existing browser session.`；补丁 cb6253d 只看目录是否存在就补参数，去掉 `--no-first-run` 后 5 次窗口都对但网页 0 次加载，0.0.6 才先问后台核对屏幕活跃再补齐 `--user-data-dir`、`--no-first-run`、`--no-default-browser-check`、`--password-store=basic`。
+  confidence: high
+  scope: 同一台 Linux 主机上多个 Agent 使用独立虚拟屏幕（Xvnc）；Chrome/Chromium ProcessSingleton 机制与 t3os 0.0.4–0.0.6
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-26:40112b83
+    article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    published_at: '2026-12-26T22:38:02+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    note: ''
+- id: C-103
+  kind: practice
+  statement: 多 Agent 共用的机器上，虚拟屏幕应按会话按需创建、随控制连接回收，资源复用时同时校验进程、目录与屏幕身份，不能只看屏号。
+  evidence: '文章描述 t3os 的机制：首次调用桌面 MCP 时守护进程拉起独立 Xvnc 与 Openbox，控制连接一断就回收；回收时用 `pidfd` 锁定进程并核对 `/proc/<pid>/stat` 启动时间，再分配前若旧目录删不干净就跳过该屏号，启动 Chrome 前查 `t3os-space list` 确认屏幕归属；并指出 PR #132 暴露的问题——X 服务挂掉重建后新屏幕可能仍叫 `:101`，必须连同守护进程连接一起比对。'
+  confidence: medium
+  scope: 't3os v0.0.6 的多 Agent 桌面与进程管理；PR #132 截稿时尚未合入'
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-26:40112b83
+    article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    published_at: '2026-12-26T22:38:02+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    note: ''
+- id: C-104
+  kind: practice
+  statement: 回归测试必须照着 Agent 日志里的真实命令跑：替它补上跳过引导的参数会掩盖“窗口对了网页没加载”这类故障。
+  evidence: 文章记录 narekntm 在 Proxmox 虚机里去掉 `--no-first-run` 直接跑 `google-chrome "$url"`：窗口 5/5 开对，目标网页 0/5 加载；补丁加上 `--no-first-run` 后恢复 5/5。原始复现命令恰好带了 `--no-first-run`，把普通命令会被欢迎页卡死的盲区遮住了。
+  confidence: medium
+  scope: t3os 0.0.5/0.0.6 的浏览器启动脚本复测；可迁移到其他“用开关跳过引导”的端到端测试
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-26:40112b83
+    article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    published_at: '2026-12-26T22:38:02+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    note: ''
+- id: C-105
+  kind: fact
+  statement: t3os 以“不登个人邮箱/网银、公网只留 SSH 与 Tailscale”作为外层防线，但默认所有 Agent 共用系统账号并开放免密 sudo，早期 Alpha 也不做磁盘加密。
+  evidence: 文章“旧电脑怎么跑多个 Agent”一节：机器上不登个人邮箱、网银和密码管理器，公网只留密钥 SSH 和 Tailscale，防火墙放弃 ufw 改用 nftables；“谁能读到登录凭据”一节明确所有 Agent 都能免密使用 sudo、Chrome 目录归同一 Linux 用户；存储一节写明磁盘不加密。
+  confidence: high
+  scope: t3os v0.0.6 的默认配置与作者自述；Alpha 阶段
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-26:40112b83
+    article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    published_at: '2026-12-26T22:38:02+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:42+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:42+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+    note: ''
+- id: C-106
+  kind: conclusion
+  statement: 生产级常驻 Agent 的分水岭是 Durable Workflow 加幂等性：持久化解决“从哪里继续”，幂等键解决“重复执行是否安全”，二者缺一都不足以支撑数小时到数周的任务。
+  evidence: 文章以任务执行到第 3 步时服务器崩溃为例：普通队列重启后可能从第 1 步重放，若前面步骤已发邮件、建订单或改数据就会产生重复副作用；Grok Bot 用 Temporal 这类 Durable Workflow 把每步执行结果持久化，从断点继续，并指出“持久化只解决从哪里继续，还需要幂等性解决重复执行是否安全”，例子是“设置会议时间”天然幂等而“给账户增加 100 元”不幂等。
+  confidence: medium
+  scope: 涉及外部副作用（支付、发消息、写外部系统）的常驻 Agent
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:49+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: ''
+- id: C-107
+  kind: practice
+  statement: 常驻 Agent 的工具体系应按“按需加载 + 单一对外出口 + 成本最低路径优先”设计：主 Agent 负责理解与调度，重活交给 Helper，返回简短报告。
+  evidence: Grok Bot 的 Harness 里工具很多，但只有一个 SendToUser 负责向用户发消息，普通文本输出不自动出现在用户面前；工具定义先给名称、需要时再读完整定义，技能文件同样只保留入口；顺序是已有上下文与记忆 → 应用 API/MCP → 网页搜索 → 已登录浏览器 → 完整桌面 → 询问用户；长任务用主 Agent + Helper 分工，Helper 做网页操作、视频审阅、代码修改，主 Agent 只收回简短报告。
+  confidence: medium
+  scope: Grok Bot 的 Harness 设计（课程公开材料）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:49+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: ''
+- id: C-108
+  kind: practice
+  statement: 常驻 Agent 的上下文治理有三件事：保持提示词前缀稳定以命中 Prompt Cache、把工具输出与截图等重内容移出主上下文、在约 10 万 Token 时做 Compaction；记忆则分层（Profile/Log/Notes + 搜索）。
+  evidence: 文章“上下文工程”一节：工具定义、系统提示词与环境信息放前面并在多次调用间保持一致，对话历史只在末尾追加，当前时间等易变信息放到最新消息；把缓存未命中当 Bug 来排查；长工具输出写文件只留路径，截图交给 Helper，旧对话压缩成摘要；提示词超过约 100,000 Token 后利用缓存仍有效的时间窗口生成摘要；记忆分 Profile、Log、Notes 和其他历史，并强调“记忆是信息，不是指令”。
+  confidence: medium
+  scope: Grok Bot 的上下文与记忆实现（课程公开材料）；100,000 Token 为课程给出的阈值
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:49+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    note: ''
+- id: C-109
+  kind: practice
+  statement: 常驻 Agent 需要产品与模型的双循环：内循环按天把失败案例转成 Eval 再调 Harness/提示词，外循环按模型代际用 Harness 与 Evals 训练下一代模型；模型变强后可持续删除为旧模型缺陷而存在的流程。
+  evidence: 文章“产品与模型的双循环”一节：模型侧用 SFT 学工具格式、RL 训长指令遵循与多 Agent 协作；内循环按天把作废案例转成 Eval；外循环把 Harness 和 Evals 用于下一代模型训练，并把新模型放回产品观察新的失败模式；同时指出“Delete the Product”并非删掉全部工程，持久化、权限、安全、评测与可观测性不会消失。
+  confidence: medium
+  scope: Grok Bot 的模型与产品迭代方式（课程公开材料）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-27:a7b7ad52
+    article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+    published_at: '2026-12-27T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-27T10:21:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-27T10:21:49+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
@@ -3617,3 +3840,67 @@ changelog:
     claim_id: C-101
     targets: []
   analysis_hash: sha256:d044841f1d89806ac9b7eb337555f806bb902a30e10f4c1ee820ef3b1070220e
+- at: '2026-12-27T10:21:42+08:00'
+  article_uid: jiagoux:2026-12-26:40112b83
+  account: jiagoux
+  title: 为了让 Claude Code 和 Codex 并行干活，Theo 给每个会话配了一块屏幕
+  article: accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-102
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-103
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-068
+  - key: c4
+    relation: new
+    claim_id: C-104
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-105
+    targets: []
+  analysis_hash: sha256:26a10dec04a5e446dd114c2ab665715e8b3a7d2bb9d7b0c09ea7981d273be6a9
+- at: '2026-12-27T10:21:49+08:00'
+  article_uid: beautyarch:2026-12-27:a7b7ad52
+  account: beautyarch
+  title: 斯坦福 CS146S：从 Agent Loop 到 Grok Bot，常驻 Agent 架构一次讲透
+  article: accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-018
+    - C-031
+  - key: c2
+    relation: new
+    claim_id: C-106
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-107
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-108
+    targets: []
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-039
+  - key: c6
+    relation: new
+    claim_id: C-109
+    targets: []
+  analysis_hash: sha256:8b06495d31b204fb143c0fb3b3a841eed773bc392134c72656899701edfb8b96
