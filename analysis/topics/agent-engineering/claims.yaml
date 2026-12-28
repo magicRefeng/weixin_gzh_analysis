@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 110
-updated_at: '2026-12-27T10:21:49+08:00'
+next_claim_number: 120
+updated_at: '2026-12-28T10:22:10+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -19,6 +19,13 @@ claims:
     published_at: '2026-12-10T20:06:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:38+08:00'
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-23:7a312d26
+    article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    published_at: '2026-12-23T18:00:00+08:00'
+    role: support
+    added_at: '2026-12-28T10:22:10+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -27,6 +34,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-bytedancetech-efs-agentic-workspace-面向-ai-agent-的高性能文件工作区-a461e492.md
     note: ''
+  - at: '2026-12-28T10:22:10+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: 为“Agent 文件存储需同时提供 POSIX 语义、跨沙箱/会话状态持久化与多 Agent 共享”补充了在线办公续跑场景与 EFS/EBS/TOS 分层组合的具体做法。
 - id: C-002
   kind: viewpoint
   statement: EFS Workspace 将文件存储的供给单位从文件系统实例上移到业务目录空间 Filespace，以模板化交付支撑数十万至数十亿级工作空间。
@@ -856,6 +867,13 @@ claims:
     published_at: '2026-12-14T22:45:52+08:00'
     role: support
     added_at: '2026-12-17T13:00:15+08:00'
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: support
+    added_at: '2026-12-28T10:22:05+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -868,6 +886,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-14-jiagoux-deepseek-不只是做-ai-coding-它正在造自己的-agent-工作台-200026c6.md
     note: 补充了运行时恢复与业务状态提交分离的具体实现：运行日志丢失可恢复执行现场，但外部事务/幂等仍归业务后端。
+  - at: '2026-12-28T10:22:05+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: 为“业务状态与运行状态必须分开、业务事实归后端、turn/completed 不代表事务提交”补充了重复退款的生产场景与对账/幂等落地方法。
 - id: C-030
   kind: conclusion
   statement: 生产级 Agent Protocol 的最小稳定表达集包括 Thread/Session、Run/Task、Step、Event、Artifact、Checkpoint 六类对象，配合 stream/interrupt/resume/cancel/retry 等生命周期操作；它们比任何具体框架 API 更稳定，分别回答长期任务、执行、步骤、进展、产物和恢复问题。
@@ -1176,6 +1198,13 @@ claims:
     published_at: '2026-12-25T21:25:49+08:00'
     role: support
     added_at: '2026-12-26T10:02:06+08:00'
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: support
+    added_at: '2026-12-28T10:22:05+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1208,6 +1237,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-jiagoux-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md
     note: 与 C-038“治理从文字约束迁移到系统结构”、C-039“提示词减法有严格边界”同向，补充了把“什么不算授权”写成反例与隔离只读排查开绿灯的具体做法。
+  - at: '2026-12-28T10:22:05+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: 为“权限/审批/测试放 Harness、能用接口状态机表达的边界不应写成长篇说明”补充了三交集、行级安全与 RFC 8693 令牌交换的具体机制。
 - id: C-039
   kind: conclusion
   statement: 提示词减法有严格边界：应删除的是已被模型能力覆盖且没有明确工程价值的规则；安全、合规、资金、生产发布、数据删除等一次错误代价高的任务不能用“让模型自行判断”替代确定性控制，少写规则不等于放弃规则。
@@ -1860,7 +1893,7 @@ claims:
   evidence: 文章指出 Agent 数量增加会带来上下文割裂、状态同步、结果合并与成本控制问题：步骤高度耦合时单 Agent 加多 Skill 更连贯；子任务翻大量文件日志而主 Agent 只关心结论适合 Sub-Agent；串行任务强拆只增通信成本；生成与评审、方案与反方、代码与测试等独立角色可用 Multi-Agent；拆分后必须定义结果契约。以财报分析为例，仅两三份财报时单 Agent 已足够。
   confidence: medium
   scope: 企业 Agent 协同架构设计
-  status: active
+  status: disputed
   sources:
   - account: beautyarch
     article_uid: beautyarch:2026-12-15:c191bf58
@@ -1878,7 +1911,8 @@ claims:
     added_at: '2026-12-23T10:25:34+08:00'
   supersedes: []
   superseded_by: null
-  conflicts_with: []
+  conflicts_with:
+  - C-115
   history:
   - at: '2026-12-18T06:46:22+08:00'
     event: created
@@ -1888,6 +1922,11 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-22-beautyarch-业务中台-agent-架构设计与落地实践-3fe2d496.md
     note: 补充了“需要并行/上下文隔离才拆子 Agent”之后的生产实现证据：拆分带来的限流、超时、取消与异常隔离必须整体设计。
+  - at: '2026-12-28T10:22:05+08:00'
+    event: disputed
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: 分歧点：C-064 将“独立角色/不同模型”列为三类拆分信号之一，本文把组织分工明确排除在拆分理由之外，只承认上下文污染与串行超时两类已发生证据；两文均为经验总结，现有证据不足以判定谁对，交由人工复核。
+    related_claim: C-115
 - id: C-065
   kind: data
   statement: 小增量训练下把学习信号定义在模型自身输出上的在线自蒸馏（OPSD）比模仿固定文本的 SFT/DPO 更稳定：同等修复样本与预算下 SFT 训练中崩溃，DPO 模拟通过率仅 15.1%，OPSD 达 94.1%、Bad Case 1.97%、综合分 96.07。
@@ -2978,6 +3017,242 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
     note: ''
+- id: C-110
+  kind: practice
+  statement: 企业 Agent 的确定性外壳应按 R 可逆性、P 可预知性、S 存续期、U 使用者四把事前可观测尺子分级，并映射到感知、规划、行动、观察、授权五个控制点；查、算、写、办、管五类任务的加固位置由此决定。
+  evidence: 文章第一部分给出四判据：R 分只读到不可逆、P 分固定到探索未知、S 分单会话到跨系统、U 分内部到外部方；并称一次任务在时间上只有看什么、怎么想、做什么、怎么确认、代表谁五个可干预瞬间。五类任务表列出每类在 R/P/S/U 上的受力与典型自治级：查（L1 观察）压在感知与授权，写（L2 建议）几乎无闸可拧需人工验收，办（L2~L3）四点同时收紧，管则诊断与处置两段权限分离。
+  confidence: medium
+  scope: 企业级 Agent 架构设计与自治分级；作者基于业界实践的归纳框架
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: ''
+- id: C-111
+  kind: conclusion
+  statement: 多步 Agent 任务整件成功率约等于单步成功率的 N 次连乘：单步 99% 跑 20 步整体仅约 81.8%，等模型变强不能替代可靠性边界设计，因为模型提升的是能力上限而非企业要求的最差情况下限。
+  evidence: 文章给出 p^N 公式与数字：单步 99% 自主跑 20 步整体 0.99^20≈81.8%，五次砸一次；即使按最宽容假设自我纠错挽回四分之三失败，二十步任务仍有约 5% 失败率，是 0.1% 目标的 50 倍。文章还引用 Gartner 预测到 2027 年底超过 40% 的 Agentic AI 项目将被取消，并把成本失控列为其原因之一；结论是模型 99% 升到 99.3% 改变不了曲线形状，企业要的是能签字背书的可靠性下限。
+  confidence: medium
+  scope: 企业多步、含外部副作用或不可逆动作的 Agent 任务；数字为公式推算与作者引述
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: ''
+- id: C-112
+  kind: conclusion
+  statement: Prompt injection 在指令与数据共用通道的结构下无法根治，只能通过架构拆掉“私有数据 × 不可信输入 × 对外通道”致命三角的任意一边，并假设注入一定会成功再评估最坏后果。
+  evidence: 文章把 prompt injection 列为四个“做了也不够”的边界之首，称其没有 SQL prepared statement 那样的指令/数据分离，检测和过滤只能降低概率；要求砍掉私有数据、不可信输入、对外通道三条边中的任意一条，并假设注入一定成功再问“那样会怎样”，若答案是不可逆损失就不能上线。文章同时以客服 Agent 权限只在提示词声明可被邮件中的“忽略前面指令”击溃作为例证。
+  confidence: medium
+  scope: 接入外部内容或工具的 Agent 系统安全设计
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: ''
+- id: C-113
+  kind: practice
+  statement: 跨会话 Agent 记忆的核心是写入策展、分层存储与按预算读取：只把明确正信号写入长期记忆、好经验强化慢坏经验淘汰快，每条带版本与来源，默认只注入顶层摘要；被验证的做事方法至少在两个独立场景验证后才固化为 Skill。
+  evidence: 文章横梁二提出“记忆做不好比没有记忆更糟”，误导记忆会自信重复犯错并影响后续数百任务；写入只收用户确认、评测通过、任务成功等明确正信号，失败单独标为反例；存储分层为原始对话→原子事实→场景块→用户/领域画像，每条带版本和来源，支持遗忘与冲突解决；读取默认只注入摘要并按 ID 下钻、每层硬预算；文中提到 Anthropic 把记忆建成文件系统让 Agent 用 grep/cat 检索。Skill 门槛是至少在两个独立场景验证过才发布。
+  confidence: medium
+  scope: 跨会话/长期运行的 Agent 记忆系统与 Skill 沉淀
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: ''
+- id: C-114
+  kind: practice
+  statement: Agent 验收应为每条声称的硬边界写注定失败的越界测试，关键路径用例至少跑 5 次全过才算通过，并防范弱评估器、评测集漂移与预算不对等三类“全绿但系统变坏”的评测陷阱。
+  evidence: 文章横梁三给出四层证据（结构、行为、运行、迁移），强调顺序不能反；称若声称“单笔退款封顶 500”却没有“试退 501 断言被拒”的测试，这条规则在证据意义上只是注释。统计上区分 pass@k（能力上限）与生产中要求的 pass^k（次次都成），关键路径至少跑 5 次全过；并列出弱评估器（模型偏爱长答案/编号列表且 Agent 会学会迎合）、评测集半年不更新导致旧题高分线上下滑、新方案多花三倍 token 换一成提升等陷阱与对策（评估器分离、温度 0、人工校准、失败样本回流、预算对等对照）。
+  confidence: medium
+  scope: 企业 Agent 验收、回归评测与越界测试设计
+  status: active
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: ''
+- id: C-115
+  kind: viewpoint
+  statement: 多 Agent 拆分应以已观测的运行证据为准：只有出现上下文污染，或串行时长超过业务容忍阈值且任务间无强依赖时才拆；组织分工和“感觉职责该分开”不构成拆分理由。
+  evidence: 文章 2.6 节称多 Agent 几乎总会让链条变长，增加交接、聚合、重试的 p^N 指数代价并放大错误级联；明确“什么算拆分的证据？只有两种，而且时态都是已经发生”：观测到 A 任务中间状态干扰 B 的判断（上下文污染），或串行时长已超过业务容忍阈值且任务间无强依赖；并称“公司有三个组，不代表这件事需要三个 Agent”。拆分后必须补交接契约（含被否决路径）、子 Agent 隔离与逐跳收窄授权。
+  confidence: medium
+  scope: 企业 Multi-Agent 协同架构选型；作者基于工程实践的观点
+  status: disputed
+  sources:
+  - account: tencenttech
+    article_uid: tencenttech:2026-12-25:b94ba480
+    article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    published_at: '2026-12-25T17:44:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with:
+  - C-064
+  history:
+  - at: '2026-12-28T10:22:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: 分歧点：C-064 将“独立角色/不同模型”列为三类拆分信号之一，本文把组织分工明确排除在拆分理由之外，只承认上下文污染与串行超时两类已发生证据；两文均为经验总结，现有证据不足以判定谁对，交由人工复核。
+  - at: '2026-12-28T10:22:05+08:00'
+    event: disputed
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+    note: 分歧点：C-064 将“独立角色/不同模型”列为三类拆分信号之一，本文把组织分工明确排除在拆分理由之外，只承认上下文污染与串行超时两类已发生证据；两文均为经验总结，现有证据不足以判定谁对，交由人工复核。
+    related_claim: C-064
+- id: C-116
+  kind: practice
+  statement: 离线强化学习与评测要从同一文件状态批量分出多组独立试验：用批量创盘与高挂载密度集中准备环境，用高频块级快照保存关键步骤状态，再从同一快照克隆出各自可写的试验盘。
+  evidence: 文章第 03 节称 EBS 支持批量创盘，特定宿主机下单机云盘挂载密度提升至原来 16 倍；通过高频快照可支持单盘 10 路并发快照、快照 1 秒可用（极速快照 1 秒内可供克隆或回滚，数据后台转储 TOS）和 4000 级快照链；块级识别只增量上传自上一检查点变化的块，每个检查点可恢复或作为新试验起点；克隆出的分支使用独立可写云盘，一组试验的修改不会写入另一组或改变起点快照。文章也说明指标口径：快照记录磁盘状态而非任务执行过程，创盘耗时降低 80% 只衡量存储准备环节。
+  confidence: medium
+  scope: 火山引擎 EBS 的批量创盘、快照与云盘克隆能力（厂商自报指标与口径）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-23:7a312d26
+    article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    published_at: '2026-12-23T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:10+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: ''
+- id: C-117
+  kind: practice
+  statement: 线上 Agent 失败轨迹应经统一 Trace 关联后筛选为评测题，并在同一批输入上做版本对照；线上轨迹不等同于可直接投入训练的数据，需要清洗、标注与筛选。
+  evidence: 文章第 04 节指出只看最终回复难以判断问题出在技能加载、工具调用、模型路由、上下文记忆、任务规划还是结果校验；TLS 采集主流 Agent 框架的调用链、多轮会话与图片音视频证据，支持异常洞察与聚类；TLS AgentLoop 可从线上记录保留用户请求、当时可见候选文件与预期交付结果作为评测题，对比两个版本面对同一批输入时选中哪个文件及交付路径，以区分真修复与碰巧答对；并称可保留优质样本、清洗轨迹、写回评分标注反馈，但线上轨迹并不等同于可直接用于强化学习后训练的数据。
+  confidence: medium
+  scope: 火山引擎 TLS 与 AgentLoop 的评测闭环方案（厂商方案与案例）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-23:7a312d26
+    article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    published_at: '2026-12-23T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:10+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: ''
+- id: C-118
+  kind: practice
+  statement: 跨端长任务 Agent 需要按会话建立有序、可续传的轻量消息主题作为任务状态总线，同步进度、全生命周期状态与产物生成状态，并通过优先级消费让交互式任务优先于批量任务。
+  evidence: 文章第 05 节指出用户可能在电脑、手机、网页间切换或断线重连，仅靠前端长连接会遇到断连、乱序、排队；RocketMQ LiteTopic 为每段会话分配独立主题，单集群支持百万级并发、同 Topic 内消息严格有序、保留机制支持断线重连续传、端到端延迟百毫秒级；排队中、执行中、已完成、失败重试、已取消等状态与 TOS 中间产物生成状态均可经同一条通道流转；生产端为交互式任务打高优标签，消费端资源紧张时优先拉取，批量任务不浪费空闲资源。
+  confidence: medium
+  scope: 火山引擎 RocketMQ LiteTopic 的 Agent 状态同步方案（厂商自报能力与指标）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-23:7a312d26
+    article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    published_at: '2026-12-23T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:10+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: ''
+- id: C-119
+  kind: practice
+  statement: 存储运维能力可通过产品专属 Agent、命令行工具与标准 Agent Skill 输出，嵌入终端、脚本、定时任务、工单流程或自有 Agent，支持多轮排障与非交互结构化 JSON 结果。
+  evidence: 文章第 06 节称火山引擎核心存储产品专属 Agent（Storage Agent Family）已开启邀测，可排查故障、分析用量与访问热点、给出选型建议；TOS 示例中 Agent 将高频访问文件、分析依据与处理建议整理成报告，是否调整配置仍由团队结合业务排期决定；同时提供 Storage Agent Family CLI 与非交互调用、流式或完整结构化 JSON 及分析报告产物，并内置标准 Agent Skill，沙箱、运维平台或自有 Agent 安装后可发现并调用，用于任务异常自动触发排障或周期性生成用量与热点报告。
+  confidence: low
+  scope: 火山引擎 Storage Agent Family 邀测能力（厂商自述，尚处邀测）
+  status: active
+  sources:
+  - account: bytedancetech
+    article_uid: bytedancetech:2026-12-23:7a312d26
+    article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    published_at: '2026-12-23T18:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:10+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:10+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -3904,3 +4179,75 @@ changelog:
     claim_id: C-109
     targets: []
   analysis_hash: sha256:8b06495d31b204fb143c0fb3b3a841eed773bc392134c72656899701edfb8b96
+- at: '2026-12-28T10:22:05+08:00'
+  article_uid: tencenttech:2026-12-25:b94ba480
+  account: tencenttech
+  title: 边界比能力更早决定 Agent 的成败
+  article: accounts/tencenttech/articles/2026-12/2026-12-25-边界比能力更早决定-agent-的成败-b94ba480.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-tencenttech-边界比能力更早决定-agent-的成败-b94ba480.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-110
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-111
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-029
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-038
+  - key: c5
+    relation: new
+    claim_id: C-112
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-113
+    targets: []
+  - key: c7
+    relation: new
+    claim_id: C-114
+    targets: []
+  - key: c8
+    relation: conflicts
+    claim_id: C-115
+    targets:
+    - C-064
+  analysis_hash: sha256:7944fc935fa863e62cdce2d2aeae0008a537a88bacabd7b6054f0154ef3d6253
+- at: '2026-12-28T10:22:10+08:00'
+  article_uid: bytedancetech:2026-12-23:7a312d26
+  account: bytedancetech
+  title: 从在线协作到离线训练：火山引擎 Agent 存储的六个应用场景
+  article: accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-001
+  - key: c2
+    relation: new
+    claim_id: C-116
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-117
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-118
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-119
+    targets: []
+  analysis_hash: sha256:6147c3fc566cdf4cba211191ef6388e47d22cf7cc5c600cfdf9dcc1afde4191c

@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 97
-updated_at: '2026-12-26T10:02:03+08:00'
+next_claim_number: 103
+updated_at: '2026-12-28T10:22:02+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -95,6 +95,13 @@ claims:
     published_at: '2026-12-24T21:55:16+08:00'
     role: support
     added_at: '2026-12-25T10:20:14+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-28:c62517a5
+    article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    published_at: '2026-12-28T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-28T10:22:02+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -107,6 +114,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
     note: 为“瓶颈从代码生成转为持续管理评审与合入”补充了审批成本与入口迁移的证据。
+  - at: '2026-12-28T10:22:02+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    note: 为“瓶颈从代码生成转为持续管理评审、合入与维护”补充了厂商内部把评审与 PR 跟进自动化的样本，但只有转述、无度量数据，置信度低。
 - id: C-005
   kind: practice
   statement: LoopForge 将 AI 研发组织为对话探路、固化 SOP 流水线、挂定时任务三级演进，每个节点接入脚本硬校验、独立评审和人工验收，合入按钮保留给人。
@@ -377,6 +388,13 @@ claims:
     published_at: '2026-12-22T22:16:13+08:00'
     role: support
     added_at: '2026-12-23T10:25:28+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-27:5e6c45f0
+    article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    published_at: '2026-12-27T22:31:58+08:00'
+    role: support
+    added_at: '2026-12-28T10:21:59+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -393,6 +411,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
     note: 补充了 AI 批量写代码场景下的独立闸门样本：闸门由外部规范套件与 Oracle 决定，且不允许被检查的 Agent 修改测试。
+  - at: '2026-12-28T10:21:59+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    note: 为空值/业务默认场景补充证据：测试全绿只能证明实现与断言自洽，不能证明业务规则被确认；与 C-015 独立裁判结论方向一致，并补充业务拍板前置条件。
 - id: C-016
   kind: viewpoint
   statement: Prompt、Context、Harness、Loop 是不同层次：Prompt 是本次怎么说，Context 是开始前知道什么，Harness 是运行边界，Loop 是失败后如何看见反馈、修复、再验证以及何时停止；Loop Engineering 不等于让 Agent 多跑几轮。
@@ -626,6 +648,13 @@ claims:
     published_at: '2026-07-02T19:45:00+08:00'
     role: origin
     added_at: '2026-12-16T00:07:54+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-28:c62517a5
+    article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    published_at: '2026-12-28T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-28T10:22:02+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -634,6 +663,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-07/2026-07-02-dolphin07-爆肝长文-sdd-实战下篇-从渐进式-sdd-到-lattice-harness-ai-codi-48506842.md
     note: ''
+  - at: '2026-12-28T10:22:02+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    note: 为“Context 只放 AI 推不出来的约束、知识条目要短硬可审计”补充了产品/设计/安全原则与威胁模型进仓库的具体载体。
 - id: C-026
   kind: conclusion
   statement: Verification 不能由生成者自证：执行者可修复问题，但裁判必须来自独立证据（测试、静态检查、验收覆盖、漂移检查、只读 reviewer 或人工确认）；同时要用 Drift Check 检测 Spec/文档与代码/API/schema 的漂移，失败需分类复盘且 Escalation 后不直接污染知识库。
@@ -2401,6 +2434,13 @@ claims:
     published_at: '2026-12-24T21:55:16+08:00'
     role: origin
     added_at: '2026-12-25T10:20:14+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-28:c62517a5
+    article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    published_at: '2026-12-28T08:00:00+08:00'
+    role: duplicate
+    added_at: '2026-12-28T10:22:02+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2409,6 +2449,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-24-jiagoux-claude-code-作者-boris-公开了新工作流-这一年到底变了什么-80149a17.md
     note: ''
+  - at: '2026-12-28T10:22:02+08:00'
+    event: duplicate
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    note: 重复来源：与架构师 2026-12-24 文章引用同一组 Boris 12 条实践，本文为中文逐条转述，未提供新的数据或样本。
 - id: C-095
   kind: conclusion
   statement: 共享 Workspace 只能解决工程状态连续性，不能无损传递执行过程中形成的认知上下文；拆分 Multi Agent 本质是用上下文损失与协作成本换取独立执行收益，认知连续性也不总有利，错误假设会被连续沿用。
@@ -2454,6 +2498,144 @@ claims:
   - at: '2026-12-26T10:02:03+08:00'
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
+    note: ''
+- id: C-097
+  kind: conclusion
+  statement: AI 生成的代码语法正确且测试全绿，仍可能把未经业务方拍板的默认规则写成正式行为，风险集中在同名去重键、空值语义与整行覆盖等隐式决定。
+  evidence: 文章以 Addy Osmani 演示的 CSV 导出优化为例：耗时从 3.2 秒压到约 40 毫秒、3 项测试全过，但按 r.station + time 去重会在两座同名测站同分钟时保留先到的一行；对照 Shopify 带列留空即清空原值与 HubSpot 忽略空单元格两套官方规则，并用本地 SQLite 合成实验演示 clear_blank 两种策略的相反结果。
+  confidence: medium
+  scope: 涉及数据导入导出、报表口径或存量重构的 Coding Agent 任务；案例为演示项目与作者合成实验
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-27:5e6c45f0
+    article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    published_at: '2026-12-27T22:31:58+08:00'
+    role: origin
+    added_at: '2026-12-28T10:21:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:21:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    note: ''
+- id: C-098
+  kind: practice
+  statement: 审查 AI 重构 diff 时应先核对唯一键、去重键、分组键、排序键与写库字段，把性能优化与业务口径变更拆成不同 PR，并用特征测试的命名与反例样本锁定现状。
+  evidence: 文章给出三条动作：先拎出 r.station + time 这类键核对是否用可能重复的业务名称作主键；特征测试命名为“导出提速后，同名测站暂沿用旧版合并（待业务确认）”而非“同名测站应该合并”，口径变更必须另起 PR 以便单独 revert；对已导出报表、账单、Webhook 等外部不可逆产物至少造调换输入顺序、塞入重名或极端边界两组反例样本。
+  confidence: medium
+  scope: 重构存量代码或修改导入导出、报表等外部可见产物
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-27:5e6c45f0
+    article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    published_at: '2026-12-27T22:31:58+08:00'
+    role: origin
+    added_at: '2026-12-28T10:21:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:21:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    note: ''
+- id: C-099
+  kind: practice
+  statement: 后台批量导入应把空值语义做成显式策略枚举并在界面与代码层对齐，同时用字段级更新、显式操作列或记录级乐观锁避免整行覆盖导致的丢失更新，版本校验需下沉到数据访问层强制执行。
+  evidence: 作者用本地 SQLite 合成模拟：商品 A 供应商 North，9 点运营导出，10 点采购改为 South，11 点运营回传旧表调价；整行 UPDATE 会把供应商盖回 North，而只更新价格保留 South。乐观锁 UPDATE ... WHERE id='A' AND version=3 在采购已把版本增到 4 时影响 0 行，即使采购只改供应商也会拦截本次调价；作者提醒受影响行数为 0 可能是被改或被删，且不能依赖每个开发者或 AI 记得 version + 1，应把校验与递增下沉到 ORM 钩子、统一仓储方法或数据库触发器。
+  confidence: medium
+  scope: 企业后台的表格导入与编辑系统
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-27:5e6c45f0
+    article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    published_at: '2026-12-27T22:31:58+08:00'
+    role: origin
+    added_at: '2026-12-28T10:21:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:21:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    note: ''
+- id: C-100
+  kind: practice
+  statement: 团队应把业务拍板的高频口径沉淀为仓库级契约，包括 CLAUDE.md、AGENTS.md、REVIEW.md 中的通用规则、仓储层/接口 Schema/CI 中的强约束，以及公共测试夹具中的典型反例，因为临时对话提示无法约束后续会话与同事。
+  evidence: 文章指出临时贴在对话里的追问管得住今天这一笔 PR，管不住下个月新开的会话和同事启动的新 Agent；建议把“所有批量导入默认跳过空单元格、清空须走显式操作列”“性能优化与业务口径变更严禁混在同一个 PR”写进项目根目录文档，把版本号递增等强约束下沉到统一仓储层、接口 Schema 或 CI 静态检查，并把同名调序、带列留空、中途插队改库固化成公共测试夹具。
+  confidence: medium
+  scope: 使用多项 Coding Agent 的研发团队
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-27:5e6c45f0
+    article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    published_at: '2026-12-27T22:31:58+08:00'
+    role: origin
+    added_at: '2026-12-28T10:21:59+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:21:59+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+    note: ''
+- id: C-101
+  kind: practice
+  statement: 为 Agent 提供可执行的端到端自验证手段（verify Skill、iOS 模拟器、Chrome 扩展、Docker 容器），能显著提升其发现 bug、测试边界情况与修复视觉不一致的能力。
+  evidence: 文章第 4 条把“让 Claude 有办法检查自己的工作”称为一年前建议中至今仍最重要的一条，列举 Claude 桌面应用内置 iOS 模拟器、Claude Chrome 扩展点击网站、启动运行服务的 Docker 容器等方式，并建议创建 verify Skill 放入 .claude/skills/ 目录，代码库可放多个并相互嵌套。
+  confidence: medium
+  scope: 具备可运行测试环境或模拟器的 Coding Agent 工作流
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-28:c62517a5
+    article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    published_at: '2026-12-28T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:02+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    note: ''
+- id: C-102
+  kind: practice
+  statement: 用 Routines 把重复性维护任务设为每周定时执行（清理死代码、模糊测试、固化实验、修不稳定测试、提升 CI 速度、减小构建产物、更新文档），启动时只需直接告诉 Claude，不必打磨完美提示词。
+  evidence: 文章第 5 条列出作者每周用 Routines 处理的维护任务清单，并称启动 Routine 只需直接告诉 Claude 或 Tag，不需要花很长时间打磨所谓完美提示词，Claude 能明白意思；第 6 条同时给出好提示词的示例“修复所有不稳定测试的根因。利用 CI 数据找出这些测试。务必全面排查。每周执行一次。”
+  confidence: medium
+  scope: 使用 Claude Code Routines 的团队；任务需可重复执行并能验证结果
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-28:c62517a5
+    article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+    published_at: '2026-12-28T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-28T10:22:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-28T10:22:02+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
@@ -3188,3 +3370,63 @@ changelog:
     - C-061
     - C-062
   analysis_hash: sha256:54ed661c6fb8bfdf22bd132f1f7fd0b970ab57397439d5ae7a0fbd03f543f68f
+- at: '2026-12-28T10:21:59+08:00'
+  article_uid: jiagoux:2026-12-27:5e6c45f0
+  account: jiagoux
+  title: AI 写的代码没错，测试也全过了，上线为什么还会出事？
+  article: accounts/jiagoux/articles/2026-12/2026-12-27-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-097
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-015
+  - key: c3
+    relation: new
+    claim_id: C-098
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-099
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-100
+    targets: []
+  analysis_hash: sha256:1e4e37104a0eace3c0bc89d0e8e08117463421d117731433b7e98cdc20080716
+- at: '2026-12-28T10:22:02+08:00'
+  article_uid: beautyarch:2026-12-28:c62517a5
+  account: beautyarch
+  title: Claude Code 之父 Boris 最新谈 CC 最佳实践
+  article: accounts/beautyarch/articles/2026-12/2026-12-28-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
+  effects:
+  - key: c1
+    relation: duplicate
+    claim_id: null
+    targets:
+    - C-094
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-004
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-025
+  - key: c4
+    relation: new
+    claim_id: C-101
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-102
+    targets: []
+  analysis_hash: sha256:f243ec875736a91ad347861e5743a1b4fabe0988ca7c0e5f802974f9ce3a3cf1
