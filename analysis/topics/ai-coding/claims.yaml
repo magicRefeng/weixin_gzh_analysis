@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 103
-updated_at: '2026-12-28T10:22:02+08:00'
+next_claim_number: 106
+updated_at: '2026-12-29T10:13:13+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -282,6 +282,13 @@ claims:
     published_at: '2026-06-16T19:30:00+08:00'
     role: origin
     added_at: '2026-12-16T00:07:49+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:13:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -290,6 +297,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-06/2026-06-16-dolphin07-试完superpowers-openspec-kiro-gstack-sdd五个常识全错了-aec178f9.md
     note: ''
+  - at: '2026-12-29T10:13:13+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: 与 C-011“在 What 层锁边界、不变量与验收标准，不在 How 层锁死实现路径”方向一致，补充了 Spec 与 Context 的职责区分。
 - id: C-012
   kind: viewpoint
   statement: SDD 工具应按需求选择而非强强联合：Plan Mode 适合轻量确认，Superpowers 以“没有失败测试就没有代码”换取纪律，OpenSpec 的活基线维护成本随需求线性增长，Kiro 将 Spec 绑定到 IDE/Amazon，GStack 是个人七阶段流水线；拼接多套哲学不自洽的流程会先产生协调成本。
@@ -529,6 +540,13 @@ claims:
     published_at: '2026-12-19T08:00:00+08:00'
     role: support
     added_at: '2026-12-19T17:21:37+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:13:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -541,6 +559,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-19-beautyarch-ai-辅助开发架构设计与实战-codelink-案例-683c0300.md
     note: 以真实项目补充 AI 应用范围扩大但工程责任未转移的案例证据。
+  - at: '2026-12-29T10:13:13+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: 补充约束理论与瓶颈迁移视角，与 C-020“AI Coding 降低编码成本但未自动降低需求澄清、审核、测试验收等成本”的判断一致。
 - id: C-021
   kind: conclusion
   statement: Spec Coding 的价值在于把从 Intent 到 Code 的路径收敛结果固化成可复用、可审计、可传递的团队资产；Vibe Coding 依赖反复沟通完成收敛，其过程不可沉淀、结果不可复用、出问题难以审计。
@@ -696,6 +718,14 @@ claims:
     published_at: '2026-12-23T19:28:36+08:00'
     role: support
     added_at: '2026-12-24T10:10:01+08:00'
+  - &id001
+    account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:13:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -712,6 +742,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
     note: 补充了「Context/Contract/Evidence 价值随模型变强而升高」的论证，佐证生成者不可自证、需独立证据。
+  - at: '2026-12-29T10:13:13+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: 补充了验证贯穿全过程以及证据与需求契约、代码版本绑定的要求，与 C-026 独立验证、C-028 完成门禁检查证据有效性一致。
 - id: C-027
   kind: conclusion
   statement: 个人 AI 提效抬高能力上限，团队交付由行为下限决定；团队想稳定提效，应把默认流程与硬边界放进 Agent 的工作环境（如 Cursor Agent Window 插件）而非只分发 Prompt/Skill；插件六类组件分别锁定不同不确定性：Rules 自动介入、Commands 稳定入口、Skills 复用方法、Subagents 独立评审、Hooks 确定性命中边界、MCP 读写真实工具与状态。
@@ -750,7 +784,7 @@ claims:
     published_at: '2026-07-19T10:15:17+08:00'
     role: origin
     added_at: '2026-12-16T00:07:55+08:00'
-  - &id002
+  - &id003
     account: dolphin07
     article_uid: dolphin07:2026-12-23:38ac4a77
     article: accounts/dolphin07/articles/2026-12/2026-12-23-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
@@ -758,6 +792,7 @@ claims:
     published_at: '2026-12-23T19:28:36+08:00'
     role: support
     added_at: '2026-12-24T10:10:01+08:00'
+  - *id001
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -770,6 +805,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-23-dolphin07-企业级-ai-native-sdlc-实战-一-开放-agent-沉淀-context-构建工程-38ac4a77.md
     note: 为 Dynamic Harness 与独立验证机制补上 Nexum 的具体工程实现与分离验证工作树细节。
+  - at: '2026-12-29T10:13:13+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: 补充了验证贯穿全过程以及证据与需求契约、代码版本绑定的要求，与 C-026 独立验证、C-028 完成门禁检查证据有效性一致。
 - id: C-029
   kind: conclusion
   statement: 团队控制面必须保持单一事实源：流程阶段与门禁由 runtime 计算，Command、Canvas、CI 只读同一事实源；否则插件会与 runtime/CI 各算一套而冲突。衡量效果应看行为证据（多少任务有完整 Spec/Plan、Review/验证记录、首次验证通过率、门禁绕过次数、返工与交付周期），而不是安装量。
@@ -884,6 +923,13 @@ claims:
     published_at: '2026-12-25T07:00:00+08:00'
     role: support
     added_at: '2026-12-26T10:02:03+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:13:13+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -896,6 +942,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
     note: 与 C-033“统一工程契约而非统一研发路径”和 C-064“按信号拆分”一致，补充了 Nexum 中责任域内不拆分的理由（技术方案/代码/接口/自测高度耦合）。
+  - at: '2026-12-29T10:13:13+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: 与 C-033“统一工程契约而非统一研发路径、Harness 按任务风险装配”一致，补充“组织边界稳定、执行边界动态”的表述。
 - id: C-034
   kind: conclusion
   statement: 工程治理应按机制分三类：Guidance（提供指导、允许自主判断）、Constraint（由执行机制约束行为，如数据边界/修改范围/工具权限）、Gate（由独立 CI/专项测试/授权审批等可信证据决定交付资格）；成熟 Harness 不是简单减少管控，而是提高管控精度——验证可靠时可用工程能力替代部分过程管控，但敏感数据外发或生产权限仍需前置约束。
@@ -1601,7 +1651,7 @@ claims:
     published_at: '2026-12-23T19:28:36+08:00'
     role: support
     added_at: '2026-12-24T10:10:01+08:00'
-  - &id001
+  - &id002
     account: dolphin07
     article_uid: dolphin07:2026-12-25:11c17097
     article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
@@ -1644,7 +1694,7 @@ claims:
     published_at: '2026-12-04T21:46:40+08:00'
     role: origin
     added_at: '2026-12-16T00:20:57+08:00'
-  - *id001
+  - *id002
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1695,7 +1745,7 @@ claims:
     published_at: '2026-12-05T06:50:00+08:00'
     role: origin
     added_at: '2026-12-16T00:20:59+08:00'
-  - *id002
+  - *id003
   - account: dolphin07
     article_uid: dolphin07:2026-12-25:11c17097
     article: accounts/dolphin07/articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
@@ -2637,6 +2687,75 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
     note: ''
+- id: C-103
+  kind: conclusion
+  statement: 传统 SDLC 的数字化不等于 SDLC 的 AI Native 化：仅为产品、研发、测试分别配置 Agent 再按传统阶段串联，不会消除阶段交接带来的认知重建、等待与信息损耗；需转向围绕同一业务需求的持续协作，以认知共享、控制与执行解耦、验证前移替代阶段性交接。
+  evidence: 第 02 节指出传统 SDLC 的协作机制围绕人的认知、时间和专业能力约束设计，每次信息交接都可能意味着一次认知重建，每次阶段切换都可能引入等待和信息损耗；如果只为产品、研发、测试分别配置 Agent 再按传统流程串联，这些结构性成本不会自然消失。AI Native SDLC 的三个变化为认知共享、控制与执行解耦、验证持续发生。
+  confidence: medium
+  scope: 企业级软件研发流程改造；作者基于 Nexum 实践的观点
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:13+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: ''
+- id: C-104
+  kind: conclusion
+  statement: AI Native SDLC 的效能评估应区分局部效率指标与全局交付指标：AI Coding 覆盖率、编码耗时、并发任务数量、Agent 任务完成率、代码生成量用于诊断局部能力；需求交付吞吐、端到端交付周期、在制需求与等待时间、首次验收通过率、单位需求交付成本才用于判断企业是否获得真实价值交付增量。
+  evidence: 第 04 节给出局部效率指标与全局交付指标两组对照：局部效率指标为 AI Coding 覆盖率、编码耗时、并发任务数量、Agent 任务完成率、代码生成量；全局交付指标为需求交付吞吐、端到端交付周期、在制需求与等待时间、首次验收通过率、单位需求交付成本，并指出“前者用于诊断局部能力，后者才用于判断企业是否获得了真实的价值交付增量”。
+  confidence: medium
+  scope: 企业 AI Native 转型的效能度量
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:13+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: ''
+- id: C-105
+  kind: fact
+  statement: Nexum 以需求为执行单元：Hub 沉淀和管理组织级工程资产，Client 围绕具体需求组织任务执行，并通过需求澄清、工程协同、独立验证三个场景打磨 AI Native SDLC；目前仍处快速开发与验证阶段，端到端收益尚未量化。
+  evidence: 第 04 节说明 Nexum Hub 负责沉淀和管理组织级工程资产，Nexum Client 围绕具体需求组织任务执行；架构不试图重新实现 Coding Agent 已有能力，而是提供工程契约、共享任务状态与可信交付机制；作者通过 Nexum Build Nexum 打磨需求澄清、工程协同、独立验证三个场景；并称“目前 Nexum 仍处于快速开发与验证阶段”，希望未来通过真实业务需求回答端到端交付收益。
+  confidence: medium
+  scope: Nexum 当前设计与作者自举实践；尚无量化收益数据
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-28:75391c35
+    article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    published_at: '2026-12-28T18:56:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:13+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:13+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -3430,3 +3549,44 @@ changelog:
     claim_id: C-102
     targets: []
   analysis_hash: sha256:f243ec875736a91ad347861e5743a1b4fabe0988ca7c0e5f802974f9ce3a3cf1
+- at: '2026-12-29T10:13:13+08:00'
+  article_uid: dolphin07:2026-12-28:75391c35
+  account: dolphin07
+  title: 从 AI Coding 到 AI Native SDLC：重新思考软件交付
+  article: accounts/dolphin07/articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-020
+  - key: c2
+    relation: new
+    claim_id: C-103
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-011
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-033
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+    - C-028
+  - key: c6
+    relation: new
+    claim_id: C-104
+    targets: []
+  - key: c7
+    relation: new
+    claim_id: C-105
+    targets: []
+  analysis_hash: sha256:b3e5eec271b18d4f28de5e30456db93f086ef99ae2b59e03e09ab7291fe15de0

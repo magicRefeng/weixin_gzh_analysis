@@ -154,3 +154,27 @@ topics:
   status: active
   created_at: '2026-12-16'
   created_by: auto-ingest
+- slug: ai-productivity-tools
+  title: AI 工具与个人效率
+  description: 面向个人与团队的通用 AI 工具用法、提示词与效率技巧，覆盖办公协作、搜索学习、开发辅助、消费生活、出行、影像与账号安全等场景；不包含企业 Agent 架构、AI Coding 工程化流程与基础模型训练研究。
+  aliases:
+  - AI 工具
+  - AI 效率技巧
+  - AI 使用技巧
+  - AI 提示词
+  - AI 技巧清单
+  - Google AI 技巧
+  keywords:
+  - Gemini
+  - Google Workspace
+  - Chrome
+  - NotebookLM
+  - Antigravity
+  - 提示词
+  - AI 工具
+  - 效率技巧
+  - Gemma
+  - File Slicing
+  status: active
+  created_at: '2026-12-29'
+  created_by: auto-ingest

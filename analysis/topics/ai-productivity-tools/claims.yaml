@@ -1,0 +1,357 @@
+# 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+topic: ai-productivity-tools
+next_claim_number: 11
+updated_at: '2026-12-29T10:14:14+08:00'
+claims:
+- id: C-001
+  kind: data
+  statement: Google 2026 年度 70 条 AI 技巧清单在 X 获 2,048 万次展示、6.27 万次点赞、16.16 万次收藏；内容覆盖办公协作、个人助手、学习备考、编程开发、购物、居家健康、出行、影像与账号安全等场景。
+  evidence: 开篇称 12 月 21 日 Google 官方博客发布 70 条年度清单，两天后官方账号发到 X；截至 12 月 28 日晚该帖获得 2,048 万次展示、6.27 万次点赞、16.16 万次收藏。第六节按 Google 原文 01–70 编号分为九组：办公协作（01–09）、个人助手与任务代办（10–19）、学习与备考（20–26）、编程与应用开发（27–33）、跨应用查找与购物（34–40）、居家与健康（41–47）、出行与导航（48–55）、照片与视频编辑（56–61）、家长控制与账号安全（62–70）。
+  confidence: medium
+  scope: Google 2026 年度 AI 技巧清单及 X 传播数据（截至 2026-12-28）
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: support
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+  - at: '2026-12-29T10:14:14+08:00'
+    event: supported
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: 补充了同一清单按七类场景的完整条目与具体入口/提示词示例，与 C-001 的场景覆盖描述一致。
+- id: C-002
+  kind: data
+  statement: 为编程助手接入官方文档 MCP 与 Agent Skill 可减少过时 SDK 用法：Google 2026 年 4 月评测显示测试集通过率 96.3%，每个正确答案比普通问法少用 63% Token；但官方未拆分两项各自贡献，也不能直接换算为日常开发总成本降幅。
+  evidence: 第 03 节指出模型训练数据有截止日期，AI 可能照旧例写出旧版 SDK（如 google-generativeai 而非 google-genai）；第 31 条为 Claude Code 和 Codex 提供 Docs MCP（实时官方文档）与 gemini-api-dev Agent Skill（新版 SDK 推荐结构与约定）；按 Google 2026 年 4 月公布的评测，同时使用后测试集通过率达到 96.3%，相比普通问法每个正确答案少用 63% Token；文中同时注明官方只给总账，未拆出每项各自省多少，也未换算总账单降幅。
+  confidence: medium
+  scope: Google Gemini API 编程助手场景；Google 官方评测数据，文中未本地实测
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: duplicate
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+  - at: '2026-12-29T10:14:14+08:00'
+    event: duplicate
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: 重复来源：与 C-002 引用同一组 Google 官方评测数据，未提供新增证据。
+- id: C-003
+  kind: practice
+  statement: 多 Agent 分工前应先写一道独立于现有测试的共同验收题（如跨重试总耗时预算），否则多开 Agent 可能在旧测试全绿的情况下各自产出不一致的改动。
+  evidence: 第 04 节以 Java、Python、Go 三套客户端处理 30 秒总超时为例，指出很多仓库现有单元测试只检查首次调用、默认参数值和简单重试，没有跨重试总耗时断言；缺少该断言时三套客户端各自跑原单测大概率满屏绿灯；并强调“先把独立于旧测试的验收题写死，多开几个 AI 才不会变成同时造出三份各说各话的改动”。
+  confidence: medium
+  scope: 多 Agent 或多客户端并行修改同一业务规则的研发场景
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: 与 ai-coding 专题 C-015“交付后的 Eval 必须是独立闸门、不能让生成者自证”方向一致，但本文归入新专题，故作为独立结论记录。
+- id: C-004
+  kind: data
+  statement: Google Antigravity 的 Orchestrator 支持单任务中途双向切换模型（Carbon 负责深度推理与规划、Hydrogen 负责改代码与跑测试，遇阻可切回 Carbon）；按 Google 公布的 Terminal-Bench 4.0 数据，该机制成功率逼近 Carbon，同时完成速度快 19%、额度省 24%。
+  evidence: 第 04 节第 1 点：Orchestrator 允许在单次任务中途双向切换模型；日常宽代码库由 Gemini 4 Neon 承担，复杂任务先由 Carbon 梳理架构与计划，再交给 Hydrogen 改代码、更新依赖、跑测试，遇到意外阻力可切回 Carbon 重新规划；按 Google 公布的 Terminal-Bench 4.0 数据，这套机制成功率逼近 Carbon，完成速度快 19%、额度省 24%。
+  confidence: medium
+  scope: Google Antigravity 的模型调度；Google 官方 Terminal-Bench 4.0 数据，未第三方复现
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: support
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+  - at: '2026-12-29T10:14:14+08:00'
+    event: supported
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: 补充了 Remote Agents 云端异步与 /swarm 隔离工作区的功能细节，与 C-004 的 Antigravity 多模型/多 Agent 调度描述一致。
+- id: C-005
+  kind: practice
+  statement: 长文档、表格与音视频可通过服务端文件切片按需读取：File Slicing 支持先用低成本模型扫文字定位页码，再复用同一文件 URI 高清读取指定页/内容层，Agent 可在工具调用中指定下一轮查看范围，并按实际查看的页码、区域与内容层计费。
+  evidence: 第 02 节介绍 Gemini 4 的 File Slicing（第 32 条）：把切片、渲染和按层读取收进服务端，文件通过 Files API 传一次后拿到 URI 复用；示例两步读法为第一步用 gemini-4-hydrogen 只读 page_text 找页码，第二步用 gemini-4-neon 复用同一 URI 读取 page_image，切片参数包含 start_page/end_page=73 与 content_layers=["page_image"]；若应用把 function_result 接入工具调用流程，Agent 可自行指定下一轮要放大哪几页；官方按每次请求实际查看的页码、区域和内容层计费。
+  confidence: medium
+  scope: Gemini API 文件处理场景；文中示例未在本地实测
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: duplicate
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+  - at: '2026-12-29T10:14:14+08:00'
+    event: duplicate
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: 重复来源：与 C-005 描述同一 File Slicing 能力，未提供新增证据。
+- id: C-006
+  kind: data
+  statement: 在 16GB 显存或统一内存笔记本本地运行 Gemma 4 12B 需区分权重体积与运行内存：12B 参数按 16 位精度约 24GB，4 比特量化后权重约 6GB，但仍需为量化元数据、推理引擎、KV Cache 与系统应用预留内存。
+  evidence: 第 05 节：12B 约 120 亿参数，原版按每参数 2 字节粗算权重约 24GB，4 比特量化后理论体积约 6GB；文中强调这 6GB 只算权重，实际还需为量化元数据、推理引擎（Ollama、LM Studio、llama.cpp 或 MLX）、上下文缓存（KV Cache）以及 IDE 与浏览器标签页留出余量；官方配置称配有 16GB 显存或统一内存的笔记本有机会运行。
+  confidence: medium
+  scope: Gemma 4 12B 消费级硬件本地部署；按官方配置与理论估算，未逐机实测
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+- id: C-007
+  kind: practice
+  statement: 用 AI 改代码前应先核对依赖声明与锁文件中的 SDK 版本，并意识到官方文档、仓库锁文件与线上部署镜像可能处于三个不同版本；准备上线时还需核对部署镜像里的实际版本。
+  evidence: 第 03 节：接入实时文档后先让助手检查仓库依赖声明与锁文件（uv.lock、requirements.txt、pyproject.toml、package-lock.json），确认当前声明并锁定的 SDK 及版本范围，再去官方文档找对应版本示例；文中明确“文档、锁文件和线上环境，可能是三个版本”，即使分支已升级，线上镜像也可能还没发版，改代码前先查锁文件，上线前再核对部署镜像里的实际版本。
+  confidence: medium
+  scope: 使用 AI 编程助手维护多环境依赖的研发团队
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-28:f20918db
+    article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    published_at: '2026-12-28T22:25:12+08:00'
+    role: origin
+    added_at: '2026-12-29T10:13:49+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:13:49+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+    note: ''
+- id: C-008
+  kind: viewpoint
+  statement: Google 年度 70 条 AI 技巧的共同主线是 AI 从“聊天工具”长成贯穿搜索、办公、出行、创作和安全的个人 AI 底座，且这一趋势在 2027 年只会加速。
+  evidence: 开篇提出“Google 总结的 70 条技巧背后是同一条主线：AI 从‘聊天工具’长成了‘贯穿搜索、办公、出行、创作和安全的个人 AI 底座’，而 2027 年这个趋势只会加速”；正文按办公效率、搜索与学习、开发创作、消费与生活、出行、影像创作、安全与家庭七类展开 70 条功能。
+  confidence: medium
+  scope: 作者对 Google 2026 年度 AI 功能清单的归纳与趋势判断
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:14+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: ''
+- id: C-009
+  kind: data
+  statement: Google Workspace 多项 AI 能力给出量化边界：Google Meet 支持 63 种语言实时语音翻译与字幕；Google Sheets 单次最多处理 3,000 个单元格并附单元格级网页引用；Google Vids 截至 2027 年 1 月 31 日每月 AI 视频生成额度从 4 条提高到 25 条。
+  evidence: 第 3 条称 Google Meet 依托 Gemini 4 Live Translate 支持 63 种语言任意组合实时翻译，参会者可各自开启；第 4 条称 Sheets 的 Fill with Gemini 和 =AI 函数单次最多处理 3,000 个单元格并附单元格级网页来源引用；第 9 条称 Google Vids 基于 Gemini Omni 1.2 Flash，截至 2027 年 1 月 31 日 Google 账号每月可生成视频从 4 条提升到 25 条。
+  confidence: medium
+  scope: Google Workspace 2026 年公布的功能与额度；可能受地区、订阅方案与活动期限制
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:14+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: ''
+- id: C-010
+  kind: fact
+  statement: Google 安全与家庭场景的若干边界：SynthID Detector 可检查图片、视频、音频是否带 Google 或合作方 AI 水印，但查不到水印不能反证素材一定为实拍；Google 称去年 Gemini 帮助在用户看到前拦截超过 99% 的违规广告；账号恢复联系人最多可添加 10 位。
+  evidence: 第 63 条：把图片、视频或音频上传到 SynthID Detector 检查是否带 Google 或合作 AI 工具的 SynthID 水印（文中另在架构师版本提到查不到水印不能反证实拍）；第 66 条称去年 Gemini 帮助 Google 在用户看到前拦截超过 99% 的违规广告；第 70 条称 Recovery Contacts 最多可添加 10 位亲友，他们不会获得账号或个人信息的访问权。
+  confidence: medium
+  scope: Google 安全与家庭功能说明；拦截比例与联系人上限为 Google 官方口径
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-29:83d6d926
+    article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    published_at: '2026-12-29T09:04:46+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:14+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:14+08:00'
+    event: created
+    analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+    note: ''
+changelog:
+- at: '2026-12-29T10:13:49+08:00'
+  article_uid: jiagoux:2026-12-28:f20918db
+  account: jiagoux
+  title: Google 总结了 2026 年最实用的 70 个 AI 技巧，16 万人收藏
+  article: accounts/jiagoux/articles/2026-12/2026-12-28-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+  analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-28-jiagoux-google-总结了-2026-年最实用的-70-个-ai-技巧-16-万人收藏-f20918db.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-001
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-002
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-003
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-004
+    targets: []
+  - key: c5
+    relation: new
+    claim_id: C-005
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-006
+    targets: []
+  - key: c7
+    relation: new
+    claim_id: C-007
+    targets: []
+  analysis_hash: sha256:08d7943053776af3418551bbcaa9cc63c06e4e8bc055b60dee65e44d2cc1480f
+- at: '2026-12-29T10:14:14+08:00'
+  article_uid: beautyarch:2026-12-29:83d6d926
+  account: beautyarch
+  title: Google 总结的 2026 年最实用的 70 条 AI 技巧和提示词
+  article: accounts/beautyarch/articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+  analysis: analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-008
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-001
+  - key: c3
+    relation: new
+    claim_id: C-009
+    targets: []
+  - key: c4
+    relation: duplicate
+    claim_id: null
+    targets:
+    - C-002
+  - key: c5
+    relation: duplicate
+    claim_id: null
+    targets:
+    - C-005
+  - key: c6
+    relation: new
+    claim_id: C-010
+    targets: []
+  - key: c7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-004
+  analysis_hash: sha256:fc13f111d334bdd530c05437839291a939f740fc296105dc0b8ddfadba2303e9

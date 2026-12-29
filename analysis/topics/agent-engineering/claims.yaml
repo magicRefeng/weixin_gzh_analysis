@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 120
-updated_at: '2026-12-28T10:22:10+08:00'
+next_claim_number: 124
+updated_at: '2026-12-29T10:14:40+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -945,6 +945,13 @@ claims:
     role: support
     added_at: '2026-12-25T10:20:22+08:00'
   - *id001
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:14:40+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -965,6 +972,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
     note: 与 C-018“把 Harness、会话状态和沙箱放在同一容器会把生命周期绑死”方向一致，补充了“状态在服务端、虚拟机只执行工具”的理想对照；也与 C-031“Runtime 核心是任务生命周期管理”同向。
+  - at: '2026-12-29T10:14:40+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: 补充了 Pi Roam 以 Server+每会话 Worker 拓扑实现按需拉起、空闲回收与故障恢复的工程细节，支持 C-031“Agent Runtime 核心是任务生命周期管理”的判断。
 - id: C-032
   kind: practice
   statement: 评估框架或实现不应只看 API 名称，而应核对其是否落实稳定对象及状态边界：持久化与可恢复流、取消/重试语义、事件流契约、产物与执行关联、Workspace/Sandbox 状态、MCP/工具分层和多 Agent 事件驱动。
@@ -2043,6 +2054,13 @@ claims:
     published_at: '2026-12-26T22:38:02+08:00'
     role: support
     added_at: '2026-12-27T10:21:42+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:14:40+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2063,6 +2081,10 @@ claims:
     event: supported
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md
     note: 与 C-068“Bash 沙箱不是严格安全边界”方向一致，补充了同机多 Agent 场景下账号共享与免密 sudo 的具体越权路径。
+  - at: '2026-12-29T10:14:40+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: 补充了 Pi Roam 对象层权限与 Shell 隔离分层的案例，与 C-068“Bash 沙箱不是严格安全边界”一致。
 - id: C-069
   kind: conclusion
   statement: 当团队使用云端 Projects 多会话或定时/事件触发线程时，仓库 .claude/settings.json 的 deny 规则与 Stop Hook 不会加载，模型仍可能改测试或检查脚本；最终必须由所有会话都经过的 PR 级统一 CI、对管理员同样生效的分支保护、CODEOWNERS 必需审批与独立审查会话共同守住主干。
@@ -2940,6 +2962,13 @@ claims:
     published_at: '2026-12-27T08:00:00+08:00'
     role: origin
     added_at: '2026-12-27T10:21:49+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-29T10:14:40+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2948,6 +2977,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md
     note: ''
+  - at: '2026-12-29T10:14:40+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: 补充了阶段边界恢复、Phase 从头重跑与 requestId 去重的具体实现，与 C-106“Durable Workflow 加幂等性”一致。
 - id: C-107
   kind: practice
   statement: 常驻 Agent 的工具体系应按“按需加载 + 单一对外出口 + 成本最低路径优先”设计：主 Agent 负责理解与调度，重活交给 Helper，返回简短报告。
@@ -3252,6 +3285,98 @@ claims:
   - at: '2026-12-28T10:22:10+08:00'
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md
+    note: ''
+- id: C-120
+  kind: fact
+  statement: Pi Roam 与 Pi CLI 共享模型接入、Code Mode、Schema、MCP 等基础包，但 Agent 主循环与应用运行时是两套实现：Pi CLI 用 pi-agent-core + pi-tui，Pi Roam 用 pi-durable + Chord/React，apps/roam 不依赖 pi-coding-agent 或 pi-agent-core。
+  evidence: 第 01 节对比 package.json 依赖：Agent 主循环 Pi CLI 用 @earendil-works/pi-agent-core、Pi Roam 用 @earendil-works/pi-durable；应用与界面运行时分别为 pi-tui 与 @earendil-works/chord + React；扩展单位分别为 Extension/Skill/Package 与 Plugin（Server/Worker/Web 三个 Facet）；并明确 apps/roam 没有依赖 pi-coding-agent 或 pi-agent-core。官方称 Pi Roam 目前不取代 Pi CLI，两者还不能一一映射。
+  confidence: high
+  scope: Pi Roam Public Alpha（2026-12-21 开源，核对提交 a6f957f、版本 1.11.0）与 Pi CLI 的架构对比
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: ''
+- id: C-121
+  kind: conclusion
+  statement: Chord 把跨进程应用统一为 Contract、Facet 与 Reference：调用方拿到的是可订阅、可远程调用的引用而非对象本体；每条 Link 在握手时确定 Principal，后续调用继承链路身份，权限准入发生在对象路由与方法层而不是前端隐藏按钮。
+  evidence: 第 03 节：Chord 对象先声明带版本 Contract（类型名、version、params、members JSON Schema、所在 Host），插件为某类 Host 写的声明叫 Facet；调用方拿到 Reference，状态可 Watch 订阅，方法调用为远程或本地调用；每条 Link 在握手时确定 Principal，客户端在参数里塞身份字段不算数；浏览器页面以具体的人为 Principal，访客调用经服务端转发时不会自动升级成服务端权限；准入检查发生在对象路由和方法层，而不是只画在 UI 上。
+  confidence: high
+  scope: Pi Roam 的 Chord 运行时与权限模型（源码核对）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: ''
+- id: C-122
+  kind: practice
+  statement: Pi Roam 默认在 Code Mode 下不把所有工具 JSON Schema 放进 System Prompt：工具按命名空间按需查询，模型写 JavaScript 脚本编排调用，嵌套工具输出不进入上下文；QuickJS 沙箱（默认 64 MiB 堆、timeout 与输出 Token 预算）只隔离编排脚本，不隔离脚本调用的 bash 与文件系统。
+  evidence: 第 05 节：大部分工具收进各自命名空间，提示词只放一行命名空间说明；模型先通过 api("命名空间") 查询说明、工具列表与参数结构，再写 JavaScript 脚本调用工具，嵌套工具调用的中间输出不进入模型上下文，只有 text()/return 结果进入 Transcript；Code Mode 为每段脚本起独立 Worker Thread 跑 QuickJS WASM 虚拟机，默认堆内存上限 64 MiB，受 timeout_ms 与输出 Token 预算约束；文中强调 QuickJS 沙箱隔离的是“模型写的编排脚本”，不是脚本里调用的 bash 工具，一旦调用 bash 或 write，命令在会话指定的 Machine 上以该环境系统权限运行。
+  confidence: high
+  scope: Pi Roam 的 Code Mode 与沙箱边界（源码与官方文档）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    note: ''
+- id: C-123
+  kind: practice
+  statement: Pi Roam 的插件自扩展闭环由三部分组成：Agent 用 pi.docs 按章节读系统说明，用 pi.control 创建/修改/apply 插件，Chord 按 Server→Worker→浏览器顺序滚动热重载（新代码失败则旧代码继续运行）；但表与文档迁移只向前、不提供降级迁移，生产数据模型不能像 UI 那样随手回滚。
+  evidence: 第 07 节：pi.docs 提供 pi__docs__tools__list 与 pi__docs__tools__read，Agent 先列大纲再按章节读；在拥有 Work on This device 的前提下可调用 pi__control__plugins__new 新建插件、修改 TypeScript/React 后调用 pi__control__plugins__apply 热更新；Chord 用 esbuild 重建变化的 Facet，按 Server→正在运行的 Worker→浏览器页面脚本顺序推出新版本，新代码失败时旧代码继续跑；文中同时指出表和文档迁移只向前，表版本从 1 升到 2 后旧代码会拒绝打开版本 2 的存储。
+  confidence: high
+  scope: Pi Roam 插件体系与热重载机制（源码核对）
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-25:0821fa0d
+    article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+    published_at: '2026-12-25T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-29T10:14:40+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-29T10:14:40+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
@@ -4251,3 +4376,42 @@ changelog:
     claim_id: C-119
     targets: []
   analysis_hash: sha256:6147c3fc566cdf4cba211191ef6388e47d22cf7cc5c600cfdf9dcc1afde4191c
+- at: '2026-12-29T10:14:40+08:00'
+  article_uid: beautyarch:2026-12-25:0821fa0d
+  account: beautyarch
+  title: Pi 发布新产品 Roam 架构拆解：不是给 CLI 套壳，而是重做了一套 Agent 运行时
+  article: accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+  analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-120
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-031
+  - key: c3
+    relation: new
+    claim_id: C-121
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-106
+  - key: c5
+    relation: new
+    claim_id: C-122
+    targets: []
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-068
+  - key: c7
+    relation: new
+    claim_id: C-123
+    targets: []
+  analysis_hash: sha256:5f894b015e7865dcdc13665dc2b410f2a22c645f6ddbd08614e9e3d3750495a3
