@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: llm-applications
-next_claim_number: 18
-updated_at: '2026-12-26T10:02:12+08:00'
+next_claim_number: 21
+updated_at: '2026-12-30T10:14:39+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -145,6 +145,13 @@ claims:
     published_at: '2026-12-03T10:31:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:44+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-30:7954a27b
+    article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    published_at: '2026-12-30T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-30T10:14:39+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -153,6 +160,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-03-meituantech-从代码生成到可信交付-美团-aide-数据研发-agent-实践-a9c5a229.md
     note: ''
+  - at: '2026-12-30T10:14:39+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    note: 补充 Databricks Genie 的权限前置、MCP 写操作人工批准与业务结果回原系统核验机制，并提醒 auto-approve 不能替代安全边界。
 - id: C-006
   kind: practice
   statement: AIDE 的知识飞轮以业务域组织语义层（术语、指标口径、实体关系、资产映射），将开发人员经验确认后沉淀，并用日常反馈与评测更新知识和召回策略，同时通过治理避免知识越积越不可靠。
@@ -196,6 +207,13 @@ claims:
     published_at: '2026-12-16T17:47:31+08:00'
     role: origin
     added_at: '2026-12-17T06:36:35+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-30:7954a27b
+    article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    published_at: '2026-12-30T08:00:00+08:00'
+    role: support
+    added_at: '2026-12-30T10:14:39+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -204,6 +222,10 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-16-tencenttech-模型够聪明了-agent-为什么还在答错数-49eff725.md
     note: ''
+  - at: '2026-12-30T10:14:39+08:00'
+    event: supported
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    note: 补充 Databricks Genie 这一独立厂商案例：用四层架构把组织知识供给做成可调用上下文，并区分查询前上下文与查询后证据边界。
 - id: C-008
   kind: viewpoint
   statement: 文档 RAG 与 LLM Wiki 过于松散（召回的是相关文字而非定论、冲突会被综合掉、与数据无连接），Palantir 式本体过于厚重（需先建全量模型且结构定死）；分析类 Agent 需要的是像本体一样硬、像 wiki 一样轻、保留模型联想空间的知识原子层。
@@ -445,6 +467,75 @@ claims:
     event: created
     analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-26-beautyarch-模型架构只是入场券-硅谷风投-2026-ai-报告的-7-个硬核判断-aa754bde.md
     note: ''
+- id: C-018
+  kind: practice
+  statement: Genie Ontology 把企业知识分为明确维护的 Modeled Knowledge（指标视图、Domain、Page、认证资产，需明确 Owner 并持续更新）与从历史资产提取的 Learned Knowledge（从 Dashboard、SQL 历史、Notebook 提取保留来源、作者、业务域与血缘的 Ontology Snippet），并用 OntoRank 综合认证状态、来源权威、使用情况、新鲜度和作者排序冲突信息。
+  evidence: 文章第三节指出 Ontology 不是静态关系图：Metric Views、Domains、Pages 和认证资产承载不能由模型临时猜测的正式指标、术语、领域边界与权威数据；Dashboard、SQL 查询历史、Metric Views 和 Genie Agents 中可提取 Ontology Snippets 记录业务规则、指标定义和数据关系并保留来源资产、作者、业务域、血缘；当不同报表口径冲突时，Genie 综合认证状态、来源权威、使用情况、新鲜度和作者排序，优先使用 Modeled Knowledge、认证资产和经过整理的 Genie Agent，无法消解时要求用户澄清。
+  confidence: medium
+  scope: Databricks Genie Ontology 设计；具体排序权重与实现细节官方未披露
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-30:7954a27b
+    article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    published_at: '2026-12-30T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:39+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    note: ''
+- id: C-019
+  kind: data
+  statement: Databricks 与 Turing 的厂商基准显示，使用 Genie Ontology 的 Genie 通过率 91%，另两个匿名 Frontier Agent 为 58% 和 45%，Genie 平均 Token 消耗不到两者一半（每任务每 Agent 运行 5 次）；测试基于虚构英国能源企业与未披露任务数，不能直接外推到企业环境。
+  evidence: 文章第七节列出上述数字与 5 次运行设置；并给出失败案例：询问 FY24/25 历史规划费率时当前字段为 0.31，而构建报表的 Notebook 记录历史口径为 0.52，Genie 通过 Ontology Snippet 找到 Notebook 并在 5 次运行中均返回 0.52，另外两个 Agent 持续返回 0.31 或无法确认按年度记录的口径。作者同时列出四点局限：厂商设计与执行、虚构企业 Calderwick Energy、对比 Agent 匿名且任务总数未披露、面向已积累大量 Workspace 知识的成熟部署。
+  confidence: low
+  scope: 厂商自测环境与自报口径（虚构英国能源企业、成熟知识积累部署），非第三方复现
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-30:7954a27b
+    article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    published_at: '2026-12-30T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:39+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    note: ''
+- id: C-020
+  kind: practice
+  statement: 企业落地 Genie 类 Ontology/Agent 系统需建设五项能力：知识 Owner 与跨部门口径裁决、历史资产质量治理、面向运行过程的评估指标、贯穿调用链的权限与审批、回到原业务系统的结果核验；检索与排序越强，未治理的旧知识也可能传播得越快。
+  evidence: 文章第八节逐项列出：Metric View、Domain、Page 与认证资产需明确责任人和口径裁决流程；把历史 SQL/Notebook 变成可学习来源前要识别复制资产、废弃分析与失效口径，否则检索排序越强旧知识传播越快；除准确率外应观察冲突消解失败率、澄清触发率、错误 Snippet 审核成本与不同业务域知识新鲜度；用户权限、Agent 可用资产、MCP 工具权限与外部系统身份需一致；分析报告、工具回执与业务结果分开记录，只有原系统状态变化和最终业务指标能证明任务完成。
+  confidence: medium
+  scope: 已在 Workspace 积累较多历史知识资产、准备把分析接入业务动作的企业部署；作者归纳的落地评估框架
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2026-12-30:7954a27b
+    article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    published_at: '2026-12-30T08:00:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:39+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:39+08:00'
+    event: created
+    analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:43+08:00'
   article_uid: meituantech:2026-12-10:21743452
@@ -575,3 +666,33 @@ changelog:
     claim_id: C-017
     targets: []
   analysis_hash: sha256:0a6266178630d7fccb05d6a3a63e8c9bcc2728b0ce9b52b957ad758346d62767
+- at: '2026-12-30T10:14:39+08:00'
+  article_uid: beautyarch:2026-12-30:7954a27b
+  account: beautyarch
+  title: Databricks Genie：Ontology／Agent／MCP 架构拆解
+  article: accounts/beautyarch/articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+  analysis: analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-007
+  - key: c2
+    relation: new
+    claim_id: C-018
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-019
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-020
+    targets: []
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-005
+  analysis_hash: sha256:0214d23db93556fd1e8e1ce8fd65394e94dc9d3d52861aee347b58703d71463e

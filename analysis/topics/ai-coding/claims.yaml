@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 106
-updated_at: '2026-12-29T10:13:13+08:00'
+next_claim_number: 113
+updated_at: '2026-12-30T10:14:37+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -547,6 +547,13 @@ claims:
     published_at: '2026-12-28T18:56:00+08:00'
     role: support
     added_at: '2026-12-29T10:13:13+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-29:cb545ff1
+    article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    published_at: '2026-12-29T18:27:00+08:00'
+    role: support
+    added_at: '2026-12-30T10:14:31+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -563,6 +570,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: 补充约束理论与瓶颈迁移视角，与 C-020“AI Coding 降低编码成本但未自动降低需求澄清、审核、测试验收等成本”的判断一致。
+  - at: '2026-12-30T10:14:31+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    note: 补充 AI Coding 未降低需求澄清成本的机制解释：原本由研发周期承担的需求澄清缓冲被编码提速压缩，因此需求缺口更早固化为缺陷。
 - id: C-021
   kind: conclusion
   statement: Spec Coding 的价值在于把从 Intent 到 Code 的路径收敛结果固化成可复用、可审计、可传递的团队资产；Vibe Coding 依赖反复沟通完成收敛，其过程不可沉淀、结果不可复用、出问题难以审计。
@@ -726,6 +737,13 @@ claims:
     published_at: '2026-12-28T18:56:00+08:00'
     role: support
     added_at: '2026-12-29T10:13:13+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-29:cb545ff1
+    article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    published_at: '2026-12-29T18:27:00+08:00'
+    role: support
+    added_at: '2026-12-30T10:14:31+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -746,6 +764,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: 补充了验证贯穿全过程以及证据与需求契约、代码版本绑定的要求，与 C-026 独立验证、C-028 完成门禁检查证据有效性一致。
+  - at: '2026-12-30T10:14:31+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    note: 补充独立验证的另一类失效来源：验证者即使不是生成者，只要与生成者共享同一需求源（同一份 PRD）仍会共模失效，说明验收依据需要独立于实现依据。
 - id: C-027
   kind: conclusion
   statement: 个人 AI 提效抬高能力上限，团队交付由行为下限决定；团队想稳定提效，应把默认流程与硬边界放进 Agent 的工作环境（如 Cursor Agent Window 插件）而非只分发 Prompt/Skill；插件六类组件分别锁定不同不确定性：Rules 自动介入、Commands 稳定入口、Skills 复用方法、Subagents 独立评审、Hooks 确定性命中边界、MCP 读写真实工具与状态。
@@ -2756,6 +2778,167 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: ''
+- id: C-106
+  kind: conclusion
+  statement: 完整需求由 PRD 与产研之间未写下的隐性共识共同构成；AI Coding 使组织知识持有者与软件生产者发生结构分离，模型无法凭公开知识补全企业内未文档化的约定。
+  evidence: 文章以“订单支持部分退款”为例：Coding Agent 按实付金额乘退款商品占比计算并通过测试，上线后财务对账发现多退钱，因为“满减券按商品分摊、退款后剩余订单不满足门槛时优惠要扣回”是财务与老研发之间的常识但 PRD 未写；作者总结“完整需求 = PRD + 隐性共识”，并指出模型通晓公开软件工程知识却不可能知道公司未写下的约定，这不是智能问题而是信息问题。
+  confidence: medium
+  scope: 使用 Coding Agent 承接业务需求的企业研发团队
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-29:cb545ff1
+    article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    published_at: '2026-12-29T18:27:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:31+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:31+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    note: ''
+- id: C-107
+  kind: conclusion
+  statement: AI Coding 同时削弱传统研发的三道隐性保险——共识补全、过程纠偏、独立验证，使需求缺口更难在编码前暴露，因此需求澄清必须前移到 Coding 之前并由提问驱动。
+  evidence: 文章逐条论证：传统研发中理解需求并补全信息的人就是写代码的人，AI Coding 打破该前提（共识补全失效）；编码从数天压缩到几分钟，需求歧义在人介入前就变成代码（过程纠偏失效）；Coding Agent 与 Testing Agent 可能消费同一份 PRD，形成共模失效（独立验证失效）。作者据此主张把需求澄清设为 Agent 开工准入条件，并给出 6 个自检问题。
+  confidence: medium
+  scope: 以 Coding Agent 为主要执行主体的研发流程；作者说明三道保险失效程度因团队知识库与 Agent 追问设计而异
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-29:cb545ff1
+    article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    published_at: '2026-12-29T18:27:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:31+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:31+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    note: ''
+- id: C-108
+  kind: conclusion
+  statement: 隐性共识无法被预先写全：知识库与 RAG 只能覆盖业务口径、默认规则等上层，越往深层（历史取舍、约束原因）越只能通过具体提问问出来；Agent 默认不追问，而会用通用常识静默替换组织共识，产出合理但错误的实现。
+  evidence: 文章把隐性共识比作冰山，按 Agent 能否从代码还原由浅到深分四层，并称代码只记录系统是什么样、不记录哪些行为必须、更不记录为什么；引用波兰尼“我们知道的比我们能说出来的更多”，指出没人问“空渠道怎么处理”时产品经理也想不起规则；同时指出 Agent 很少因信息不足停下，会用外部常识补空，如空渠道可能代表历史迁移数据应隐藏、已下线渠道可能仍被财务对账使用，从而出现“合理不等于正确”的静默替换。
+  confidence: medium
+  scope: 隐性知识密集、依赖团队默契的业务系统；已有完善知识库且 Agent 被设计为主动追问的团队风险较小
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-29:cb545ff1
+    article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    published_at: '2026-12-29T18:27:00+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:31+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:31+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+    note: ''
+- id: C-109
+  kind: conclusion
+  statement: AI 接管编码任务的速度更取决于验证闭环是否机器友好，而非人类学习门槛：目标可形式化、对错可自动核对、快慢可实测且试错成本低的任务，即使人类学习门槛极高也会先被 AI 规模化接管。
+  evidence: 文章对比算子优化与普通业务系统：算子优化有明确的张量规格、数据类型、数学定义与数值误差容限，可用基准参考实现自动核对误差，并可上真卡在统一条件下实测耗时与利用率，AI 能通宵跑几十上百种分块/缓存/流水线组合；而商品批量导入中“供应商留空算只调价格还是清空供应商”等规则散落群聊与口头约定，必须人拍板。作者据此指出，过去把“学习难度高”等同于“AI 很难进入”是惯性直觉。
+  confidence: medium
+  scope: 可自动验证、可低成本反复试错的工程任务；文章以 DeepSeek 算子优化为主要案例
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-29:e25bdcd4
+    article: accounts/jiagoux/articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    published_at: '2026-12-29T21:51:03+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    note: ''
+- id: C-110
+  kind: data
+  statement: DeepSeek 官方披露的 Internal-Ascend-Kernel-Bench 上，V4 Pro 通过率 6.7%，V4.1 Flash 从 10 月版 50.0% 升至 12 月版 65.3%（提高 15.3 个百分点），12 月版算子相对 10 月版几何平均加速 3.57 倍。
+  evidence: 文章引用 DeepSeek 2026-12-14 发布说明“模型递归自我改进”一节：该评测集专门考察模型在昇腾 950DT 上编写复杂算子的能力，V4 Pro 通过率 6.7%，V4.1 Flash 10 月版 50.0%、12 月版 65.3%；另按官方评测，12 月版写出的算子相对 10 月版几何平均加速 3.57 倍。作者同时标注这是内部自报数据，外部无法判断员工轨迹、Skill 或反馈的贡献，也不能据此说模型已普遍超过顶尖算子工程师。
+  confidence: medium
+  scope: DeepSeek 内部评测集与厂商自报口径，非第三方复现
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-29:e25bdcd4
+    article: accounts/jiagoux/articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    published_at: '2026-12-29T21:51:03+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    note: ''
+- id: C-111
+  kind: viewpoint
+  statement: 基础模型一线团队无法用“大睡等待更强模型”替代当下投入：届时可用的更强模型依赖当下持续的轨迹、数据、Skill 与反馈供给，停下来就会在递归改进链条上落后。
+  evidence: 文章引刘胜与年终总结“如果现在不做，那届时的模型就不会到来”，并解释模型使用者可以选择等下一波浪，但站在递归链条起点的基础模型厂商如逆水行舟；文章还描述其日常工作已转为看轨迹、造数据、打磨 Skill、提供反馈，并在年终总结前两周配合推出 DeepSeek-V4.1-Flash-1214。
+  confidence: medium
+  scope: 基础模型研发团队及参与模型能力供给的工程师；基于公开文章与作者解读
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-29:e25bdcd4
+    article: accounts/jiagoux/articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    published_at: '2026-12-29T21:51:03+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    note: ''
+- id: C-112
+  kind: viewpoint
+  statement: AI 时代存在工程师培养悖论：过去把人练成高手的基础历练（亲手编码、排障、读底层与反复踩坑）正是最先被交给 AI 的工作，新人若长期跳过这些历练，未来可能缺少能审查 AI 方案、给 AI 挑刺的把关人。
+  evidence: 文章指出刘胜与能指导 AI 写算子，是因为曾一行行手写算子、读底层汇编、查指令停顿并与芯片原厂实现较劲；但如今日常需求、单元测试、线上报错都由 AI 完成，作者以“三年后公司让新人审查核心架构方案，他凭什么知道哪个方案暗藏并发死锁”设问其判断力来源，并提出把关人断层风险。
+  confidence: low
+  scope: 依赖新人通过一线实践积累判断力的研发组织；属作者论证与推断，无实证数据
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-29:e25bdcd4
+    article: accounts/jiagoux/articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    published_at: '2026-12-29T21:51:03+08:00'
+    role: origin
+    added_at: '2026-12-30T10:14:37+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-30T10:14:37+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
   article_uid: tencenttech:2026-12-14:43611195
@@ -3590,3 +3773,57 @@ changelog:
     claim_id: C-105
     targets: []
   analysis_hash: sha256:b3e5eec271b18d4f28de5e30456db93f086ef99ae2b59e03e09ab7291fe15de0
+- at: '2026-12-30T10:14:31+08:00'
+  article_uid: dolphin07:2026-12-29:cb545ff1
+  account: dolphin07
+  title: 需求澄清，才是 AI Coding 真正的准入门槛
+  article: accounts/dolphin07/articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-106
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-107
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-108
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-026
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-020
+  analysis_hash: sha256:d556bcad4e9352b4d1a9277bc09e939b9a7a0b623ceb2a4aff7189472205874f
+- at: '2026-12-30T10:14:37+08:00'
+  article_uid: jiagoux:2026-12-29:e25bdcd4
+  account: jiagoux
+  title: DeepSeek 工程师的年终总结，他正在亲手教会 AI 取代自己
+  article: accounts/jiagoux/articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-109
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-110
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-111
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-112
+    targets: []
+  analysis_hash: sha256:725ec9c49fbe0d59bacb0c5f64c4ffbe54bc0a5e0a69b6d0d8bbb4612d2ef750
