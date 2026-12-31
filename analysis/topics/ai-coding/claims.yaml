@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 113
-updated_at: '2026-12-30T10:14:37+08:00'
+next_claim_number: 115
+updated_at: '2026-12-31T10:13:25+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -2391,6 +2391,13 @@ claims:
     published_at: '2026-12-22T22:16:13+08:00'
     role: origin
     added_at: '2026-12-23T10:25:28+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-30:2d520ae7
+    article: accounts/jiagoux/articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    published_at: '2026-12-30T22:17:44+08:00'
+    role: support
+    added_at: '2026-12-31T10:13:25+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2399,6 +2406,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-22-jiagoux-openai-用约-70-个-agent-两天写出一个-javascript-引擎-128c2790.md
     note: ''
+  - at: '2026-12-31T10:13:25+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    note: 补充个人开发者并行失控案例，并把“硬约束前置”具体到代码目录之外的服务端口、环境变量与共享测试库边界。
 - id: C-090
   kind: conclusion
   statement: 规范一致性测试全部通过并不能证明 AI 生成的实现可用：jillclimb 第 97 站 99,162 个必测模式 100% 通过，但开源首日社区实测 40,000 键对象 Object.keys 耗时 20.9 秒（Object.values 0.36 秒）、for-in 40.7 秒，呈平方复杂度。
@@ -2540,6 +2551,13 @@ claims:
     published_at: '2026-12-25T07:00:00+08:00'
     role: origin
     added_at: '2026-12-26T10:02:03+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-30:2d520ae7
+    article: accounts/jiagoux/articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    published_at: '2026-12-30T22:17:44+08:00'
+    role: support
+    added_at: '2026-12-31T10:13:25+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2548,6 +2566,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
     note: ''
+  - at: '2026-12-31T10:13:25+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    note: 补充自动摘要有损传递的具体机制与源码级案例：既有结论指出共享 Workspace 不能无损传递认知上下文，本文说明损失发生在时间线摘要上限与通用工具压缩规则两处。
 - id: C-096
   kind: practice
   statement: 多 Agent 交付可采用双层 Loop 与 Stage Contract：节点内 Agent Loop 调用工具、自验证并修复，跨阶段 Workflow 依据 Input/Output/Verification/Transition 契约、Evidence 与人工 Gate 推进或回退；Agent 声明完成不等于节点通过，上游修改后下游产物与证据需重新验证。
@@ -2938,6 +2960,52 @@ claims:
   - at: '2026-12-30T10:14:37+08:00'
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
+    note: ''
+- id: C-113
+  kind: practice
+  statement: 换 Agent 接手时应按目的决定交接内容：接力实现要显式交接当前状态、试过且放弃的方案、已拍板的决策与理由、验收条件和硬约束；独立审查则应另开干净会话，只给原始需求、代码差异和复现路径，屏蔽前任的解释性叙述。
+  evidence: 文章引 Paseo 仓库 paseo-handoff 技能要求：写交接说明时假设对方一无所知，至少写清当前状态、试过且放弃的方案及原因、已拍板决策与理由、验收条件与硬约束；独立审查部分指出，请 Codex 复核 Claude Code 改动时应另开干净会话，把聊天记录和自证总结挡在门外，只递原始需求、diff 与复现步骤，避免审稿人被长篇自证说服。文章还给出分页筛选案例的三段指令：并行排查、人拍板后接力修改、另开干净会话独立复核。
+  confidence: medium
+  scope: 多个 Coding Agent 协作完成同一软件任务的接力与审查场景；来自 Paseo 技能文档、作者示例与公开案例
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-30:2d520ae7
+    article: accounts/jiagoux/articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    published_at: '2026-12-30T22:17:44+08:00'
+    role: origin
+    added_at: '2026-12-31T10:13:25+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-31T10:13:25+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    note: ''
+- id: C-114
+  kind: practice
+  statement: 多 Agent 编排应把常规执行进度留给父子会话聚合，只把审批、报错、终端等待输入等需要人拍板的事件通知到人，并按最近活跃端路由通知以避免多端轰炸。
+  evidence: '文章拆解 Paseo v0.23.2：主会话经 create_agent 拉起并保持挂接的子任务，完成后默认回传事件给主会话汇总；设备通知默认开启申请批准、Agent 出错、终端等待输入，默认关闭 Agent 正常跑完一轮和终端运行结束；PR #10888 支持按设备设置通知，服务端按账号观察最近 180 秒客户端活跃状态，优先交给活跃端、均不活跃才考虑推手机。文章同时记录 Issue #15481：Codex 子任务残留空闲交互终端会让编排层误判未收工，父会话卡在等待。'
+  confidence: medium
+  scope: Paseo v0.23.2 默认通知与父子会话编排策略；基于源码与公开 PR/Issue
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-30:2d520ae7
+    article: accounts/jiagoux/articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    published_at: '2026-12-30T22:17:44+08:00'
+    role: origin
+    added_at: '2026-12-31T10:13:25+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2026-12-31T10:13:25+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
@@ -3827,3 +3895,29 @@ changelog:
     claim_id: C-112
     targets: []
   analysis_hash: sha256:725ec9c49fbe0d59bacb0c5f64c4ffbe54bc0a5e0a69b6d0d8bbb4612d2ef750
+- at: '2026-12-31T10:13:25+08:00'
+  article_uid: jiagoux:2026-12-30:2d520ae7
+  account: jiagoux
+  title: Claude Code 和 Codex 轮流干活，我居然只是个传话筒？
+  article: accounts/jiagoux/articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+  effects:
+  - key: c1
+    relation: supports
+    claim_id: null
+    targets:
+    - C-095
+  - key: c2
+    relation: new
+    claim_id: C-113
+    targets: []
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-089
+  - key: c4
+    relation: new
+    claim_id: C-114
+    targets: []
+  analysis_hash: sha256:29aebb7da94e31798906b820c2f0c20733c4cabbf8e3c5d2a216a722addeeffb
