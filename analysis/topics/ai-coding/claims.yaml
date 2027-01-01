@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 115
-updated_at: '2026-12-31T10:13:25+08:00'
+next_claim_number: 120
+updated_at: '2027-01-01T10:16:21+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -1681,6 +1681,13 @@ claims:
     published_at: '2026-12-25T07:00:00+08:00'
     role: support
     added_at: '2026-12-26T10:02:03+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1701,6 +1708,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
     note: 与 C-061/C-062 关于“企业需组织 Agent 完成交付的工程体系”的判断同向，补充了执行拓扑随任务调整的观点。
+  - at: '2027-01-01T10:16:15+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: 补充 Nexum 2027 路线图对瓶颈迁移的具体列举，佐证核心矛盾从智能能力转向企业端到端交付体系。
 - id: C-062
   kind: viewpoint
   statement: 企业可以没有最强的 Agent，但不能没有组织不同 Agent 可靠完成交付的能力；建设重点应是一套能持续组织、治理并释放智能能力的工程体系，系列按工程认知与体系架构、核心机制与建设决策、工程实现/交付实战/规模化落地推进。
@@ -1775,6 +1786,13 @@ claims:
     published_at: '2026-12-25T07:00:00+08:00'
     role: support
     added_at: '2026-12-26T10:02:03+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -1791,6 +1809,10 @@ claims:
     event: supported
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md
     note: 补充了 Nexum 实践中的三维度决策方法与约束优先顺序，与 C-064 的 Multi-Agent 拆分条件方向一致。
+  - at: '2027-01-01T10:16:15+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: 补充 Nexum 2026 年实现层面的资产清单与 Context Assembly 机制，佐证 Dynamic Harness 面向任务装配的方向。
 - id: C-065
   kind: conclusion
   statement: 持续演进需要把失败、返工、复验和最终交付都记录下来，才能判断该改规约、补上下文还是重做工作流；但在没有样本边界和对照时，这些记录不能直接当作提效结论。
@@ -2524,6 +2546,13 @@ claims:
     published_at: '2026-12-28T08:00:00+08:00'
     role: duplicate
     added_at: '2026-12-28T10:22:02+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:21+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2536,6 +2565,10 @@ claims:
     event: duplicate
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
     note: 重复来源：与架构师 2026-12-24 文章引用同一组 Boris 12 条实践，本文为中文逐条转述，未提供新的数据或样本。
+  - at: '2027-01-01T10:16:21+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: 补充 2026 年度回顾版五级委派阶梯与 Boris 年初/年末工作流变化，为“从写细步骤转向整体委托”提供年度样本。
 - id: C-095
   kind: conclusion
   statement: 共享 Workspace 只能解决工程状态连续性，不能无损传递执行过程中形成的认知上下文；拆分 Multi Agent 本质是用上下文损失与协作成本换取独立执行收益，认知连续性也不总有利，错误假设会被连续沿用。
@@ -2608,6 +2641,13 @@ claims:
     published_at: '2026-12-27T22:31:58+08:00'
     role: origin
     added_at: '2026-12-28T10:21:59+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: duplicate
+    added_at: '2027-01-01T10:16:21+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2616,6 +2656,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
     note: ''
+  - at: '2027-01-01T10:16:21+08:00'
+    event: duplicate
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: 重复引用同一 CSV 导出优化案例，无新增证据，作为既有结论的重复来源并入。
 - id: C-098
   kind: practice
   statement: 审查 AI 重构 diff 时应先核对唯一键、去重键、分组键、排序键与写库字段，把性能优化与业务口径变更拆成不同 PR，并用特征测试的命名与反例样本锁定现状。
@@ -2700,6 +2744,13 @@ claims:
     published_at: '2026-12-28T08:00:00+08:00'
     role: origin
     added_at: '2026-12-28T10:22:02+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:21+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2708,6 +2759,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-beautyarch-claude-code-之父-boris-最新谈-cc-最佳实践-c62517a5.md
     note: ''
+  - at: '2027-01-01T10:16:21+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: 补充验证技能的具体触发边界与四类对抗性检查，为既有“端到端自验证手段提升发现 bug 能力”提供操作细节。
 - id: C-102
   kind: practice
   statement: 用 Routines 把重复性维护任务设为每周定时执行（清理死代码、模糊测试、固化实验、修不稳定测试、提升 CI 速度、减小构建产物、更新文档），启动时只需直接告诉 Claude，不必打磨完美提示词。
@@ -2746,6 +2801,13 @@ claims:
     published_at: '2026-12-28T18:56:00+08:00'
     role: origin
     added_at: '2026-12-29T10:13:13+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2754,6 +2816,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: ''
+  - at: '2027-01-01T10:16:15+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: 补充 Nexum 在 Agent 组织方式上的落地原则，佐证不应按传统阶段/角色拆分 Agent 后串联。
 - id: C-104
   kind: conclusion
   statement: AI Native SDLC 的效能评估应区分局部效率指标与全局交付指标：AI Coding 覆盖率、编码耗时、并发任务数量、Agent 任务完成率、代码生成量用于诊断局部能力；需求交付吞吐、端到端交付周期、在制需求与等待时间、首次验收通过率、单位需求交付成本才用于判断企业是否获得真实价值交付增量。
@@ -2769,6 +2835,13 @@ claims:
     published_at: '2026-12-28T18:56:00+08:00'
     role: origin
     added_at: '2026-12-29T10:13:13+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2777,6 +2850,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: ''
+  - at: '2027-01-01T10:16:15+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: 补充以交付周期、质量与人工协作成本为最终验收标准的产品化表述，与全局交付指标方向一致。
 - id: C-105
   kind: fact
   statement: Nexum 以需求为执行单元：Hub 沉淀和管理组织级工程资产，Client 围绕具体需求组织任务执行，并通过需求澄清、工程协同、独立验证三个场景打磨 AI Native SDLC；目前仍处快速开发与验证阶段，端到端收益尚未量化。
@@ -2792,6 +2869,13 @@ claims:
     published_at: '2026-12-28T18:56:00+08:00'
     role: origin
     added_at: '2026-12-29T10:13:13+08:00'
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: support
+    added_at: '2027-01-01T10:16:15+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2800,6 +2884,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md
     note: ''
+  - at: '2027-01-01T10:16:15+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: 补充 2026 年底状态与 2027 边界：局部 Coding 闭环已建设，端到端自主交付尚未完成验证。
 - id: C-106
   kind: conclusion
   statement: 完整需求由 PRD 与产研之间未写下的隐性共识共同构成；AI Coding 使组织知识持有者与软件生产者发生结构分离，模型无法凭公开知识补全企业内未文档化的约定。
@@ -3006,6 +3094,121 @@ claims:
   - at: '2026-12-31T10:13:25+08:00'
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md
+    note: ''
+- id: C-115
+  kind: viewpoint
+  statement: 企业 AI Native 工程基座应统一可沉淀、可复用的工程能力（知识、契约、Skills、上下文），而不是绑定单一研发入口或工具；底座可通过 MCP 向不同 Agent 工具开放共享。
+  evidence: 文章 02 节称 Nexum 将组织级能力建设与任务级执行解耦，Nexum Hub 沉淀知识/契约/共享能力、Client 组织执行；04 节“横向开放”明确 2027 年通过 MCP 对外开放知识、上下文、工程技能，并称“统一的应该是企业的工程能力，而不是研发人员使用的工具”“Nexum 不需要成为所有人的唯一工作入口”。
+  confidence: medium
+  scope: Nexum 2026–2027 架构规划；作者个人工程实践，尚在验证阶段
+  status: active
+  sources:
+  - account: dolphin07
+    article_uid: dolphin07:2026-12-31:28554c9c
+    article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    published_at: '2026-12-31T08:29:44+08:00'
+    role: origin
+    added_at: '2027-01-01T10:16:15+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-01T10:16:15+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+    note: ''
+- id: C-116
+  kind: data
+  statement: 一项覆盖数百家公司数亿条研发记录的研究显示，使用 AI 编程代理后代码行数平均增加约 30%、PR 增加 23%–35%，但完成单量未明显增加，代码评审平均耗时增加 49%–56%、评审评论增加 35%。
+  evidence: 文章第四节引用哈佛研究团队 Fiona Chen 与 James Stratton 对数百家公司数亿条研发记录的分析：使用 AI 编程代理后工程师写出的代码行数平均涨约 30%，PR 多 23%–35%，真正交付完事的任务单未见明显增多；每条改动评审平均时间拉长 49%–56%，评审评论涨 35%。
+  confidence: medium
+  scope: 文章转述的哈佛研究（数百家公司、数亿条研发记录）；未提供原始论文口径与统计检验
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: origin
+    added_at: '2027-01-01T10:16:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-01T10:16:21+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: ''
+- id: C-117
+  kind: data
+  statement: 2026 年 Stack Overflow 调查显示 AI 编程工具已高频使用，但仅约 20% 开发者将其用于生产部署、运维和线上排障；59% 在工作使用代理的同时，63% 很少或从未让其完全自主运行，60% 会拦截未经批准的系统变更，68% 仍偏好管理单个 AI。
+  evidence: 文章引 Stack Overflow 2026 开发者调查（169 个国家、超过 30,000 名开发者）：使用 AI 编程工具者 73% 每天使用，67% 用于熟悉领域写代码、61% 调试，用于生产部署/运维/线上排障仅 20%；又引 12 月下旬《Agents on a leash》分析：工作用上代理比例 59%，但 63% 技术人员很少或从未让它完全自主运行，60% 拦截未经批准的系统变更，68% 偏爱管好一个 AI。
+  confidence: medium
+  scope: Stack Overflow 2026 开发者调查及《Agents on a leash》分析；开发者自报数据
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: origin
+    added_at: '2027-01-01T10:16:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-01T10:16:21+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: ''
+- id: C-118
+  kind: practice
+  statement: 模型升级后清理 AGENTS.md/CLAUDE.md 应把规则分为四类分别处理：旧模型补丁用原故障任务重跑验证后删除，项目事实随代码库维护，安全护栏下沉到权限/钩子/流水线，验收标准拆入按需加载的验证技能。
+  evidence: 文章第五节给出四类规则处理表：替老模型打的补丁（分步思考、全大写强调、改完必跑全套测试）找回当初出错任务重跑，新模型能做好就删；项目真实情况随代码库维护；系统安全护栏绝不放松且下沉到权限、钩子和流水线；验收标准持续更新并拆进按需调用的验证技能。作者还建议给新规矩留“出生证明”写清挡住过哪次翻车，并引 OpenAI 新模型指南与 Boris“隔阵子清空配置再加回真问题”的建议。
+  confidence: medium
+  scope: 使用规则文件的 Coding Agent 团队在模型升级后的维护；综合多篇实践与 ETH Zurich 研究
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: origin
+    added_at: '2027-01-01T10:16:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-01T10:16:21+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: ''
+- id: C-119
+  kind: practice
+  statement: AI 互审需要设置轮次上限与复查范围收敛：Anthropic 案例中两个 AI 对同一改动互审五十余轮，约 59% 被反复挑刺的代码本就是仓库旧代码；团队随后规定几轮后只复查新改部分、超过三轮强制停手并由作者重新想方案。
+  evidence: 文章第四节“AI 互审，何时叫停？”记述 Anthropic 分享：夜里一个 AI 挑毛病、另一个照着改，双方在原地转了五十多轮直到作者手动叫停；事后排查发现被反复挑刺的代码里约 59% 在首轮就已是仓库老代码；团队增加硬规矩——几轮之后只复查新改的那一小块，超过三轮未定稿就强制停手，请作者退一步重新想方案。
+  confidence: medium
+  scope: 生成与审查均由 AI 承担的多轮代码评审；单一团队案例
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2026-12-31:7fb1d367
+    article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    published_at: '2026-12-31T21:44:12+08:00'
+    role: origin
+    added_at: '2027-01-01T10:16:21+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-01T10:16:21+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
@@ -3921,3 +4124,79 @@ changelog:
     claim_id: C-114
     targets: []
   analysis_hash: sha256:29aebb7da94e31798906b820c2f0c20733c4cabbf8e3c5d2a216a722addeeffb
+- at: '2027-01-01T10:16:15+08:00'
+  article_uid: dolphin07:2026-12-31:28554c9c
+  account: dolphin07
+  title: Nexum｜从 Coding Harness 到企业级 AI Native 工程基座
+  article: accounts/dolphin07/articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-115
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-064
+  - key: c3
+    relation: supports
+    claim_id: null
+    targets:
+    - C-105
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-061
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-104
+  - key: c6
+    relation: supports
+    claim_id: null
+    targets:
+    - C-103
+  analysis_hash: sha256:2b943ef3df1b177ba277d95a6f9ef6dba3061f8b48d0179f0ea8ecc90fa7888c
+- at: '2027-01-01T10:16:21+08:00'
+  article_uid: jiagoux:2026-12-31:7fb1d367
+  account: jiagoux
+  title: 2026 年，程序员使用 AI 写代码的方式，彻底变了
+  article: accounts/jiagoux/articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+  analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-116
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-117
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-118
+    targets: []
+  - key: c4
+    relation: new
+    claim_id: C-119
+    targets: []
+  - key: c5
+    relation: supports
+    claim_id: null
+    targets:
+    - C-101
+  - key: c6
+    relation: duplicate
+    claim_id: null
+    targets:
+    - C-097
+  - key: c7
+    relation: supports
+    claim_id: null
+    targets:
+    - C-094
+  analysis_hash: sha256:1f46fc2137e14476d906d833fa4dc7a55d3b9a632a7303d952f896b331643897

@@ -5,13 +5,14 @@
 - **微信号**：gh_0129e2e918c8
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业级 Coding Harness / Spec Coding、AI Native 研发管理与组织变革、Dynamic Harness、Context/Skills/Verification 工程、Nexum 实践
-- **归档统计**：共 26 篇 ｜ 已分析 26 篇 ｜ 待分析 0 篇
+- **归档统计**：共 27 篇 ｜ 已分析 27 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-17：以 Coding Harness / Spec Coding 长文与手册连载为主，按系列每日跟进
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | 微信 | [Nexum｜从 Coding Harness 到企业级 AI Native 工程基座](articles/2026-12/2026-12-31-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-31-dolphin07-nexum-从-coding-harness-到企业级-ai-native-工程基座-28554c9c.md) | 已分析 | 2027-01-01 10:13 |
 | 2026-12-29 | 微信 | [需求澄清，才是 AI Coding 真正的准入门槛](articles/2026-12/2026-12-29-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-29-dolphin07-需求澄清-才是-ai-coding-真正的准入门槛-cb545ff1.md) | 已分析 | 2026-12-30 10:12 |
 | 2026-12-28 | 微信 | [从 AI Coding 到 AI Native SDLC：重新思考软件交付](articles/2026-12/2026-12-28-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-28-dolphin07-从-ai-coding-到-ai-native-sdlc-重新思考软件交付-75391c35.md) | 已分析 | 2026-12-29 10:11 |
 | 2026-12-25 | 微信 | [AI Native SDLC：Agent 应按组织边界拆分，还是按执行效能拆分？](articles/2026-12/2026-12-25-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-25-dolphin07-ai-native-sdlc-agent-应按组织边界拆分-还是按执行效能拆分-11c17097.md) | 已分析 | 2026-12-26 10:00 |
