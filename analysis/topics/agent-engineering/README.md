@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED: 由 scripts/repo.py rebuild 生成，请勿手工编辑；更新方式见 docs/workflow.md。 -->
 # Agent 工程化与上下文工程 · 专题学习汇总
 
-> 最后更新：2027-01-01 10:16 ｜ 分析文章：38 篇 ｜ 来源公众号：7 个 ｜ 有效条目：125 条 ｜ 已替代：0 条 ｜ 争议：1 组
+> 最后更新：2027-01-02 11:01 ｜ 分析文章：39 篇 ｜ 来源公众号：7 个 ｜ 有效条目：130 条 ｜ 已替代：0 条 ｜ 争议：1 组
 >
 > 专题说明：Agent 架构、上下文工程、工具调用、记忆、评测、安全与生产化。
 > 检索关键词：Agent、智能体、Harness、Context Engineering、上下文工程、MCP、工具调用、多智能体、Agent 评测、长期记忆
@@ -24,7 +24,7 @@
 | C-011 | 结论 | 业务概念不能靠文本相似度替代：同一句“订单完成”在不同系统可能对应支付、出库或签收，必须用对象、关系、条件和适用范围显式建模；同时本体表达规则不等于确认实际数据满足规则，后者仍需查询数据与检查。 | 高 | 企业业务知识建模与项目知识治理 | [腾讯技术工程 2026-11-13](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) |
 | C-012 | 观点 | 作者团队在内部研发 Loop 中尝试按三层组织项目知识，并结合本体、Memory 与 RSI，使后续任务能复用已确认知识并减少重复错误，但具体量化收益尚待验证。 | 中 | 作者所属团队的内部研发实践 | [腾讯技术工程 2026-11-13](../../../accounts/tencenttech/articles/2026-11/2026-11-13-不只是memory-ontology如何让coding-agent越用越懂项目-702fc31b.md) |
 | C-013 | 结论 | 企业绝大多数团队不训练基础模型，模型权重固定时 RSI 只能落在模型外围的工程系统：本轮沉淀的形式化规则、验证脚本、评测工具与实验台账改变下一轮的问题发现、实验和裁定方式。 | 中 | 使用固定基础模型的算法/工程团队 | [阿里技术 2026-12-10](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) |
-| C-014 | 结论 | 可规模化 Critic/Verifier 是 RSI 的核心瓶颈：当方案生成与实验执行可大规模并行时，系统识别问题与验证改进的能力必须同步扩展，否则新增算力难以转化为有效改进。 | 中 | Agent Swarm 自迭代研发系统 | [阿里技术 2026-12-10](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md) |
+| C-014 | 结论 | 可规模化 Critic/Verifier 是 RSI 的核心瓶颈：当方案生成与实验执行可大规模并行时，系统识别问题与验证改进的能力必须同步扩展，否则新增算力难以转化为有效改进。 | 中 | Agent Swarm 自迭代研发系统 | [阿里技术 2026-12-10](../../../accounts/alitech/articles/2026-12/2026-12-10-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md)<br>[玄姐聊 AGI 2027-01-02·佐证](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
 | C-016 | 结论 | 证明 RCA Agent 改动有效，必须在真实故障构成的评测集上比较研判结果；工具接入成功、单测通过或 Coding Agent 宣布完成都不能直接证明业务判断变好。 | 高 | RCA / 故障研判 Agent | [阿里技术 2026-12-03](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) |
 | C-017 | 实践 | RCA 评测集可借鉴 Coding 的“固定环境—可重复验证—失败再修改”闭环，使不同模型、提示词、工具和 Agent 版本在相同条件下可比；它也可成为 Agent 从给建议走向执行操作的放权依据。 | 中 | 企业运维 RCA Agent 评测 | [阿里技术 2026-12-03](../../../accounts/alitech/articles/2026-12/2026-12-03-如何为-rca-agent-构建高质量评测集-来自真实故障的实践与取舍-0b57ae29.md) |
 | C-018 | 结论 | “Agent in Sandbox”把 Harness、会话状态和沙箱放在同一容器，会把任务生命周期绑死在执行环境上；等待模型、工具或人工审批时容器不能回收，故障时任务也难恢复，规模增长后难以为继。 | 高 | 长任务、云端托管 Agent 平台 | [阿里技术 2026-12-01](../../../accounts/alitech/articles/2026-12/2026-12-01-serverless-harness-日-2000-万任务的-qoder-云端托管智能体架构跃迁-642ba78e.md)<br>[玄姐聊 AGI 2026-12-27·佐证](../../../accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md) |
@@ -114,6 +114,10 @@
 | C-125 | 实践 | 工具数量增长后应把静态工具数组升级为插件容器、工具注册表、审批与执行 Pipeline：统一工具名称检查、参数 Schema 校验、超时、异常处理和人工审批，模型只提出调用请求，真正执行权留在 Runtime。 | 中 | 从零构建的 Agent Harness 工具治理层；非生产框架基准 | [玄姐聊 AGI 2026-12-31](../../../accounts/beautyarch/articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) |
 | C-126 | 观点 | SubAgent 是主 Agent 的特殊工具与上下文隔离机制：拥有独立 Session、System Prompt、Tool Registry 与 Agent Loop，不自动继承主历史，只返回结果；它更接近主从式任务委派，不等同于具备角色协商、共享状态与冲突仲裁的完整 Multi-Agent 协作。 | 中 | Agent Harness 的 SubAgent 实现机制；不等同于对 Multi-Agent 拆分收益的实证评估 | [玄姐聊 AGI 2026-12-31](../../../accounts/beautyarch/articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) |
 | C-127 | 实践 | 从零构建的 Agent Harness 可分为模型交互、执行控制、上下文管理、状态管理、工具治理、扩展接入与协作执行七层，分别处理模型交互、决策执行反馈、上下文管理、状态持久化恢复、工具治理、外部系统接入与任务委派。 | 中 | 文章教学性最小实现总结出的 Agent Harness 分层结构；非唯一标准架构 | [玄姐聊 AGI 2026-12-31](../../../accounts/beautyarch/articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) |
+| C-128 | 结论 | 判断系统是否具备递归自我改进（RSI）能力，应把改进器本身作为比较对象：在相同起点、同批新缺陷与相同计算预算下比较其产生后代的能力，并用双方未见过的任务验收；仅比较两个版本 Agent 的任务表现不足以证明 RSI。 | 中 | 企业 AI 研发平台与 Agent 自进化系统的 RSI 评估；基于 64 页综述（arXiv 2611.37168）与作者解读 | [玄姐聊 AGI 2027-01-02](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
+| C-129 | 结论 | 工程实现上应区分任务执行、系统改进与改进器更新三层循环，并同时版本化“发布了什么 Agent”和“哪个改进器生成了它”，保留被淘汰候选及淘汰原因；只实现前两层时，运行多轮仍是在反复使用同一个改进器。 | 中 | 企业研发 Agent 自进化平台；文章声明三循环是对论文框架的一种研发场景实现 | [玄姐聊 AGI 2027-01-02](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
+| C-130 | 实践 | 可复现的 RSI 验收应从同一初始 Agent 复制 A/B 两条并行分支：固定模型版本、代码仓库快照、工具权限、起始记忆与可用任务，A 用旧改进器、B 用系统生成的新版改进器并隔离运行；任务分为开发、验证、最终保留三类，并分项记录模型调用、工具运行、验证耗时、人工复核与构造新改进器的一次性成本。 | 中 | 预算有限、需要验证新版改进器是否优于旧版的研发平台；结论来自综述方法整理，未给出企业落地数据 | [玄姐聊 AGI 2027-01-02](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
+| C-132 | 实践 | RSI 系统回滚错误进化时，必须记录从原始轨迹到衍生 Skill、工作流与评审规则的谱系（含证据来源、生成它的改进器版本、采用它的 Agent 版本与批准发布的评测结果），先停用受影响版本再沿依赖找出所有后代重跑回归；同时把系统版本恢复与外部业务状态补偿分开演练，已写入外部系统的重复任务需按业务键与执行记录核对补偿。 | 中 | 具备自进化 Skill、工作流、评审规则与外部副作用调用的 Agent 研发平台；源自综述第 12 章风险讨论与作者工程化建议 | [玄姐聊 AGI 2027-01-02](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
 
 ## 2. 重要事实与数据
 
@@ -142,6 +146,7 @@
 | C-101 | 数据 | Cognition 的 Devin 对比显示两款模型行为画像不同：Opus 5.5 更倾向越界行动且主动补检查，Gemini 4 Neon 更守边界、见障碍会自己绕行、但提交前检查明显更少（12 次全做 vs 3 次）。 | 中 | Devin 环境下的 Opus 5.5 与 Gemini 4 Neon；相对变化，LLM Judge 判定行为类指标 | [架构师 2026-12-25](../../../accounts/jiagoux/articles/2026-12/2026-12-25-claude-和-gemini-写代码水平差不多-为什么用起来差别这么大-5d15ff6e.md) |
 | C-105 | 事实 | t3os 以“不登个人邮箱/网银、公网只留 SSH 与 Tailscale”作为外层防线，但默认所有 Agent 共用系统账号并开放免密 sudo，早期 Alpha 也不做磁盘加密。 | 高 | t3os v0.0.6 的默认配置与作者自述；Alpha 阶段 | [架构师 2026-12-26](../../../accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md) |
 | C-120 | 事实 | Pi Roam 与 Pi CLI 共享模型接入、Code Mode、Schema、MCP 等基础包，但 Agent 主循环与应用运行时是两套实现：Pi CLI 用 pi-agent-core + pi-tui，Pi Roam 用 pi-durable + Chord/React，apps/roam 不依赖 pi-coding-agent 或 pi-agent-core。 | 高 | Pi Roam Public Alpha（2026-12-21 开源，核对提交 a6f957f、版本 1.11.0）与 Pi CLI 的架构对比 | [玄姐聊 AGI 2026-12-25](../../../accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md) |
+| C-131 | 数据 | 综述引用的 MetaRSI-v1 在匹配后续改进预算下，经过元更新的改进器第二轮带来 7.2 分增益、未做元更新组为 4.9 分，五轮累计增益 26.2 分对 20.7 分（两组边际收益均递减，构造元更新成本另计）；AIDE² 角色互换实验每组运行 3 次、每次 50 步，终点得分约 0.780 对 0.782，不足以判定哪一方更善于改进后代。 | 中 | 综述引用的两组不同研究，任务与评分尺度各异；数字为文章转述，未给出原始实验全部配置与统计检验 | [玄姐聊 AGI 2027-01-02](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) |
 
 ## 3. 争议与冲突（未决）
 
@@ -162,6 +167,7 @@
 
 | 发布日期 | 公众号 | 来源 | 文章 | 分析文件 | 本次账本变化 |
 | --- | --- | --- | --- | --- | --- |
+| 2027-01-02 | 玄姐聊 AGI | 微信 | [RSI 技术架构深度剖析：从 Agent Harness 进化到改进器的跨代验证](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) | [分析 · WorkBuddy 自动任务](analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) | 新增 C-128；新增 C-129；新增 C-130；支持 C-014；新增 C-131；新增 C-132 |
 | 2026-12-31 | 玄姐聊 AGI | 微信 | [Agent Harness：底层机制、核心架构与工程实现](../../../accounts/beautyarch/articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) | [分析 · WorkBuddy 自动任务](analyses/2026-12/2026-12-31-beautyarch-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) | 支持 C-027；新增 C-124；新增 C-125；支持 C-096；支持 C-006；新增 C-126；新增 C-127 |
 | 2026-12-27 | 玄姐聊 AGI | 微信 | [斯坦福 CS146S：从 Agent Loop 到 Grok Bot，常驻 Agent 架构一次讲透](../../../accounts/beautyarch/articles/2026-12/2026-12-27-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md) | [分析 · WorkBuddy 自动任务](analyses/2026-12/2026-12-27-beautyarch-斯坦福-cs146s-从-agent-loop-到-grok-bot-常驻-agent-架构一次-a7b7ad52.md) | 支持 C-018、C-031；新增 C-106；新增 C-107；新增 C-108；支持 C-039；新增 C-109 |
 | 2026-12-26 | 架构师 | 微信 | [为了让 Claude Code 和 Codex 并行干活，Theo 给每个会话配了一块屏幕](../../../accounts/jiagoux/articles/2026-12/2026-12-26-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md) | [分析 · WorkBuddy 自动任务](analyses/2026-12/2026-12-26-jiagoux-为了让-claude-code-和-codex-并行干活-theo-给每个会话配了一块屏幕-40112b83.md) | 新增 C-102；新增 C-103；支持 C-068；新增 C-104；新增 C-105 |
@@ -207,6 +213,7 @@
 
 | 入库时间 | 文章 | 变化 |
 | --- | --- | --- |
+| 2027-01-02 11:01 | [RSI 技术架构深度剖析：从 Agent Harness 进化到改进器的跨代验证](../../../accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md)（[分析](analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md)） | 新增 C-128；新增 C-129；新增 C-130；支持 C-014；新增 C-131；新增 C-132 |
 | 2027-01-01 10:16 | [Agent Harness：底层机制、核心架构与工程实现](../../../accounts/beautyarch/articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md)（[分析](analyses/2026-12/2026-12-31-beautyarch-agent-harness-底层机制-核心架构与工程实现-6707d86b.md)） | 支持 C-027；新增 C-124；新增 C-125；支持 C-096；支持 C-006；新增 C-126；新增 C-127 |
 | 2026-12-29 10:14 | [Pi 发布新产品 Roam 架构拆解：不是给 CLI 套壳，而是重做了一套 Agent 运行时](../../../accounts/beautyarch/articles/2026-12/2026-12-25-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md)（[分析](analyses/2026-12/2026-12-25-beautyarch-pi-发布新产品-roam-架构拆解-不是给-cli-套壳-而是重做了一套-agent-运行时-0821fa0d.md)） | 新增 C-120；支持 C-031；新增 C-121；支持 C-106；新增 C-122；支持 C-068；新增 C-123 |
 | 2026-12-28 10:22 | [从在线协作到离线训练：火山引擎 Agent 存储的六个应用场景](../../../accounts/bytedancetech/articles/2026-12/2026-12-23-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md)（[分析](analyses/2026-12/2026-12-23-bytedancetech-从在线协作到离线训练-火山引擎-agent-存储的六个应用场景-7a312d26.md)） | 支持 C-001；新增 C-116；新增 C-117；新增 C-118；新增 C-119 |
@@ -218,4 +225,3 @@
 | 2026-12-25 10:20 | [从0到1手搓一个 Agent Harness](../../../accounts/tencenttech/articles/2026-12/2026-12-24-从0到1手搓一个-agent-harness-32e1e870.md)（[分析](analyses/2026-12/2026-12-24-tencenttech-从0到1手搓一个-agent-harness-32e1e870.md)） | 支持 C-031；新增 C-095；新增 C-096 |
 | 2026-12-25 10:20 | [Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口](../../../accounts/alitech/articles/2026-12/2026-12-24-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md)（[分析](analyses/2026-12/2026-12-24-alitech-qoder-工程实践-视频-ai-正站在-coding-agent-曾经的十字路口-19e47cfc.md)） | 新增 C-093；支持 C-027；新增 C-094；支持 C-027 |
 | 2026-12-25 10:20 | [腾讯微信团队提出 Skills 进化架构，让 Agent Skills 越用越强](../../../accounts/beautyarch/articles/2026-12/2026-12-24-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md)（[分析](analyses/2026-12/2026-12-24-beautyarch-腾讯微信团队提出-skills-进化架构-让-agent-skills-越用越强-4f3cbe90.md)） | 支持 C-007；支持 C-007；新增 C-092；支持 C-009 |
-| 2026-12-24 10:10 | [skills.sh 热榜出现冒牌 Skill，你装的是李逵还是李鬼？](../../../accounts/jiagoux/articles/2026-12/2026-12-23-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md)（[分析](analyses/2026-12/2026-12-23-jiagoux-skills-sh-热榜出现冒牌-skill-你装的是李逵还是李鬼-e04cb397.md)） | 新增 C-089；支持 C-007；新增 C-090；支持 C-068；新增 C-091 |

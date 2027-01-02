@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: ai-coding
-next_claim_number: 120
-updated_at: '2027-01-01T10:16:21+08:00'
+next_claim_number: 122
+updated_at: '2027-01-02T11:01:02+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -2721,6 +2721,13 @@ claims:
     published_at: '2026-12-27T22:31:58+08:00'
     role: origin
     added_at: '2026-12-28T10:21:59+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2027-01-01:5f8bbde5
+    article: accounts/jiagoux/articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    published_at: '2027-01-01T22:18:44+08:00'
+    role: support
+    added_at: '2027-01-02T11:01:02+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -2729,6 +2736,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-27-jiagoux-ai-写的代码没错-测试也全过了-上线为什么还会出事-5e6c45f0.md
     note: ''
+  - at: '2027-01-02T11:01:02+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    note: 补充仓库级契约的一种具体落地载体与四要素格式，并给出“聊天窗口关闭即丢失决策”的机制证据，支持 C-100 关于临时对话不足以约束后续维护者的判断。
 - id: C-101
   kind: practice
   statement: 为 Agent 提供可执行的端到端自验证手段（verify Skill、iOS 模拟器、Chrome 扩展、Docker 容器），能显著提升其发现 bug、测试边界情况与修复视觉不一致的能力。
@@ -3041,6 +3052,13 @@ claims:
     published_at: '2026-12-29T21:51:03+08:00'
     role: origin
     added_at: '2026-12-30T10:14:37+08:00'
+  - account: jiagoux
+    article_uid: jiagoux:2027-01-01:5f8bbde5
+    article: accounts/jiagoux/articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    published_at: '2027-01-01T22:18:44+08:00'
+    role: support
+    added_at: '2027-01-02T11:01:02+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -3049,6 +3067,10 @@ claims:
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md
     note: ''
+  - at: '2027-01-02T11:01:02+08:00'
+    event: supported
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    note: 为 C-112“跳过基础历练会削弱工程师审查与把关能力”补充受控实验证据：AI 辅助组即时理解与调试得分更低，并显示主动追问可部分缓解。
 - id: C-113
   kind: practice
   statement: 换 Agent 接手时应按目的决定交接内容：接力实现要显式交接当前状态、试过且放弃的方案、已拍板的决策与理由、验收条件和硬约束；独立审查则应另开干净会话，只给原始需求、代码差异和复现路径，屏蔽前任的解释性叙述。
@@ -3209,6 +3231,52 @@ claims:
   - at: '2027-01-01T10:16:21+08:00'
     event: created
     analysis: analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md
+    note: ''
+- id: C-120
+  kind: conclusion
+  statement: AI 产出代码测试全绿仍可能使工程师失去对系统的掌控：风险不只是 AI 写错，而是合并后离开编辑器讲不清代码如何运行，表现为阅读理解、系统推演与决策遗忘三类断层，署名、维护责任与系统理解随之分离。
+  evidence: 文章用跨年会员统计需求演示三种“讲不清”对照表（阅读理解、系统推演、决策遗忘），引用 2026-12-30 Reddit 开发者 nboro94 关于 AI 代码“看第一眼能懂、过几天忘光、开会没法解释”的回复、Karpathy 关于模型替你假设且写代码与读代码是两套能力的观察，以及 Peter Naur 1985《Programming as Theory Building》关于源码之外还需“活理论”的论断。
+  confidence: medium
+  scope: 依赖 Coding Agent 生成或修改代码、主要以测试全绿作为合并依据的研发团队
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2027-01-01:5f8bbde5
+    article: accounts/jiagoux/articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    published_at: '2027-01-01T22:18:44+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:02+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    note: ''
+- id: C-121
+  kind: practice
+  statement: 合并核心 AI 改动前应先让 AI 充当接手同事，严格基于本次 diff、调用链、测试与需求文档分三轮反向提问：核心状态/时间点各决定什么、改变一个业务前提后哪类用户受影响及哪段代码失效、给定线上异常如何区分多种原因；对文档未写明的业务原因标注“未记录”，不得自行推测。
+  evidence: 文章给出可直接保存的三轮提问提示词（每次只问一题、不提前泄题，答完逐条对照实际文件、代码行和测试指出遗漏与判断不一致），并用跨年会员模块示例说明 AI 如何指出 reconcile_late_orders() 还兼有丢回调主动查单、退款冲减绑定 paid_at 第 42 行等被忽略的依赖。
+  confidence: medium
+  scope: 测试全绿、由 AI 生成或修改的核心模块在合并前的自测；依赖 AI 能访问实际 diff 与相关代码
+  status: active
+  sources:
+  - account: jiagoux
+    article_uid: jiagoux:2027-01-01:5f8bbde5
+    article: accounts/jiagoux/articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+    published_at: '2027-01-01T22:18:44+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:02+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:02+08:00'
+    event: created
+    analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
     note: ''
 changelog:
 - at: '2026-12-15T19:55:40+08:00'
@@ -4200,3 +4268,29 @@ changelog:
     targets:
     - C-094
   analysis_hash: sha256:1f46fc2137e14476d906d833fa4dc7a55d3b9a632a7303d952f896b331643897
+- at: '2027-01-02T11:01:02+08:00'
+  article_uid: jiagoux:2027-01-01:5f8bbde5
+  account: jiagoux
+  title: AI 写的代码，明明每行都看懂了，过两天怎么就讲不清了？
+  article: accounts/jiagoux/articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+  analysis: analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-120
+    targets: []
+  - key: c2
+    relation: supports
+    claim_id: null
+    targets:
+    - C-112
+  - key: c3
+    relation: new
+    claim_id: C-121
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-100
+  analysis_hash: sha256:e4f72ce089fbfe715bf7c0337b66a66e209bc079ab40b79583b840ce9f28cb46

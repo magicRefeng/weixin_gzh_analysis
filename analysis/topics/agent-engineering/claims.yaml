@@ -1,8 +1,8 @@
 # 机器可读账本：由 scripts/repo.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 topic: agent-engineering
-next_claim_number: 128
-updated_at: '2027-01-01T10:16:26+08:00'
+next_claim_number: 133
+updated_at: '2027-01-02T11:01:05+08:00'
 claims:
 - id: C-001
   kind: conclusion
@@ -395,6 +395,13 @@ claims:
     published_at: '2026-12-10T18:01:00+08:00'
     role: origin
     added_at: '2026-12-15T19:55:41+08:00'
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: support
+    added_at: '2027-01-02T11:01:05+08:00'
   supersedes: []
   superseded_by: null
   conflicts_with: []
@@ -403,6 +410,10 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-10-alitech-可规模化的-verifier-是-rsi-的核心-通过实战讲述如何使用形式化验证与-critic-58a3a402.md
     note: 作者立场；说明文为飞机上整理的长文，未给出完整基准。
+  - at: '2027-01-02T11:01:05+08:00'
+    event: supported
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: 补充“可规模化 Verifier 是 RSI 瓶颈”的机制证据：生成预算增加十倍，若环境没有区分度仍无法把算力转化为有效改进，并补充评审器自身进化时的独立验收方法。
 - id: C-015
   kind: data
   statement: 随着自我改进规则持续补充，作者实践中的外围规则与校验代码增长到近万行，构成显著的工程资产与维护复杂度。
@@ -3503,6 +3514,121 @@ claims:
     event: created
     analysis: analysis/topics/agent-engineering/analyses/2026-12/2026-12-31-beautyarch-agent-harness-底层机制-核心架构与工程实现-6707d86b.md
     note: ''
+- id: C-128
+  kind: conclusion
+  statement: 判断系统是否具备递归自我改进（RSI）能力，应把改进器本身作为比较对象：在相同起点、同批新缺陷与相同计算预算下比较其产生后代的能力，并用双方未见过的任务验收；仅比较两个版本 Agent 的任务表现不足以证明 RSI。
+  evidence: 文章开篇设计实验：取上个月与这个月负责改进 Agent 的两套程序，给同一初始版本、同一批新缺陷和相同计算预算各优化几轮，再用双方未见过的任务验收；并以论文第 2 章表达式 Xₖ₊₁ = Iₖ(Xₖ, Φₖ) 与第 9 章三个问题（哪些决策可被修改、新机制是否被继承并执行、可比条件下能否产生更大后续收益）说明比较对象应前移到改进器。
+  confidence: medium
+  scope: 企业 AI 研发平台与 Agent 自进化系统的 RSI 评估；基于 64 页综述（arXiv 2611.37168）与作者解读
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: ''
+- id: C-129
+  kind: conclusion
+  statement: 工程实现上应区分任务执行、系统改进与改进器更新三层循环，并同时版本化“发布了什么 Agent”和“哪个改进器生成了它”，保留被淘汰候选及淘汰原因；只实现前两层时，运行多轮仍是在反复使用同一个改进器。
+  evidence: 文章给出三循环对照表：任务执行读取需求/代码/测试并修改当前补丁，系统改进读取多次任务轨迹与回归结果并修改 Skill/工具/工作流/模型，改进器更新读取历次候选、淘汰原因与后续增益并修改诊断、提案、搜索、筛选策略；并指出若“遇失败就生成技能、按通过率选版本”的程序不变，运行一千轮仍是同一改进器，版本库还需保留被淘汰候选与原因以判断预算浪费方向。
+  confidence: medium
+  scope: 企业研发 Agent 自进化平台；文章声明三循环是对论文框架的一种研发场景实现
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: ''
+- id: C-130
+  kind: practice
+  statement: 可复现的 RSI 验收应从同一初始 Agent 复制 A/B 两条并行分支：固定模型版本、代码仓库快照、工具权限、起始记忆与可用任务，A 用旧改进器、B 用系统生成的新版改进器并隔离运行；任务分为开发、验证、最终保留三类，并分项记录模型调用、工具运行、验证耗时、人工复核与构造新改进器的一次性成本。
+  evidence: 文章第八节给出 A/B 分支隔离设计（避免一组学到的技能被另一组提前读取）、三类任务用途（开发任务供搜索候选、验证任务挑选发布、最终保留任务只交独立评测程序且用过即换）、improvement@k 的预算口径，以及“当前任务/跨任务复用/跨代改进”三层验收表和所需证据；并强调最终报告要同时回答相同后续预算下能否稳定产生有效更新、算上构造与复核成本需复用多少次收回投入。
+  confidence: medium
+  scope: 预算有限、需要验证新版改进器是否优于旧版的研发平台；结论来自综述方法整理，未给出企业落地数据
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: ''
+- id: C-131
+  kind: data
+  statement: 综述引用的 MetaRSI-v1 在匹配后续改进预算下，经过元更新的改进器第二轮带来 7.2 分增益、未做元更新组为 4.9 分，五轮累计增益 26.2 分对 20.7 分（两组边际收益均递减，构造元更新成本另计）；AIDE² 角色互换实验每组运行 3 次、每次 50 步，终点得分约 0.780 对 0.782，不足以判定哪一方更善于改进后代。
+  evidence: 文章第七节复述论文第 9.3 节两组对照：MetaRSI-v1 从同一系统出发、匹配后续改进预算，元更新组第二轮 7.2 分对 4.9 分、五轮累计 26.2 对 20.7 分，作者注明两组边际收益都在下降且构造元更新成本另行计算；AIDE² 主要演化中不断接纳对内部研究 Agent 的改写而外层改进器固定，角色互换后搜索得到的研究 Agent 与原外层改进器从同一内部 Agent 起点出发，每组 3 次、每次 50 步，终点约 0.780 与 0.782，作者认为不足以判定哪方更善于改进后代。
+  confidence: medium
+  scope: 综述引用的两组不同研究，任务与评分尺度各异；数字为文章转述，未给出原始实验全部配置与统计检验
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: ''
+- id: C-132
+  kind: practice
+  statement: RSI 系统回滚错误进化时，必须记录从原始轨迹到衍生 Skill、工作流与评审规则的谱系（含证据来源、生成它的改进器版本、采用它的 Agent 版本与批准发布的评测结果），先停用受影响版本再沿依赖找出所有后代重跑回归；同时把系统版本恢复与外部业务状态补偿分开演练，已写入外部系统的重复任务需按业务键与执行记录核对补偿。
+  evidence: 文章第九节举例：错误经验被提炼为 Skill 后被多个项目引用并进入自动评审规则，只删最初记忆其他项目仍会加载错误技能；因此一次技能发布至少可追溯到证据来源、改进器版本、Agent 版本与批准评测结果，发现问题先停用再沿依赖找出派生资产；又指出回滚 Agent 无法撤销已写入 CRM 的重复任务，应用侧要按业务键和执行记录找出重复任务并由有权限的业务流程补偿，系统版本恢复与外部业务状态恢复都应纳入演练。
+  confidence: medium
+  scope: 具备自进化 Skill、工作流、评审规则与外部副作用调用的 Agent 研发平台；源自综述第 12 章风险讨论与作者工程化建议
+  status: active
+  sources:
+  - account: beautyarch
+    article_uid: beautyarch:2027-01-02:c0272f9b
+    article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    published_at: '2027-01-02T08:00:00+08:00'
+    role: origin
+    added_at: '2027-01-02T11:01:05+08:00'
+  supersedes: []
+  superseded_by: null
+  conflicts_with: []
+  history:
+  - at: '2027-01-02T11:01:05+08:00'
+    event: created
+    analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+    note: ''
 changelog:
 - at: '2026-12-15T19:55:38+08:00'
   article_uid: bytedancetech:2026-12-10:a461e492
@@ -4579,3 +4705,36 @@ changelog:
     claim_id: C-127
     targets: []
   analysis_hash: sha256:da91e2fceea0b4e85060c8a10eed3fa0c5897ea5bdeab7f0033d0a0d0a0cc5d5
+- at: '2027-01-02T11:01:05+08:00'
+  article_uid: beautyarch:2027-01-02:c0272f9b
+  account: beautyarch
+  title: RSI 技术架构深度剖析：从 Agent Harness 进化到改进器的跨代验证
+  article: accounts/beautyarch/articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+  analysis: analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md
+  effects:
+  - key: c1
+    relation: new
+    claim_id: C-128
+    targets: []
+  - key: c2
+    relation: new
+    claim_id: C-129
+    targets: []
+  - key: c3
+    relation: new
+    claim_id: C-130
+    targets: []
+  - key: c4
+    relation: supports
+    claim_id: null
+    targets:
+    - C-014
+  - key: c5
+    relation: new
+    claim_id: C-131
+    targets: []
+  - key: c6
+    relation: new
+    claim_id: C-132
+    targets: []
+  analysis_hash: sha256:ab4cbc9f5a53e765a6c725515b2a493466f80f5594d7e7e66016430536141bfb

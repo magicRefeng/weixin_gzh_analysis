@@ -5,13 +5,14 @@
 - **微信号**：JiaGouX
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：Coding Agent 与 Harness Engineering、多 Agent 编排、MCP/Skills、Agent 记忆与运行时、企业 Agent 架构
-- **归档统计**：共 237 篇 ｜ 已分析 237 篇 ｜ 待分析 0 篇
+- **归档统计**：共 238 篇 ｜ 已分析 238 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周约 4–5 篇/周，含工具与基础设施快讯，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | 微信 | [AI 写的代码，明明每行都看懂了，过两天怎么就讲不清了？](articles/2027-01/2027-01-01-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2027-01/2027-01-01-jiagoux-ai-写的代码-明明每行都看懂了-过两天怎么就讲不清了-5f8bbde5.md) | 已分析 | 2027-01-02 10:59 |
 | 2026-12-31 | 微信 | [2026 年，程序员使用 AI 写代码的方式，彻底变了](articles/2026-12/2026-12-31-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-31-jiagoux-2026-年-程序员使用-ai-写代码的方式-彻底变了-7fb1d367.md) | 已分析 | 2027-01-01 10:13 |
 | 2026-12-30 | 微信 | [Claude Code 和 Codex 轮流干活，我居然只是个传话筒？](articles/2026-12/2026-12-30-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-30-jiagoux-claude-code-和-codex-轮流干活-我居然只是个传话筒-2d520ae7.md) | 已分析 | 2026-12-31 10:12 |
 | 2026-12-29 | 微信 | [DeepSeek 工程师的年终总结，他正在亲手教会 AI 取代自己](articles/2026-12/2026-12-29-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md) | [AI Coding 工程化与度量](../../analysis/topics/ai-coding/README.md)<br>[分析文件](../../analysis/topics/ai-coding/analyses/2026-12/2026-12-29-jiagoux-deepseek-工程师的年终总结-他正在亲手教会-ai-取代自己-e25bdcd4.md) | 已分析 | 2026-12-30 10:12 |

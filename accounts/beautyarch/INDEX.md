@@ -5,13 +5,14 @@
 - **微信号**：beautyArch
 - **跟踪状态**：`active` ｜ **建议频率**：daily
 - **跟踪重点**：企业 Agent 架构与 Harness、Context Engineering、知识工程与本体（Ontology）、Agent Loop/记忆/评测、AI 原生研发
-- **归档统计**：共 16 篇 ｜ 已分析 16 篇 ｜ 待分析 0 篇
+- **归档统计**：共 17 篇 ｜ 已分析 17 篇 ｜ 待分析 0 篇
 - **备注**：截至 2026-12-15：近两周接近日更，内容向企业本体与 AI 研发闭环延伸，建议每日巡检
 
 ## 文章列表
 
 | 发布日期 | 文章来源 | 文章标题 | 专题与分析 | 状态 | 入库时间 |
 | --- | --- | --- | --- | --- | --- |
+| 2027-01-02 | 微信 | [RSI 技术架构深度剖析：从 Agent Harness 进化到改进器的跨代验证](articles/2027-01/2027-01-02-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2027-01/2027-01-02-beautyarch-rsi-技术架构深度剖析-从-agent-harness-进化到改进器的跨代验证-c0272f9b.md) | 已分析 | 2027-01-02 10:59 |
 | 2026-12-31 | 微信 | [Agent Harness：底层机制、核心架构与工程实现](articles/2026-12/2026-12-31-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) | [Agent 工程化与上下文工程](../../analysis/topics/agent-engineering/README.md)<br>[分析文件](../../analysis/topics/agent-engineering/analyses/2026-12/2026-12-31-beautyarch-agent-harness-底层机制-核心架构与工程实现-6707d86b.md) | 已分析 | 2027-01-01 10:13 |
 | 2026-12-30 | 微信 | [Databricks Genie：Ontology／Agent／MCP 架构拆解](articles/2026-12/2026-12-30-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md) | [大模型应用与企业落地](../../analysis/topics/llm-applications/README.md)<br>[分析文件](../../analysis/topics/llm-applications/analyses/2026-12/2026-12-30-beautyarch-databricks-genie-ontology-agent-mcp-架构拆解-7954a27b.md) | 已分析 | 2026-12-30 10:12 |
 | 2026-12-29 | 微信 | [Google 总结的 2026 年最实用的 70 条 AI 技巧和提示词](articles/2026-12/2026-12-29-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md) | [AI 工具与个人效率](../../analysis/topics/ai-productivity-tools/README.md)<br>[分析文件](../../analysis/topics/ai-productivity-tools/analyses/2026-12/2026-12-29-beautyarch-google-总结的-2026-年最实用的-70-条-ai-技巧和提示词-83d6d926.md) | 已分析 | 2026-12-29 10:11 |
